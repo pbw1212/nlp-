@@ -272,10 +272,9 @@ python code/web/bridge/web_bridge.py --execution-mode {single|multi_fixed} --por
 |---|---|
 [本文第 14 部分](#14-前端测试与使用指南) | **使用指南**：安装、启动、界面说明、首次配置、七页功能、排障 |
 [`docs/frontend-contract.md`](docs/frontend-contract.md) | 与后端的字段契约与覆盖映射（改接口先看） |
-[`docs/bridge-plan.md`](docs/bridge-plan.md) | 桥接设计：协议、并发模型、错误映射 |
+[`bridge/web_bridge.py`](bridge/web_bridge.py) | 当前 HTTP / SSE 桥接实现；接口与行为见本文第 7 节 |
 [`docs/test-plan.md`](docs/test-plan.md) | 手工验收流程（含预期现象与成本） |
 [`docs/bug-report-verifier-receipts.md`](docs/bug-report-verifier-receipts.md) | 联调缺陷记录：现象/证据/根因/修复状态/遗留 |
-[`docs/backend-issues.md`](docs/backend-issues.md) | 旧清单归档索引（已合并到上一文件） |
 [`docs/brand-preview.svg`](docs/brand-preview.svg) / [`docs/theme-preview.png`](docs/theme-preview.png) | 品牌标识与主题氛围预览 |
 [`CHANGELOG-web.md`](CHANGELOG-web.md) | 逐版本开发记录（功能、原因、验收、撤回方式） |
 

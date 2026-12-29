@@ -23,6 +23,7 @@
 
 - 项目名称与兼容约定：[ADR-0023](decisions/ADR-0023-project-rename-to-mapas.md)。
 - 使用产品：[`cli-user-guide.md`](cli-user-guide.md)；CLI、全局数据目录、工作区、工具、MCP 和两种输出模式均以此为准。
+- 使用 Web 界面：[Web 使用指南](../code/web/README.md#14-前端测试与使用指南)。
 - 研究算法：[`research/mapas-core-algorithms.md`](research/mapas-core-algorithms.md)。
 - 理解系统：[`architecture/overview.md`](architecture/overview.md) 与 [`architecture/system-integration.md`](architecture/system-integration.md)。
 - 查看当前进度：[`project-progress.md`](project-progress.md)；早期记录见 [`history/project-progress-2026-09-05.md`](history/project-progress-2026-09-05.md)。

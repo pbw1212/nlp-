@@ -28,6 +28,8 @@ export DEEPSEEK_API_KEY='your-key'
 
 也可以将 `.env.example` 复制到用户 Agent 主目录的 `config/.env.local`，填入自己的凭据。默认主目录为 `~/.agent_data`；`AGENT_HOME` 可修改主目录，`AGENT_DATA_DIR` 可隔离测试数据。密钥文件和产品数据库不提交 Git。
 
+Web 界面安装、启动与操作见 [Web 使用指南](code/web/README.md#14-前端测试与使用指南)。
+
 CLI 用法见 [操作说明](docs/cli-user-guide.md)。常用命令：
 
 - `/remember 内容`：显式记忆生命周期处理；根据实际提交结果回应。
