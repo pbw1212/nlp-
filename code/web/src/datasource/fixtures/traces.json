@@ -1,621 +1,536 @@
 [
   {
-    "request_id": "turn_5892506d8300",
+    "request_id": "turn_7da8382498a9",
     "schema_version": 2,
-    "selected_memory_ids": [],
-    "session_id": "session_baccd0f95af0",
-    "sufficiency": {
-      "missing_aspect_count": 0,
-      "reason_codes": [
-        "NO_ELIGIBLE_EVIDENCE"
-      ],
-      "status": "INSUFFICIENT",
-      "uncertain_memory_ids": [],
-      "unresolved_conflict_memory_ids": []
-    },
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "evidence_candidate_count": 0,
-      "evidence_candidates": [],
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_5892506d8300",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_e9d70ce72e62",
-    "schema_version": 2,
-    "selected_memory_ids": [],
-    "session_id": "session_87d06f7d7466",
-    "sufficiency": {
-      "missing_aspect_count": 0,
-      "reason_codes": [
-        "NO_ELIGIBLE_EVIDENCE"
-      ],
-      "status": "INSUFFICIENT",
-      "uncertain_memory_ids": [],
-      "unresolved_conflict_memory_ids": []
-    },
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "evidence_candidate_count": 0,
-      "evidence_candidates": [],
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_e9d70ce72e62",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_4023682d8ea0",
-    "schema_version": 2,
-    "selected_memory_ids": [],
-    "session_id": "session_4f23ba366a00",
-    "sufficiency": {
-      "missing_aspect_count": 0,
-      "reason_codes": [
-        "NO_ELIGIBLE_EVIDENCE"
-      ],
-      "status": "INSUFFICIENT",
-      "uncertain_memory_ids": [],
-      "unresolved_conflict_memory_ids": []
-    },
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "evidence_candidate_count": 0,
-      "evidence_candidates": [],
-      "recall": {
-        "candidate_counts": {
-          "首都禁飞区覆盖了几个省": 0
-        },
-        "query_variants": [
-          "首都禁飞区覆盖了几个省"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_4023682d8ea0",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_f7b7760e2dc2",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "读取 D:\\projects\\nlp-\\README.md 的内容，然后用三点总结这个项目是做什么的。": 0
-        },
-        "query_variants": [
-          "读取 D:\\projects\\nlp-\\README.md 的内容，然后用三点总结这个项目是做什么的。"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_f7b7760e2dc2",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_f199758b2614",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_f199758b2614",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_73fcf89b9c25",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "读取 D:\\projects\\nlp-\\README.md 的内容，然后用三点总结这个项目是做什么的。": 0
-        },
-        "query_variants": [
-          "读取 D:\\projects\\nlp-\\README.md 的内容，然后用三点总结这个项目是做什么的。"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_73fcf89b9c25",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_2c0a903a35a1",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_2c0a903a35a1",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_e404fdd64cf9",
     "selected_memory_ids": [
-      "mem_2aeff57f5750"
+      "mem_b52bee165f2f",
+      "mem_5c61ea63a983",
+      "mem_658c5018e208",
+      "mem_a63fc3cd4e0d",
+      "mem_e4e0085eed18"
     ],
+    "session_id": "session_a6ac32c0e1bd",
+    "sufficiency": {
+      "missing_aspect_count": 0,
+      "reason_codes": [
+        "UNCERTAINTY_OR_OMISSION_PRESENT"
+      ],
+      "status": "PARTIAL",
+      "uncertain_memory_ids": [
+        "mem_b52bee165f2f",
+        "mem_5c61ea63a983",
+        "mem_658c5018e208",
+        "mem_a63fc3cd4e0d",
+        "mem_e4e0085eed18"
+      ],
+      "unresolved_conflict_memory_ids": []
+    },
     "task_id": "__unbound__",
     "trace": {
       "applicability": {
-        "assessment_count": 1,
+        "assessment_count": 5,
         "rejected_count": 0,
-        "warning_count": 0
+        "warning_count": 2
       },
+      "evidence_candidate_count": 5,
+      "evidence_candidates": [
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_b52bee165f2f",
+          "rank": 1,
+          "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+          "score": 14.625298827675987,
+          "score_breakdown": {
+            "content_bm25": 14.625298827675987,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_5c61ea63a983",
+          "rank": 2,
+          "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+          "score": 4.263090166560142,
+          "score_breakdown": {
+            "content_bm25": 4.263090166560142,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_658c5018e208",
+          "rank": 3,
+          "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+          "score": 3.190926757811076,
+          "score_breakdown": {
+            "content_bm25": 3.190926757811076,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_a63fc3cd4e0d",
+          "rank": 4,
+          "revision_id": "rev_d9b84eeffacd42ecaf1738d78b435ff8",
+          "score": 3.006992038637508,
+          "score_breakdown": {
+            "content_bm25": 3.006992038637508,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_e4e0085eed18",
+          "rank": 5,
+          "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+          "score": 2.737700506551055,
+          "score_breakdown": {
+            "content_bm25": 2.737700506551055,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        }
+      ],
       "recall": {
         "candidate_counts": {
-          "你知道我不喜欢吃哪种调味料吗": 1
+          "19:30": 1,
+          "colleagues": 0,
+          "online": 0,
+          "下周我想选一天晚上 19:30 约你开线上组会讨论结题 PPT，这个时间能排吗？\n（核验批次 #2）": 5,
+          "下周某一天": 2
         },
         "query_variants": [
-          "你知道我不喜欢吃哪种调味料吗"
+          "下周我想选一天晚上 19:30 约你开线上组会讨论结题 PPT，这个时间能排吗？\n（核验批次 #2）",
+          "online",
+          "19:30",
+          "下周某一天",
+          "colleagues"
         ],
         "stages": [
           "lexical_bm25",
+          "multi_query_union",
           "graph_no_edges"
         ],
         "warnings": []
       }
     },
-    "turn_id": "turn_e404fdd64cf9",
-    "warnings": []
+    "turn_id": "turn_7da8382498a9",
+    "warnings": [
+      "scope_interpretation_unavailable:deepseek:memory_scope"
+    ]
   },
   {
-    "request_id": "turn_55454c6cfb14",
-    "selected_memory_ids": [],
+    "request_id": "turn_f16869bb025c",
+    "schema_version": 2,
+    "selected_memory_ids": [
+      "mem_5c61ea63a983",
+      "mem_658c5018e208",
+      "mem_a63fc3cd4e0d",
+      "mem_e4e0085eed18"
+    ],
+    "session_id": "session_a6ac32c0e1bd",
+    "sufficiency": {
+      "missing_aspect_count": 0,
+      "reason_codes": [
+        "UNCERTAINTY_OR_OMISSION_PRESENT"
+      ],
+      "status": "PARTIAL",
+      "uncertain_memory_ids": [
+        "mem_5c61ea63a983",
+        "mem_658c5018e208",
+        "mem_a63fc3cd4e0d",
+        "mem_e4e0085eed18"
+      ],
+      "unresolved_conflict_memory_ids": []
+    },
     "task_id": "__unbound__",
+    "trace": {
+      "applicability": {
+        "assessment_count": 5,
+        "rejected_count": 1,
+        "warning_count": 1
+      },
+      "evidence_candidate_count": 5,
+      "evidence_candidates": [
+        {
+          "applicability_decision": "REJECT",
+          "applicability_status": "MISMATCH",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_b52bee165f2f",
+          "rank": 1,
+          "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+          "score": 14.625298827675987,
+          "score_breakdown": {
+            "content_bm25": 14.625298827675987,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": false
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_5c61ea63a983",
+          "rank": 2,
+          "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+          "score": 4.263090166560142,
+          "score_breakdown": {
+            "content_bm25": 4.263090166560142,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_658c5018e208",
+          "rank": 3,
+          "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+          "score": 3.190926757811076,
+          "score_breakdown": {
+            "content_bm25": 3.190926757811076,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_a63fc3cd4e0d",
+          "rank": 4,
+          "revision_id": "rev_d9b84eeffacd42ecaf1738d78b435ff8",
+          "score": 3.006992038637508,
+          "score_breakdown": {
+            "content_bm25": 3.006992038637508,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_e4e0085eed18",
+          "rank": 5,
+          "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+          "score": 2.737700506551055,
+          "score_breakdown": {
+            "content_bm25": 2.737700506551055,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        }
+      ],
+      "recall": {
+        "candidate_counts": {
+          "colleagues": 0,
+          "online": 0,
+          "下周一天晚上 19:30": 3,
+          "下周我想选一天晚上 19:30 约你开线上组会讨论结题 PPT，这个时间能排吗？": 5,
+          "讨论结题 ppt": 2
+        },
+        "query_variants": [
+          "下周我想选一天晚上 19:30 约你开线上组会讨论结题 PPT，这个时间能排吗？",
+          "下周一天晚上 19:30",
+          "online",
+          "colleagues",
+          "讨论结题 ppt"
+        ],
+        "stages": [
+          "lexical_bm25",
+          "multi_query_union",
+          "graph_no_edges"
+        ],
+        "warnings": []
+      }
+    },
+    "turn_id": "turn_f16869bb025c",
+    "warnings": [
+      "scope_interpretation_unavailable:deepseek:memory_scope"
+    ]
+  },
+  {
+    "request_id": "turn_806d0a904fe5",
+    "schema_version": 2,
+    "selected_memory_ids": [
+      "mem_b52bee165f2f",
+      "mem_658c5018e208",
+      "mem_5c61ea63a983"
+    ],
+    "session_id": "session_a6ac32c0e1bd",
+    "sufficiency": {
+      "missing_aspect_count": 0,
+      "reason_codes": [
+        "UNCERTAINTY_OR_OMISSION_PRESENT"
+      ],
+      "status": "PARTIAL",
+      "uncertain_memory_ids": [
+        "mem_b52bee165f2f",
+        "mem_658c5018e208",
+        "mem_5c61ea63a983"
+      ],
+      "unresolved_conflict_memory_ids": []
+    },
+    "task_id": "__unbound__",
+    "trace": {
+      "applicability": {
+        "assessment_count": 4,
+        "rejected_count": 1,
+        "warning_count": 1
+      },
+      "evidence_candidate_count": 4,
+      "evidence_candidates": [
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_b52bee165f2f",
+          "rank": 1,
+          "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+          "score": 8.709806384053525,
+          "score_breakdown": {
+            "content_bm25": 8.709806384053525,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_658c5018e208",
+          "rank": 2,
+          "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+          "score": 6.381853515622152,
+          "score_breakdown": {
+            "content_bm25": 6.381853515622152,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+          "applicability_status": "UNKNOWN",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_5c61ea63a983",
+          "rank": 3,
+          "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+          "score": 3.581475854122247,
+          "score_breakdown": {
+            "content_bm25": 3.581475854122247,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": true
+        },
+        {
+          "applicability_decision": "REJECT",
+          "applicability_status": "MISMATCH",
+          "conflict_key": null,
+          "conflict_loser": false,
+          "conflict_status": "NO_CONFLICT",
+          "current_safe": true,
+          "memory_id": "mem_e4e0085eed18",
+          "rank": 4,
+          "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+          "score": 2.737700506551055,
+          "score_breakdown": {
+            "content_bm25": 2.737700506551055,
+            "dense_similarity": null,
+            "fusion_rrf": null,
+            "metadata_overlap": 0.0
+          },
+          "selected": false
+        }
+      ],
+      "recall": {
+        "candidate_counts": {
+          "下周末": 1,
+          "下周末我带实验室 6 个师弟师妹去莫干山团建住两晚，餐饮和住宿上有什么需要注意的我的个人禁忌？": 4,
+          "两晚": 1,
+          "团建": 0,
+          "实验室 6 个师弟师妹": 1,
+          "莫干山": 0
+        },
+        "query_variants": [
+          "下周末我带实验室 6 个师弟师妹去莫干山团建住两晚，餐饮和住宿上有什么需要注意的我的个人禁忌？",
+          "莫干山",
+          "两晚",
+          "下周末",
+          "实验室 6 个师弟师妹",
+          "团建"
+        ],
+        "stages": [
+          "lexical_bm25",
+          "multi_query_union",
+          "graph_no_edges"
+        ],
+        "warnings": []
+      }
+    },
+    "turn_id": "turn_806d0a904fe5",
+    "warnings": [
+      "scope_interpretation_unavailable:deepseek:memory_scope"
+    ]
+  },
+  {
+    "request_id": "query:turn_ec3fa2aa3ab6",
+    "schema_version": 2,
+    "selected_memory_ids": [],
+    "session_id": "session_0d44099f4871",
+    "sufficiency": {
+      "missing_aspect_count": 0,
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ],
+      "status": "INSUFFICIENT",
+      "uncertain_memory_ids": [],
+      "unresolved_conflict_memory_ids": []
+    },
+    "task_id": "task_2_88b31f",
     "trace": {
       "applicability": {
         "assessment_count": 0,
         "rejected_count": 0,
         "warning_count": 0
       },
+      "evidence_candidate_count": 0,
+      "evidence_candidates": [],
       "recall": {
-        "candidate_counts": {
-          "上海市呢": 0
-        },
+        "candidate_counts": {},
         "query_variants": [
-          "上海市呢"
+          "请使用 read_file 读取 metrics_spec.txt 与 eval_run.txt，采用 read_a、read_b、merge 三个子任务（merge 依赖前两者，无工具子任务直接输出汇总结果）合并汇报 benchmark_suite、batch_id、observed_tests 与 reuse_mode 的精确字面值。"
         ],
         "stages": [
           "lexical_bm25",
           "graph_skipped"
         ],
         "warnings": [
-          "no_lexical_matches"
+          "empty_current_corpus"
         ]
       }
     },
-    "turn_id": "turn_55454c6cfb14",
+    "turn_id": "turn_ec3fa2aa3ab6",
     "warnings": []
   },
   {
-    "request_id": "turn_1c610e2be384",
+    "request_id": "query:turn_dca5629da961",
+    "schema_version": 2,
     "selected_memory_ids": [],
-    "task_id": "__unbound__",
+    "session_id": "session_0d44099f4871",
+    "sufficiency": {
+      "missing_aspect_count": 0,
+      "reason_codes": [
+        "NO_ELIGIBLE_EVIDENCE"
+      ],
+      "status": "INSUFFICIENT",
+      "uncertain_memory_ids": [],
+      "unresolved_conflict_memory_ids": []
+    },
+    "task_id": "task_1_ebaa9e",
     "trace": {
       "applicability": {
         "assessment_count": 0,
         "rejected_count": 0,
         "warning_count": 0
       },
+      "evidence_candidate_count": 0,
+      "evidence_candidates": [],
       "recall": {
-        "candidate_counts": {
-          "天津市": 0
-        },
+        "candidate_counts": {},
         "query_variants": [
-          "天津市"
+          "请使用 read_file 读取 metrics_spec.txt 与 eval_run.txt 并完成双分支两阶段核查汇总。必须严格规划以下 5 个子任务（构成双链合并 DAG）：1) read_a（无依赖，用 read_file 读取 metrics_spec.txt）；2) audit_a（仅依赖 read_a，无工具，核对整理 A 分支关键字段字面值）；3) read_b（无依赖，用 read_file 读取 eval_run.txt）；4) audit_b（仅依赖 read_b，无工具，核对整理 B 分支关键字段字面值）；5) merge（依赖 audit_a 与 audit_b，无工具，合并汇报两侧精确字面字段与数值）。保持所有编号与数值精确一致，不得猜测。"
         ],
         "stages": [
           "lexical_bm25",
           "graph_skipped"
         ],
         "warnings": [
-          "no_lexical_matches"
+          "empty_current_corpus"
         ]
       }
     },
-    "turn_id": "turn_1c610e2be384",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_d0685775dace",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "今天天气如何": 0
-        },
-        "query_variants": [
-          "今天天气如何"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_d0685775dace",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_b7a9a6030718",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_b7a9a6030718",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_982aa36a9612",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_982aa36a9612",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_c6ba44635dc2",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_c6ba44635dc2",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_6799775ff6d4",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_6799775ff6d4",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_c51f5098c215",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "??": 0
-        },
-        "query_variants": [
-          "??"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_c51f5098c215",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_1d9df4f83c5e",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你能做什么": 0
-        },
-        "query_variants": [
-          "你能做什么"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_1d9df4f83c5e",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_7574789315aa",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_7574789315aa",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_5bed934f0bfc",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "测试，任意回复": 0
-        },
-        "query_variants": [
-          "测试，任意回复"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_5bed934f0bfc",
-    "warnings": []
-  },
-  {
-    "request_id": "turn_8af9b5b1ddff",
-    "selected_memory_ids": [],
-    "task_id": "__unbound__",
-    "trace": {
-      "applicability": {
-        "assessment_count": 0,
-        "rejected_count": 0,
-        "warning_count": 0
-      },
-      "recall": {
-        "candidate_counts": {
-          "你好": 0
-        },
-        "query_variants": [
-          "你好"
-        ],
-        "stages": [
-          "lexical_bm25",
-          "graph_skipped"
-        ],
-        "warnings": [
-          "no_lexical_matches"
-        ]
-      }
-    },
-    "turn_id": "turn_8af9b5b1ddff",
+    "turn_id": "turn_dca5629da961",
     "warnings": []
   }
 ]

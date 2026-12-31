@@ -24,11 +24,13 @@ from src.memory.collaboration.models import (
     MEMORY_SCHEMA,
     PLAN_SCHEMA,
     VERIFY_SCHEMA,
+    CollaborationPolicy,
     RoleContext,
     canonical,
     digest,
     identity,
     parse_plan,
+    plan_schema,
     validate,
 )
 from src.memory.collaboration.repository import (
@@ -96,6 +98,7 @@ class CollaborationCoordinator:
         memory_repository: Any,
         prompt_composer: Any,
         conversation_repository: Any,
+        policy: CollaborationPolicy | None = None,
     ) -> None:
         self.runtime, self.journal, self.registry = runtime, journal, registry
         self.client, self.repository, self.memory_repository = (
@@ -103,7 +106,12 @@ class CollaborationCoordinator:
             repository,
             memory_repository,
         )
-        self.roles = ProviderRoles(client)
+        self.policy = policy or CollaborationPolicy()
+        self.roles = ProviderRoles(
+            client,
+            max_subtasks=self.policy.max_subtasks,
+            enable_source_escalation=self.policy.enable_source_escalation,
+        )
         self.prompt_composer = prompt_composer
         self.sources = SourceResolver(
             memory_repository, conversation_repository, journal
@@ -166,6 +174,11 @@ class CollaborationCoordinator:
             ),
             "worker_projection": inspect.getsource(IsolatedWorkerRuntime),
             "structured_recovery": self.client.structured_recovery,
+            "collaboration_policy": {
+                k: v
+                for k, v in asdict(self.policy).items()
+                if k != "repair_reuse_mode"
+            },
         }
         return digest(contract)
 
@@ -705,7 +718,9 @@ class CollaborationCoordinator:
             raise CoordinationConflict("repair graph unavailable")
         raw = json.loads(graphs[0]["plan_json"])
         tools = {name for item in raw["subtasks"] for name in item["tool_names"]}
-        ordered = parse_plan(raw, tools)
+        ordered = parse_plan(
+            raw, tools, max_subtasks=max(self.policy.max_subtasks, len(raw["subtasks"]))
+        )
         specs = {item["key"]: item for item in raw["subtasks"]}
         invalid = {item["spec"]["key"] for item in candidate["rerun"]}
         plan = {
@@ -874,7 +889,29 @@ class CollaborationCoordinator:
             )
             specs = {s["key"]: s for s in json.loads(graph["plan_json"])["subtasks"]}
             for row in candidate["reuse_candidates"]:
+                if self.policy.repair_reuse_mode == "none":
+                    continue
                 spec = specs[row["node_key"]]
+                deps = tuple(spec["dependencies"])
+                if self.policy.repair_reuse_mode == "root_only" and deps:
+                    continue
+                if not set(deps) <= reusable.keys():
+                    continue
+                recorded_deps = row["input_frontier"].get("verified_dependencies") or {}
+                if deps and (
+                    set(recorded_deps.keys()) != set(deps)
+                    or any(
+                        recorded_deps[dep].get("artifact_id")
+                        != reusable[dep]["artifact_id"]
+                        or recorded_deps[dep].get("input_hash")
+                        != reusable[dep]["input_frontier"].get("executor_input_hash")
+                        for dep in deps
+                    )
+                ):
+                    continue
+                verified_support = self.repository.get_verified_support(
+                    row["artifact_id"]
+                )
                 known_evidence = {
                     item["tool_call_id"] for item in row.get("observations") or []
                 }
@@ -887,10 +924,25 @@ class CollaborationCoordinator:
                     for read in row["input_frontier"].get("source_reads", [])
                     for source in read["sources"]
                 )
+                for dep in deps:
+                    dep_row = reusable[dep]
+                    known_evidence.add(dep_row["artifact_id"])
+                    dep_reused_from = dep_row["input_frontier"].get("reused_from")
+                    if dep_reused_from:
+                        known_evidence.add(dep_reused_from)
+                    known_evidence.update(dep_row["verification"]["evidence_ids"])
+                known_evidence.update(
+                    item["evidence_id"]
+                    for item in verified_support.get("receipts", [])
+                )
+                known_evidence.update(
+                    item["source"]["source_ref"]
+                    for item in verified_support.get("source_packets", [])
+                    if item.get("status") == "RESOLVED"
+                )
                 if (
                     same_context
                     and candidate["execution_contract_validation"] == "PARTIAL_MATCH"
-                    and not spec["dependencies"]
                     and row["input_frontier"].get("worker_projection_version") == 1
                     and row["input_frontier"].get("ambient_context_reusable") is True
                     and row["conversation_validation"] == "SOURCE_MESSAGES_VERIFIED"
@@ -1200,15 +1252,21 @@ class CollaborationCoordinator:
                 or current.revision.semantic_validity is not SemanticValidity.CURRENT
             ):
                 raise SourceFrontierChanged("memory evidence is stale or withdrawn")
-            result.append(
-                {
-                    "memory_id": item.memory_id,
-                    "revision_id": item.revision_id,
-                    "content": item.text,
-                    "provenance_refs": list(item.provenance_refs),
-                    "content_hash": digest(current.revision.content),
-                }
-            )
+            row_payload: dict[str, Any] = {
+                "memory_id": item.memory_id,
+                "revision_id": item.revision_id,
+                "content": item.text,
+                "provenance_refs": list(item.provenance_refs),
+                "content_hash": digest(current.revision.content),
+            }
+            raw_status = getattr(item, "applicability_status", None)
+            status_val = getattr(raw_status, "value", raw_status)
+            if status_val in {"UNKNOWN", "AMBIGUOUS"}:
+                row_payload["applicability_status"] = status_val
+                row_payload["applicability_reasons"] = list(
+                    getattr(item, "applicability_reasons", ()) or ()
+                )
+            result.append(row_payload)
         return result
 
     def run_prepared(
@@ -1351,15 +1409,25 @@ class CollaborationCoordinator:
                     for row in experiences
                 ],
             }
+            plan_schema_current = plan_schema(
+                max(
+                    self.policy.max_subtasks,
+                    len(repair["plan"]["subtasks"]) if repair else 1,
+                )
+            )
             plan = self._stage(
                 run_id,
                 "plan",
                 "Planner",
                 base,
                 lambda: repair["plan"] if repair else self.roles.run("Planner", base),
-                PLAN_SCHEMA,
+                plan_schema_current,
             )
-            subtasks = parse_plan(plan, {spec.name for spec in specs})
+            subtasks = parse_plan(
+                plan,
+                {spec.name for spec in specs},
+                max_subtasks=plan_schema_current["properties"]["subtasks"]["maxItems"],
+            )
             graph_id = self.repository.record_graph(
                 run_id,
                 context.task_id,
@@ -1389,12 +1457,16 @@ class CollaborationCoordinator:
                         "source_artifact_id": reused["artifact_id"],
                         "source_input_hash": reused["input_hash"],
                     }
+                    reused_dependencies = {
+                        dep_key: verified[dep_key] for dep_key in subtask.dependencies
+                    }
                     attempt_id = self.repository.record_attempt(
                         run_id,
                         graph_id,
                         subtask.key,
                         {
                             **reused["input_frontier"],
+                            "verified_dependencies": reused_dependencies,
                             "reused_from": reused["artifact_id"],
                         },
                     )
@@ -1431,7 +1503,9 @@ class CollaborationCoordinator:
                         ),
                         "answer": reused["verification"]["answer"],
                         "evidence_ids": reused["verification"]["evidence_ids"],
-                        "input_hash": reused["input_hash"],
+                        "input_hash": reused["input_frontier"].get(
+                            "executor_input_hash", reused["input_hash"]
+                        ),
                         "supporting_evidence": support,
                     }
                     executor_replies[subtask.key] = reused["execution"].get(
@@ -1463,17 +1537,20 @@ class CollaborationCoordinator:
                     if self.journal.get_receipt(ref.removeprefix("receipt:"))
                     is not None
                 ]
-                try:
-                    inputs["source_catalog"] = [
-                        asdict(row)
-                        for row in self.sources.catalog(
-                            inputs["memories"],
-                            dependency_calls,
-                            context.task_id,
-                        )
-                    ]
-                except SourceAccessError as exc:
-                    raise SourceFrontierChanged("source catalog changed") from exc
+                if self.policy.enable_source_escalation:
+                    try:
+                        inputs["source_catalog"] = [
+                            asdict(row)
+                            for row in self.sources.catalog(
+                                inputs["memories"],
+                                dependency_calls,
+                                context.task_id,
+                            )
+                        ]
+                    except SourceAccessError as exc:
+                        raise SourceFrontierChanged("source catalog changed") from exc
+                else:
+                    inputs["source_catalog"] = []
                 selection = self._stage(
                     run_id,
                     "memory:v2:" + subtask.key,
@@ -1701,6 +1778,14 @@ class CollaborationCoordinator:
                         "tool receipt observations changed or are unavailable"
                     ) from exc
                 evidence_ids = {item["evidence_id"] for item in receipts} | selected
+                dep_supports = (
+                    tuple(
+                        row["supporting_evidence"]
+                        for row in inputs["verified_dependencies"].values()
+                    )
+                    if self.policy.enable_supporting_evidence_handoff
+                    else ()
+                )
                 support = self._record_support(
                     run_id,
                     subtask.key,
@@ -1714,10 +1799,7 @@ class CollaborationCoordinator:
                                 if row["memory_id"] in selected
                             ],
                         },
-                        *(
-                            row["supporting_evidence"]
-                            for row in inputs["verified_dependencies"].values()
-                        ),
+                        *dep_supports,
                     ),
                 )
                 evidence_ids.update(row["evidence_id"] for row in support["receipts"])

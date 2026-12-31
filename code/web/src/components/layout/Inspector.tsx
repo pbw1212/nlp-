@@ -10,7 +10,7 @@ import { withErrorTranslation } from '@/lib/errorText'
  * P1 阶段它承担两件真实职责：
  * 1. 数据来源与连接状态（连不上时把真实原因显示出来，而不是假装有数据）；
  * 2. 语义图例 —— 把系统里的状态枚举和颜色对应关系固定下来，
- *    保证后面每一屏用的是同一套视觉语言（答辩时不会出现"同一个 UNKNOWN 两种颜色"）。
+ *    保证后面每一屏用的是同一套视觉语言（不会出现"同一个 UNKNOWN 两种颜色"）。
  */
 export function Inspector() {
   const { view, sourceKind, bridge, source } = useAppState()

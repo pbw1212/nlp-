@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ContextDiagnostics } from '@/types'
 import { useAppState } from '@/state/AppState'
 import { useAsync } from '@/lib/useAsync'
+import { useJobSignal, waitForJob } from '@/lib/jobs'
 import { formatInt, formatRatio } from '@/lib/format'
 import { Badge, Card, EmptyState, KeyValue, SectionLabel } from '@/components/ui/primitives'
 import { Banner as SharedBanner, Hint as SharedHint } from '@/components/ui/feedback'
@@ -20,6 +21,7 @@ export function ContextPage() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const getJobSignal = useJobSignal()
 
   const context = state.data
 
@@ -27,24 +29,19 @@ export function ContextPage() {
     setBusy(true)
     setError(null)
     setMessage('已提交压缩作业，等待完成…')
+    const signal = getJobSignal()
     try {
       const job = await source.compact()
-      // 轮询作业直到终态：不假装"点一下就完成了"
-      for (let attempt = 0; attempt < 120; attempt += 1) {
-        await new Promise((resolve) => window.setTimeout(resolve, 700))
-        const status = await source.getJob(job.jobId)
-        if (status.state === 'SUCCEEDED') {
-          setMessage('压缩完成（只压缩会话上下文，不修改长期记忆）')
-          state.reload()
-          break
-        }
-        if (status.state === 'FAILED') {
-          setError('压缩失败：' + (status.error?.message ?? '未返回原因'))
-          setMessage(null)
-          break
-        }
+      const status = await waitForJob(source, job.jobId, signal)
+      if (status.state === 'SUCCEEDED') {
+        setMessage('压缩完成（只压缩会话上下文，不修改长期记忆）')
+        state.reload()
+      } else {
+        setError('压缩失败：' + (status.error?.message ?? '未返回原因'))
+        setMessage(null)
       }
     } catch (cause) {
+      if (signal.aborted) return
       setError(cause instanceof Error ? cause.message : String(cause))
       setMessage(null)
     } finally {
@@ -110,7 +107,7 @@ export function ContextPage() {
             </div>
           </Card>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 16 }}>
+          <div className="responsive-split" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 16 }}>
             <Card collapsed title="消息与压缩检查点">
               <KeyValue
                 rows={[

@@ -1,5 +1,233 @@
 {
   "enabled": true,
-  "jobs": [],
-  "tasks": []
+  "jobs": [
+    {
+      "created": 1798642871.5428865,
+      "error_code": null,
+      "input": {
+        "kind": "ASSESS",
+        "ledger_hash": "38fbecbd482b2b36da5bc37977d184ff76f1aa4d9e8c2cd52371104d59790e0b",
+        "required_entries": [
+          {
+            "content": "核查 metrics_spec.txt 与 eval_run.txt 的双链指标一致性并输出对比报告",
+            "entry_id": "entry_83218cc5930f4508907009fa8ee69854",
+            "kind": "GOAL"
+          },
+          {
+            "content": "必须严格规划并执行 5 个子任务构成的双链合并 DAG：read_a（读取 metrics_spec.txt）→ audit_a；read_b（读取 eval_run.txt）→ audit_b；merge 依赖 audit_a 与 audit_b。",
+            "entry_id": "entry_turn:turn_dca5629da961:user_p_dag_constraint",
+            "kind": "CONSTRAINT"
+          },
+          {
+            "content": "核查与合并汇报必须保持所有编号与数值精确一致，不得猜测。",
+            "entry_id": "entry_turn:turn_dca5629da961:user_p_exactness_constraint",
+            "kind": "CONSTRAINT"
+          },
+          {
+            "content": "merge 子任务依赖 audit_a 与 audit_b，且无工具，负责合并汇报两侧精确字面字段与数值。",
+            "entry_id": "entry_turn:turn_dca5629da961:user_p_merge_dependency",
+            "kind": "DEPENDENCY"
+          }
+        ],
+        "session_id": "session_0d44099f4871",
+        "source_result_hash": "94e4395e75ef53464bb086d0a8c472a7cd947c818b687a55e31a33e172d43764",
+        "source_run_id": "ma_860ead335a16252627229515",
+        "task_frontier": {
+          "entries": [
+            {
+              "basis": "EXPLICIT",
+              "content_hash": "8aa7b192a73ee7a8261d515ae7473d1a5111b33cc75db6e917359109a9c4179a",
+              "entry_id": "entry_83218cc5930f4508907009fa8ee69854",
+              "kind": "GOAL",
+              "source_kind": "USER",
+              "updated_at": 1798642786.4590318
+            },
+            {
+              "basis": "EXPLICIT",
+              "content_hash": "d70b3c65eae61e55fb678903a8f16eb11ddf5ba52fe15d76e109feb3b0d6ac27",
+              "entry_id": "entry_turn:turn_dca5629da961:user_p_dag_constraint",
+              "kind": "CONSTRAINT",
+              "source_kind": "USER",
+              "updated_at": 1798642788.7593634
+            },
+            {
+              "basis": "EXPLICIT",
+              "content_hash": "219fe87f0a4df663cbe60b7cf5fca1a565dd594615aa4b82cf31cb2728523aac",
+              "entry_id": "entry_turn:turn_dca5629da961:user_p_exactness_constraint",
+              "kind": "CONSTRAINT",
+              "source_kind": "USER",
+              "updated_at": 1798642788.7593634
+            }
+          ],
+          "status": "ACTIVE",
+          "task_id": "task_1_ebaa9e"
+        },
+        "task_id": "task_1_ebaa9e",
+        "trigger": "automatic"
+      },
+      "input_hash": "ec2e06dba629f48a08b5127d968ca8e0007689fdc5ea91d8566fdfbf184509d9",
+      "job_id": "ma_0e0063db6a8f2cbf615e1bdf",
+      "kind": "ASSESS",
+      "result": {
+        "completion_id": "ma_fe81859ce24f6fc465cc4be3",
+        "experience_state": "PENDING",
+        "question": null,
+        "reason": "全部 4 项必需条目均已由实际 read_file 回执与各子任务产物支撑：5 子任务双链合并 DAG 已按约束规划并执行，两份文件字段与数值逐字一致、无猜测，merge 已输出双分支对比汇总。无剩余需求。"
+      },
+      "result_hash": "040a57d17915928e599fc26c7f0ae0e3ce50e0792b3d60c40a5114185ea189e8",
+      "result_json": "{\"completion_id\":\"ma_fe81859ce24f6fc465cc4be3\",\"experience_state\":\"PENDING\",\"question\":null,\"reason\":\"全部 4 项必需条目均已由实际 read_file 回执与各子任务产物支撑：5 子任务双链合并 DAG 已按约束规划并执行，两份文件字段与数值逐字一致、无猜测，merge 已输出双分支对比汇总。无剩余需求。\"}",
+      "session_id": "session_0d44099f4871",
+      "source_run_id": "ma_860ead335a16252627229515",
+      "state": "SUCCEEDED",
+      "task_id": "task_1_ebaa9e"
+    },
+    {
+      "created": 1798642874.624685,
+      "error_code": null,
+      "input": {
+        "completion_hash": "d628db205ad8114f679c4dda7047081b5a185363c88fa1e072bf991386893dce",
+        "completion_id": "ma_fe81859ce24f6fc465cc4be3",
+        "kind": "LEARN",
+        "session_id": "session_0d44099f4871",
+        "source_run_id": "ma_860ead335a16252627229515",
+        "task_id": "task_1_ebaa9e"
+      },
+      "input_hash": "06db6b2c84668aa006db908c395ca5b62d0f621e13ec1b55144d0aa913eeaed6",
+      "job_id": "ma_a9f1c33b6c1f8756e6113186",
+      "kind": "LEARN",
+      "result": {
+        "completion_id": "ma_fe81859ce24f6fc465cc4be3",
+        "experience_id": "ma_c49f30d7256d93117272ab8b",
+        "experience_state": "ACTIVE",
+        "question": null,
+        "reason": "Verified task experience reviewed"
+      },
+      "result_hash": "6a5e80866a04d7b83517e947429c75211e52666886bfb93cb2a49ae841918861",
+      "result_json": "{\"completion_id\":\"ma_fe81859ce24f6fc465cc4be3\",\"experience_id\":\"ma_c49f30d7256d93117272ab8b\",\"experience_state\":\"ACTIVE\",\"question\":null,\"reason\":\"Verified task experience reviewed\"}",
+      "session_id": "session_0d44099f4871",
+      "source_run_id": "ma_860ead335a16252627229515",
+      "state": "SUCCEEDED",
+      "task_id": "task_1_ebaa9e"
+    },
+    {
+      "created": 1798642952.976466,
+      "error_code": null,
+      "input": {
+        "kind": "ASSESS",
+        "ledger_hash": "4b6162338143b65d62719e769bcaedca29351d6cd5dbd69be1f6782c46fb67bb",
+        "required_entries": [
+          {
+            "content": "复用已核验双链核查经验汇总最新 MAPAS-Bench 指标",
+            "entry_id": "entry_c9b7475609f841ec802af90763144643",
+            "kind": "GOAL"
+          },
+          {
+            "content": "使用 read_file 读取 metrics_spec.txt 与 eval_run.txt，并采用 read_a、read_b、merge 三个子任务合并汇报 benchmark_suite、batch_id、observed_tests 与 reuse_mode 的精确字面值；merge 依赖 read_a 与 read_b，无工具子任务直接输出汇总结果。",
+            "entry_id": "entry_turn:turn_ec3fa2aa3ab6:user_prop_1",
+            "kind": "DEPENDENCY"
+          }
+        ],
+        "session_id": "session_0d44099f4871",
+        "source_result_hash": "1cd61e8871f437b3372d92fb9285daec9a35e2872ef38de62d6e38038d2b2188",
+        "source_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+        "task_frontier": {
+          "entries": [
+            {
+              "basis": "EXPLICIT",
+              "content_hash": "c3164775acb35d5555e5acf8ecd391ec6b54020d0d4a6732ca011382e786f147",
+              "entry_id": "entry_c9b7475609f841ec802af90763144643",
+              "kind": "GOAL",
+              "source_kind": "USER",
+              "updated_at": 1798642927.740391
+            }
+          ],
+          "status": "ACTIVE",
+          "task_id": "task_2_88b31f"
+        },
+        "task_id": "task_2_88b31f",
+        "trigger": "automatic"
+      },
+      "input_hash": "b78a65e96f3afd70ae2fe8d4e07790cdc15449ef976343274722fe070258d65e",
+      "job_id": "ma_f98295bf1fff594e71773342",
+      "kind": "ASSESS",
+      "result": {
+        "completion_id": "ma_d4290749bf769b3527c7bf9e",
+        "experience_state": "PENDING",
+        "question": null,
+        "reason": "三个子任务 read_a、read_b、merge 均已验证 PASS，四字段精确字面值均来自实际读取回执原文，无未满足需求。"
+      },
+      "result_hash": "42fb0e49ca67c7e84c48e3b30da41a755681dcd5b5a01555bb4f3c24f427b470",
+      "result_json": "{\"completion_id\":\"ma_d4290749bf769b3527c7bf9e\",\"experience_state\":\"PENDING\",\"question\":null,\"reason\":\"三个子任务 read_a、read_b、merge 均已验证 PASS，四字段精确字面值均来自实际读取回执原文，无未满足需求。\"}",
+      "session_id": "session_0d44099f4871",
+      "source_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+      "state": "SUCCEEDED",
+      "task_id": "task_2_88b31f"
+    },
+    {
+      "created": 1798642954.7751303,
+      "error_code": null,
+      "input": {
+        "completion_hash": "68ea2bca8ded3ec9c483eab1c0cfeb276b23828b8f04e1e80fc808c4d64bbf70",
+        "completion_id": "ma_d4290749bf769b3527c7bf9e",
+        "kind": "LEARN",
+        "session_id": "session_0d44099f4871",
+        "source_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+        "task_id": "task_2_88b31f"
+      },
+      "input_hash": "22de6e68ccbc10bf60ecb59fc3bdfc092f1450ae4174124fb4cfa292c9200aea",
+      "job_id": "ma_a5e3c544e6d0410513aa36f9",
+      "kind": "LEARN",
+      "result": {
+        "completion_id": "ma_d4290749bf769b3527c7bf9e",
+        "experience_id": "ma_7e9d7becf07aaffbb8c2d370",
+        "experience_state": "ACTIVE",
+        "question": null,
+        "reason": "Verified task experience reviewed"
+      },
+      "result_hash": "659987139b109db32903fe8ab45c9f9769e9da1c2a8fc9a06f8509d505647991",
+      "result_json": "{\"completion_id\":\"ma_d4290749bf769b3527c7bf9e\",\"experience_id\":\"ma_7e9d7becf07aaffbb8c2d370\",\"experience_state\":\"ACTIVE\",\"question\":null,\"reason\":\"Verified task experience reviewed\"}",
+      "session_id": "session_0d44099f4871",
+      "source_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+      "state": "SUCCEEDED",
+      "task_id": "task_2_88b31f"
+    }
+  ],
+  "tasks": [
+    {
+      "current_experience_state": "ACTIVE",
+      "current_result_validity": "VALID",
+      "detail": {
+        "completion_id": "ma_d4290749bf769b3527c7bf9e",
+        "experience_id": "ma_7e9d7becf07aaffbb8c2d370",
+        "experience_state": "ACTIVE",
+        "question": null,
+        "reason": "Verified task experience reviewed"
+      },
+      "source_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+      "state": "COMPLETED",
+      "task_id": "task_2_88b31f",
+      "usage": {
+        "charged_units": 96363,
+        "model_calls": 21
+      }
+    },
+    {
+      "current_experience_state": "ACTIVE",
+      "current_result_validity": "VALID",
+      "detail": {
+        "completion_id": "ma_fe81859ce24f6fc465cc4be3",
+        "experience_id": "ma_c49f30d7256d93117272ab8b",
+        "experience_state": "ACTIVE",
+        "question": null,
+        "reason": "Verified task experience reviewed"
+      },
+      "source_run_id": "ma_860ead335a16252627229515",
+      "state": "COMPLETED",
+      "task_id": "task_1_ebaa9e",
+      "usage": {
+        "charged_units": 149298,
+        "model_calls": 39
+      }
+    }
+  ]
 }

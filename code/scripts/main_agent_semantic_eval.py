@@ -814,7 +814,7 @@ def run_evaluation_suite(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Main Agent Real-Provider Semantic Baseline Evaluation")
-    parser.add_argument("--manifest", default="benchmarks/main_agent_semantic_baseline_v1.json", help="Path to benchmark manifest JSON")
+    parser.add_argument("--manifest", default="03_自建评测基准数据集/main_agent_semantic_baseline_v1.json", help="Path to benchmark manifest JSON")
     parser.add_argument("--smoke-only", action="store_true", help="Run 3-case provider smoke only")
     parser.add_argument("--smoke-pacing-seconds", type=float, default=0.0, help="Pacing delay between smoke cases in seconds")
     parser.add_argument("--resume", action="store_true", help="Resume evaluation from atomic checkpoint")

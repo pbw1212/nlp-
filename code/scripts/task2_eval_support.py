@@ -23,7 +23,7 @@ from src.memory.retrieval.recall import MemoryRecallEngine
 from src.memory.storage.sqlite_manager import SQLiteMemoryManager
 
 
-DATASET_ROOT = Path(__file__).resolve().parents[2] / "benchmarks/task2/applicability_eval_v1"
+DATASET_ROOT = Path(__file__).resolve().parents[2] / "03_自建评测基准数据集/task2/applicability_eval_v1"
 K_VALUES = (1, 2, 4, 8)
 METHODS = ("B0_RECALL_ONLY", "B1_PERMISSIVE", "B1_STRICT", "B2_APPLICABILITY")
 SUBSETS = ("supported", "rich_reasoning")

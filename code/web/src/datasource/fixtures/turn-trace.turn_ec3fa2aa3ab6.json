@@ -1,0 +1,40 @@
+{
+  "request_id": "query:turn_ec3fa2aa3ab6",
+  "schema_version": 2,
+  "selected_memory_ids": [],
+  "session_id": "session_0d44099f4871",
+  "sufficiency": {
+    "missing_aspect_count": 0,
+    "reason_codes": [
+      "NO_ELIGIBLE_EVIDENCE"
+    ],
+    "status": "INSUFFICIENT",
+    "uncertain_memory_ids": [],
+    "unresolved_conflict_memory_ids": []
+  },
+  "task_id": "task_2_88b31f",
+  "trace": {
+    "applicability": {
+      "assessment_count": 0,
+      "rejected_count": 0,
+      "warning_count": 0
+    },
+    "evidence_candidate_count": 0,
+    "evidence_candidates": [],
+    "recall": {
+      "candidate_counts": {},
+      "query_variants": [
+        "请使用 read_file 读取 metrics_spec.txt 与 eval_run.txt，采用 read_a、read_b、merge 三个子任务（merge 依赖前两者，无工具子任务直接输出汇总结果）合并汇报 benchmark_suite、batch_id、observed_tests 与 reuse_mode 的精确字面值。"
+      ],
+      "stages": [
+        "lexical_bm25",
+        "graph_skipped"
+      ],
+      "warnings": [
+        "empty_current_corpus"
+      ]
+    }
+  },
+  "turn_id": "turn_ec3fa2aa3ab6",
+  "warnings": []
+}

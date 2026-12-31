@@ -16,6 +16,19 @@ import type { TurnBlock } from './eventModel'
 const JOB_POLL_MS = 700
 const EVENT_PAGE_LIMIT = 1000
 
+async function readEventPages(source: DataSource, threadId: string, afterSequence: number) {
+  const events: AgentEvent[] = []
+  let cursor = afterSequence
+  for (;;) {
+    const page = await source.readEvents({ afterSequence: cursor, threadId, limit: EVENT_PAGE_LIMIT })
+    events.push(...page.events)
+    if (page.nextSequence <= cursor || page.events.length < EVENT_PAGE_LIMIT) {
+      return { events, nextSequence: Math.max(cursor, page.nextSequence) }
+    }
+    cursor = page.nextSequence
+  }
+}
+
 export interface ChatSession {
   threads: Thread[]
   activeThread: Thread | null
@@ -77,10 +90,16 @@ export function useChatSession(source: DataSource): ChatSession {
   const activeThreadIdRef = useRef<string | null>(null)
   const sourceRef = useRef(source)
   sourceRef.current = source
+  const mountedRef = useRef(false)
+  const selectionRef = useRef(0)
+  const dataRequestRef = useRef(0)
+  const pollingRef = useRef(0)
+  const busyRef = useRef(false)
 
   const stopPolling = useCallback(() => {
+    pollingRef.current += 1
     if (pollTimerRef.current !== null) {
-      window.clearInterval(pollTimerRef.current)
+      window.clearTimeout(pollTimerRef.current)
       pollTimerRef.current = null
     }
   }, [])
@@ -88,16 +107,15 @@ export function useChatSession(source: DataSource): ChatSession {
   const loadThreadData = useCallback(
     async (threadId: string, opts?: { resetEvents?: boolean }) => {
       const ds = sourceRef.current
+      const selection = selectionRef.current
+      const request = ++dataRequestRef.current
       const [nextMessages, nextApprovals, nextUnfinished, eventPage] = await Promise.all([
         ds.readMessages(threadId),
         ds.listApprovals(threadId),
         ds.listUnfinishedTurns(threadId),
-        ds.readEvents({
-          afterSequence: opts?.resetEvents === true ? 0 : cursorRef.current,
-          threadId,
-          limit: EVENT_PAGE_LIMIT,
-        }),
+        readEventPages(ds, threadId, opts?.resetEvents === true ? 0 : cursorRef.current),
       ])
+      if (!mountedRef.current || request !== dataRequestRef.current || selection !== selectionRef.current || activeThreadIdRef.current !== threadId) return
       setMessages(nextMessages)
       setApprovals(nextApprovals)
       setUnfinishedTurns(nextUnfinished)
@@ -109,6 +127,7 @@ export function useChatSession(source: DataSource): ChatSession {
 
   const loadThreads = useCallback(async () => {
     const list = await sourceRef.current.listThreads()
+    if (!mountedRef.current) return list
     setThreads(list)
     // 幽灵会话清理：后端已不存在的会话不能继续占着选中态
     const activeId = activeThreadIdRef.current
@@ -117,6 +136,8 @@ export function useChatSession(source: DataSource): ChatSession {
       setActiveThread(null)
       setMessages([])
       setEvents([])
+      setApprovals([])
+      setUnfinishedTurns([])
       cursorRef.current = 0
     } else if (activeId !== null) {
       const refreshed = list.find((item) => item.threadId === activeId)
@@ -127,11 +148,12 @@ export function useChatSession(source: DataSource): ChatSession {
 
   /** 首次挂载：拉会话列表；如果已有会话，自动选中第一个（不擅自 resume，只读消息） */
   useEffect(() => {
+    mountedRef.current = true
     let cancelled = false
     void (async () => {
       try {
         const list = await loadThreads()
-        if (cancelled || list.length === 0) return
+        if (cancelled || list.length === 0 || activeThreadIdRef.current !== null) return
         const first = list[0]!
         setActiveThread(first)
         activeThreadIdRef.current = first.threadId
@@ -142,12 +164,16 @@ export function useChatSession(source: DataSource): ChatSession {
     })()
     return () => {
       cancelled = true
+      mountedRef.current = false
+      selectionRef.current += 1
       stopPolling()
     }
   }, [loadThreads, loadThreadData, stopPolling])
 
   const selectThread = useCallback(
     async (threadId: string) => {
+      if (busyRef.current) return
+      const selection = ++selectionRef.current
       setError(null)
       setNotice(null)
       const target = threads.find((item) => item.threadId === threadId)
@@ -159,6 +185,7 @@ export function useChatSession(source: DataSource): ChatSession {
         activeThreadIdRef.current = target.threadId
         setMessages([])
         setEvents([])
+        setApprovals([])
         setUnfinishedTurns([])
         cursorRef.current = 0
         return
@@ -166,15 +193,18 @@ export function useChatSession(source: DataSource): ChatSession {
       try {
         // resume 有副作用（多 Agent 模式会推进修复/闭环），但这是"切换会话"的既有语义
         const thread = await sourceRef.current.resumeThread(threadId)
+        if (!mountedRef.current || selection !== selectionRef.current) return
         setPendingMessage(null)
         setActiveThread(thread)
         activeThreadIdRef.current = thread.threadId
         setMessages([])
         setEvents([])
+        setApprovals([])
         setUnfinishedTurns([])
         cursorRef.current = 0
         await loadThreadData(thread.threadId, { resetEvents: true })
       } catch (cause) {
+        if (!mountedRef.current || selection !== selectionRef.current) return
         // 会话可能已被清掉：刷新列表让幽灵消失，并给一句人能看懂的话
         await loadThreads().catch(() => undefined)
         setError(describeError(cause))
@@ -185,15 +215,19 @@ export function useChatSession(source: DataSource): ChatSession {
 
   const createThread = useCallback(
     async (title?: string) => {
+      if (busyRef.current) return
+      const selection = ++selectionRef.current
       setError(null)
       setNotice(null)
       try {
         const thread = await sourceRef.current.createThread(title)
         await loadThreads()
+        if (!mountedRef.current || selection !== selectionRef.current) return
         setActiveThread(thread)
         activeThreadIdRef.current = thread.threadId
         setMessages([])
         setEvents([])
+        setApprovals([])
         setUnfinishedTurns([])
         cursorRef.current = 0
       } catch (cause) {
@@ -273,6 +307,11 @@ export function useChatSession(source: DataSource): ChatSession {
           setActiveThread(null)
           setMessages([])
           setEvents([])
+          setApprovals([])
+          setUnfinishedTurns([])
+          setPendingMessage(null)
+          setNotice(null)
+          selectionRef.current += 1
           cursorRef.current = 0
         }
         await loadThreads()
@@ -284,61 +323,74 @@ export function useChatSession(source: DataSource): ChatSession {
     [loadThreads],
   )
 
-  /** 轮询作业：同时增量读事件，并把终态写回界面 */  const watchJob = useCallback(
+  /** Schedule the next poll only after the previous request has settled. */
+  const watchJob = useCallback(
     (jobId: string) => {
       stopPolling()
-      const ds = () => sourceRef.current
-      pollTimerRef.current = window.setInterval(() => {
-        void (async () => {
-          const threadId = activeThreadIdRef.current
+      const generation = pollingRef.current
+      const ds = sourceRef.current
+      const threadId = activeThreadIdRef.current
+      const current = () => mountedRef.current && generation === pollingRef.current
+      const poll = async () => {
           try {
             if (threadId !== null) {
               // 同时拉事件与消息：消息让"用户提问/助手回答"尽早出现，
               // 事件让"阶段/工具/审批"逐项出现。两者都来自后端，不做本地臆造。
               const [page, latestMessages] = await Promise.all([
-                ds().readEvents({
+                ds.readEvents({
                   afterSequence: cursorRef.current,
                   threadId,
                   limit: EVENT_PAGE_LIMIT,
                 }),
-                ds().readMessages(threadId),
+                ds.readMessages(threadId),
               ])
+              if (!current()) return
               if (page.events.length > 0) {
                 cursorRef.current = page.nextSequence
                 setEvents((prev) => [...prev, ...page.events])
               }
               setMessages(latestMessages)
             }
-            const job = await ds().getJob(jobId)
+            const job = await ds.getJob(jobId)
+            if (!current()) return
             if (job.state === 'SUCCEEDED' || job.state === 'FAILED') {
-              stopPolling()
-              setBusy(false)
+              setNotice(null)
               if (job.state === 'FAILED') {
                 setError(job.error?.message ?? '作业失败（未返回原因）')
-              } else {
-                setNotice(null)
               }
               setPendingMessage(null)
               if (threadId !== null) {
                 await loadThreadData(threadId)
               }
               const list = await loadThreads()
-              const current = list.find((item) => item.threadId === threadId)
-              if (current !== undefined) setActiveThread(current)
+              if (!current()) return
+              const thread = list.find((item) => item.threadId === threadId)
+              if (thread !== undefined) setActiveThread(thread)
+              busyRef.current = false
+              setBusy(false)
+              stopPolling()
+              return
             }
           } catch (cause) {
+            if (!current()) return
             stopPolling()
+            busyRef.current = false
             setBusy(false)
+            setNotice(null)
+            setPendingMessage(null)
             setError(describeError(cause))
+            return
           }
-        })()
-      }, JOB_POLL_MS)
+          if (current()) pollTimerRef.current = window.setTimeout(() => void poll(), JOB_POLL_MS)
+      }
+      pollTimerRef.current = window.setTimeout(() => void poll(), JOB_POLL_MS)
     },
     [loadThreadData, loadThreads, stopPolling],
   )
 
   const send = useCallback(
     async (input: string) => {
+      if (busyRef.current) return
       const threadId = activeThreadIdRef.current
       if (threadId === null) {
         setError('还没有选中的会话，请先新建一个会话')
@@ -346,6 +398,8 @@ export function useChatSession(source: DataSource): ChatSession {
       }
       const trimmed = input.trim()
       if (trimmed.length === 0) return
+      busyRef.current = true
+      dataRequestRef.current += 1
 
       // 1) 立即本地显示用户消息（不等 startTurn 返回，更不等轮询）
       const optimisticMessage: Message = {
@@ -362,8 +416,11 @@ export function useChatSession(source: DataSource): ChatSession {
 
       try {
         const job = await sourceRef.current.startTurn(threadId, trimmed)
+        if (!mountedRef.current) return
         watchJob(job.jobId)
       } catch (cause) {
+        if (!mountedRef.current) return
+        busyRef.current = false
         setPendingMessage(null)
         setBusy(false)
         setNotice(null)
@@ -375,13 +432,18 @@ export function useChatSession(source: DataSource): ChatSession {
 
   const decide = useCallback(
     async (pendingActionId: string, decision: 'CONFIRM' | 'REJECT') => {
+      if (busyRef.current) return
+      busyRef.current = true
       setError(null)
       setNotice(decision === 'CONFIRM' ? '已确认，正在执行…' : '已拒绝，正在处理…')
       setBusy(true)
       try {
         const job = await sourceRef.current.decideApproval(pendingActionId, decision)
+        if (!mountedRef.current) return
         watchJob(job.jobId)
       } catch (cause) {
+        if (!mountedRef.current) return
+        busyRef.current = false
         setBusy(false)
         setNotice(null)
         setError(describeError(cause))
@@ -393,18 +455,23 @@ export function useChatSession(source: DataSource): ChatSession {
   /** 继续执行一个未完成的轮次：桥接恢复作业，随后与普通作业一样轮询 */
   const resumeUnfinished = useCallback(
     async (turnId: string) => {
+      if (busyRef.current) return
       const threadId = activeThreadIdRef.current
       if (threadId === null) {
         setError('还没有选中的会话')
         return
       }
+      busyRef.current = true
       setError(null)
       setNotice('正在恢复未完成的轮次…')
       setBusy(true)
       try {
         const job = await sourceRef.current.resumeTurn(threadId, turnId)
+        if (!mountedRef.current) return
         watchJob(job.jobId)
       } catch (cause) {
+        if (!mountedRef.current) return
+        busyRef.current = false
         setBusy(false)
         setNotice(null)
         setError(describeError(cause))
@@ -414,13 +481,15 @@ export function useChatSession(source: DataSource): ChatSession {
   )
 
   const reload = useCallback(async () => {
+    if (busyRef.current) return
     const threadId = activeThreadIdRef.current
     setError(null)
     try {
       const list = await loadThreads()
       if (threadId === null) return
       const current = list.find((item) => item.threadId === threadId)
-      if (current !== undefined) setActiveThread(current)
+      if (current === undefined) return
+      setActiveThread(current)
       await loadThreadData(threadId)
     } catch (cause) {
       setError(describeError(cause))

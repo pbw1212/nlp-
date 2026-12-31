@@ -8,7 +8,8 @@
 --------
 ``PersonalAgentApp`` 不是线程安全的，因此所有会读写其状态的调用都投递到
 **单个 worker 线程**串行执行；HTTP 线程只负责解析请求、排队、取结果。
-唯一的例外是事件读取：``AgentEventStore`` / ``AgentEventStream`` 内部自带锁，
+只读消息和事件不经过 worker：会话仓库每次读取独立打开 SQLite 连接；
+``AgentEventStore`` / ``AgentEventStream`` 内部自带锁，
 并且每次调用都独立打开 SQLite 连接，本身就是为多客户端订阅设计的
 （见 ``src/memory/runtime/events.py``），因此 ``GET /api/events`` 与 SSE 的补发、
 增量轮询直接读事件存储，避免一个长 turn 把实时推送和前端游标也堵住。
@@ -55,6 +56,7 @@ if _BRIDGE_DIR not in sys.path:
 from session_transfer import export_session as _transfer_export_session  # noqa: E402
 from session_transfer import import_session as _transfer_import_session  # noqa: E402
 from src.memory.collaboration.repository import CoordinationConflict
+from src.memory.core.errors import MemoryNotFoundError
 from src.memory.llm.errors import ProviderError
 
 PROTOCOL_VERSION = "mapas-web-bridge/1"
@@ -344,6 +346,7 @@ class WebBridge:
     @app.setter
     def app(self, value: PersonalAgentApp) -> None:
         self._app = value
+        self._mode = value.execution_mode
 
     # ---- 输出降噪 ------------------------------------------------------
     #
@@ -402,25 +405,7 @@ class WebBridge:
         if self.has_active_jobs():
             raise RuntimeError("当前还有排队或执行中的作业，等它结束再切换模式")
 
-        old_app = self.app
-        old_mode = old_app.execution_mode
-        try:
-            old_app.close()
-        except Exception:  # noqa: BLE001 - 关闭失败不应该阻止切换
-            pass
-
-        try:
-            new_app = PersonalAgentApp(data_dir=self._data_dir, execution_mode=mode)
-        except Exception:
-            # 回滚：尽量把旧模式重新拉起来，避免桥接整体不可用
-            try:
-                self.app = PersonalAgentApp(data_dir=self._data_dir, execution_mode=old_mode)
-            except Exception:  # noqa: BLE001
-                self.app = old_app
-            raise
-
-        self.app = new_app
-        return self.meta()
+        return self._rebuild_app(mode)
 
     # ---- API Key 只写管理 ----------------------------------------------
     #
@@ -607,19 +592,24 @@ class WebBridge:
 
     def reload_app(self) -> Dict[str, Any]:
         """用同一数据目录、同一模式重建 app（让新的 API Key 生效；也可从降级态恢复）。"""
+        return self._rebuild_app(self._mode)
+
+    def _rebuild_app(self, mode: str) -> Dict[str, Any]:
+        """Only retire the current app after its replacement is ready."""
         old_app = self._app
-        mode = self._mode
+        new_app = PersonalAgentApp(data_dir=self._data_dir, execution_mode=mode)
+        try:
+            if old_app is not None and new_app.conversation_repo.get_session(old_app.active_session_id):
+                new_app.resume_session(old_app.active_session_id)
+        except BaseException:
+            new_app.close()
+            raise
+        self.app = new_app
         if old_app is not None:
             try:
                 old_app.close()
             except Exception:  # noqa: BLE001
                 pass
-        try:
-            new_app = PersonalAgentApp(data_dir=self._data_dir, execution_mode=mode)
-        except Exception:
-            self._app = old_app
-            raise
-        self._app = new_app
         return self.meta()
 
 
@@ -696,9 +686,10 @@ class WebBridge:
         return job
 
     def start_turn_job(self, thread_id: str, user_input: str) -> _Job:
-        app = self.app
+        self.app  # Refuse immediately when the bridge is not configured.
 
         def operation() -> AgentResult:
+            app = self.app
             if app.active_session_id != thread_id:
                 if not app.resume_session(thread_id):
                     raise ThreadNotFound(thread_id)
@@ -710,9 +701,10 @@ class WebBridge:
         return self._start_job("turn", operation, thread_id=thread_id)
 
     def start_turn_resume_job(self, thread_id: str, turn_id: str) -> _Job:
-        app = self.app
+        self.app
 
         def operation() -> AgentResult:
+            app = self.app
             if app.active_session_id != thread_id:
                 if not app.resume_session(thread_id):
                     raise ThreadNotFound(thread_id)
@@ -731,9 +723,10 @@ class WebBridge:
         decision: ConfirmationDecision,
         thread_id: Optional[str],
     ) -> _Job:
-        app = self.app
+        self.app
 
         def operation() -> AgentResult:
+            app = self.app
             if thread_id is not None and app.active_session_id != thread_id:
                 if not app.resume_session(thread_id):
                     raise ThreadNotFound(thread_id)
@@ -753,7 +746,8 @@ class WebBridge:
     def start_compact_job(self) -> _Job:
         """显式压缩当前会话；作业体与 http.ts 的 compact() 对齐。"""
 
-        return self._start_job("compact", self.app.compact_current_session)
+        self.app
+        return self._start_job("compact", lambda: self.app.compact_current_session())
 
     # ---- 以下方法只会在 worker 线程里被调用 ----------------------------
 
@@ -854,7 +848,12 @@ class WebBridge:
             raise ThreadNotFound(thread_id)
 
     def read_messages(self, thread_id: str) -> List[Dict[str, Any]]:
-        self._require_thread(thread_id)
+        # Capture one app generation. Repository reads use independent SQLite
+        # connections and never touch mutable conversation context.
+        app = self.app
+        repo = app.conversation_repo
+        if thread_id != app.active_session_id and repo.get_session(thread_id) is None:
+            raise ThreadNotFound(thread_id)
         return [
             {
                 "messageId": message.message_id,
@@ -863,7 +862,7 @@ class WebBridge:
                 "content": message.content,
                 "createdAt": message.created_at,
             }
-            for message in self.app.conversation_repo.list_messages(thread_id)
+            for message in repo.list_messages(thread_id)
         ]
 
     def read_unfinished(self, thread_id: str) -> List[Dict[str, Any]]:
@@ -1548,11 +1547,33 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
         self._write_cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
+        # A rejected request may still have unread body bytes. Never interpret
+        # those bytes as the next HTTP request on a persistent connection.
+        if not getattr(self, "_body_consumed", True):
+            self.close_connection = True
+            self.send_header("Connection", "close")
         if extra_headers:
             for key, value in extra_headers.items():
                 self.send_header(key, value)
         self.end_headers()
         self.wfile.write(data)
+        if not getattr(self, "_body_consumed", True):
+            # On Windows, closing a socket with unread incoming bytes can reset
+            # the connection before the client receives this error response.
+            # Drain only a bounded, declared body, with a short total read wait.
+            raw_length = self.headers.get("Content-Length") or ""
+            if raw_length.isascii() and raw_length.isdigit() and int(raw_length) <= MAX_REQUEST_BYTES:
+                try:
+                    remaining = int(raw_length)
+                    deadline = time.monotonic() + 0.1
+                    while remaining and time.monotonic() < deadline:
+                        self.connection.settimeout(max(0.001, deadline - time.monotonic()))
+                        chunk = self.rfile.read1(min(remaining, 65536))
+                        if not chunk:
+                            break
+                        remaining -= len(chunk)
+                except OSError:
+                    pass
 
     def _try_send_json(self, status: int, payload: Dict[str, Any]) -> None:
         try:
@@ -1612,9 +1633,13 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
                 provided = values[-1]
         if not provided:
             return False
-        return secrets.compare_digest(str(provided), expected)
+        return secrets.compare_digest(str(provided).encode("utf-8"), expected.encode("utf-8"))
 
     def _read_json_body(self) -> Dict[str, Any]:
+        if self.headers.get("Transfer-Encoding"):
+            raise ValueError("不支持 Transfer-Encoding，请使用 Content-Length")
+        if len(self.headers.get_all("Content-Length", [])) > 1:
+            raise ValueError("Content-Length 不能重复")
         raw_length = self.headers.get("Content-Length")
         if raw_length is None or not raw_length.strip():
             return {}
@@ -1627,6 +1652,9 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
         if length > MAX_REQUEST_BYTES:
             raise RequestTooLarge()
         data = self.rfile.read(length) if length else b""
+        if len(data) != length:
+            raise ValueError("请求体长度与 Content-Length 不符")
+        self._body_consumed = True
         if not data.strip():
             return {}
         try:
@@ -1638,6 +1666,10 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
         return body
 
     def _handle(self, method: str) -> None:
+        self._body_consumed = (
+            (self.headers.get("Content-Length") or "0").strip() == "0"
+            and not self.headers.get("Transfer-Encoding")
+        )
         try:
             parsed = urllib.parse.urlsplit(self.path)
             self._query = urllib.parse.parse_qs(
@@ -1699,6 +1731,8 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
             self._try_send_json(413, {"error": "请求体过大"})
         except ThreadNotFound as exc:
             self._try_send_json(404, {"error": f"未找到会话：{exc.thread_id}"})
+        except MemoryNotFoundError:
+            self._try_send_json(404, {"error": "未找到该记忆"})
         except CollaborationRunNotFound as exc:
             self._try_send_json(404, {"error": f"未找到协作运行：{exc}"})
         except MethodNotAllowed as exc:
@@ -1918,9 +1952,7 @@ class BridgeRequestHandler(BaseHTTPRequestHandler):
                 if method != "GET":
                     self._method_not_allowed("GET")
                     return
-                messages = bridge.worker.call(
-                    lambda: bridge.read_messages(thread_id)
-                )
+                messages = bridge.read_messages(thread_id)
                 self._send_json(200, {"messages": messages})
                 return
             if action == "unfinished":

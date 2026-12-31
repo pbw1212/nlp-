@@ -23,6 +23,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sqlite3
 import time
@@ -65,7 +66,7 @@ def export_session(db_path: str, session_id: str) -> dict:
             }
             for row in connection.execute(
                 "SELECT turn_id, role, content, created_at FROM conversation_messages "
-                "WHERE session_id = ? ORDER BY created_at",
+                "WHERE session_id = ? ORDER BY created_at, rowid",
                 (session_id,),
             )
         ]
@@ -94,7 +95,10 @@ def _validate_import_payload(payload: object) -> tuple[str, list[dict]]:
     thread = payload.get("thread")
     if not isinstance(thread, dict):
         raise ValueError("缺少 thread 字段")
-    title = str(thread.get("title") or "").strip()
+    raw_title = thread.get("title")
+    if not isinstance(raw_title, str):
+        raise ValueError("会话标题必须是字符串")
+    title = raw_title.strip()
     if title == "":
         raise ValueError("会话标题不能为空")
     raw_messages = payload.get("messages")
@@ -104,6 +108,8 @@ def _validate_import_payload(payload: object) -> tuple[str, list[dict]]:
         raise ValueError(f"消息过多（上限 {MAX_IMPORT_MESSAGES} 条）")
 
     messages: list[dict] = []
+    turn_ids: dict[str, str] = {}
+    current_turn = ""
     for index, item in enumerate(raw_messages):
         if not isinstance(item, dict):
             raise ValueError(f"第 {index + 1} 条消息格式不正确")
@@ -114,11 +120,25 @@ def _validate_import_payload(payload: object) -> tuple[str, list[dict]]:
         if not isinstance(content, str):
             raise ValueError(f"第 {index + 1} 条消息的内容必须是字符串")
         created_at = item.get("createdAt")
-        if not isinstance(created_at, (int, float)):
+        if created_at is None:
             created_at = time.time() + index / 1000.0
+        else:
+            try:
+                valid_time = type(created_at) in (int, float) and math.isfinite(created_at)
+            except OverflowError:
+                valid_time = False
+            if not valid_time:
+                raise ValueError(f"第 {index + 1} 条消息的时间必须是有限数值")
+        original_turn = item.get("turnId")
+        if original_turn is not None and not isinstance(original_turn, str):
+            raise ValueError(f"第 {index + 1} 条消息的 turnId 必须是字符串")
+        if original_turn:
+            current_turn = turn_ids.setdefault(original_turn, f"turn_import_{uuid.uuid4().hex}")
+        elif role == "USER" or not current_turn:
+            current_turn = f"turn_import_{uuid.uuid4().hex}"
         messages.append(
             {
-                "turn_id": str(item.get("turnId") or f"turn_import_{uuid.uuid4().hex[:10]}"),
+                "turn_id": current_turn,
                 "role": role,
                 "content": content,
                 "created_at": float(created_at),
@@ -132,8 +152,8 @@ def import_session(db_path: str, payload: object) -> dict:
     title, messages = _validate_import_payload(payload)
     session_id = f"session_{uuid.uuid4().hex[:12]}"
     now = time.time()
-    created = messages[0]["created_at"] if messages else now
-    updated = messages[-1]["created_at"] if messages else now
+    created = min((item["created_at"] for item in messages), default=now)
+    updated = max((item["created_at"] for item in messages), default=now)
     import_title = f"{title}（导入）"[:MAX_TITLE_LENGTH]
 
     connection = _connect(db_path)

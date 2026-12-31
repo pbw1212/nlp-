@@ -1,0 +1,40 @@
+{
+  "request_id": "query:turn_dca5629da961",
+  "schema_version": 2,
+  "selected_memory_ids": [],
+  "session_id": "session_0d44099f4871",
+  "sufficiency": {
+    "missing_aspect_count": 0,
+    "reason_codes": [
+      "NO_ELIGIBLE_EVIDENCE"
+    ],
+    "status": "INSUFFICIENT",
+    "uncertain_memory_ids": [],
+    "unresolved_conflict_memory_ids": []
+  },
+  "task_id": "task_1_ebaa9e",
+  "trace": {
+    "applicability": {
+      "assessment_count": 0,
+      "rejected_count": 0,
+      "warning_count": 0
+    },
+    "evidence_candidate_count": 0,
+    "evidence_candidates": [],
+    "recall": {
+      "candidate_counts": {},
+      "query_variants": [
+        "请使用 read_file 读取 metrics_spec.txt 与 eval_run.txt 并完成双分支两阶段核查汇总。必须严格规划以下 5 个子任务（构成双链合并 DAG）：1) read_a（无依赖，用 read_file 读取 metrics_spec.txt）；2) audit_a（仅依赖 read_a，无工具，核对整理 A 分支关键字段字面值）；3) read_b（无依赖，用 read_file 读取 eval_run.txt）；4) audit_b（仅依赖 read_b，无工具，核对整理 B 分支关键字段字面值）；5) merge（依赖 audit_a 与 audit_b，无工具，合并汇报两侧精确字面字段与数值）。保持所有编号与数值精确一致，不得猜测。"
+      ],
+      "stages": [
+        "lexical_bm25",
+        "graph_skipped"
+      ],
+      "warnings": [
+        "empty_current_corpus"
+      ]
+    }
+  },
+  "turn_id": "turn_dca5629da961",
+  "warnings": []
+}

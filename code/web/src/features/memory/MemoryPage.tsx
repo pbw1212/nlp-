@@ -151,7 +151,7 @@ export function MemoryPage() {
       {actionError !== null && <Banner message={actionError} />}
       {list.error !== null && <Banner message={list.error} />}
 
-      <div style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', gap: 16 }}>
+      <div className="responsive-split" style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', gap: 16 }}>
         <Card
           title={showRecycle ? '回收站' : '当前有效记忆'}
           description={`共 ${memories.length} 条`}

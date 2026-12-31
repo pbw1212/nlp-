@@ -1,0 +1,56 @@
+[
+  {
+    "change_kind": "ADD",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "23b5f3ea51df907c02f149ef47af6d49d041912d0d87f759fb3100d08913bf4b",
+        "controlled_excerpt": "本地推理与桥接网关端口设为 8780",
+        "message_id": null,
+        "observed_at": 1798642959.6738033,
+        "provenance_id": "prov_badd635e66ea4182904d2c1198c68bce",
+        "session_id": null,
+        "source_event_id": "evt_3abc57058d51490e8c78210e40a53126",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_b28b9700c82742288a0cf6ad5d22d284",
+    "revision_no": 1
+  },
+  {
+    "change_kind": "CORRECT",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "4bb8287798ef5125edc944582903112b2f568c3c1ec2280258b594371e3e5644",
+        "controlled_excerpt": "本地推理与桥接网关端口阶段性调整为 8785（前端联调期）",
+        "message_id": null,
+        "observed_at": 1798642960.87654,
+        "provenance_id": "prov_2ea7d086745e4c5e9dc7923f45f33684",
+        "session_id": null,
+        "source_event_id": "showcase-port-rev-2",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_cd54df77b1b54a9b9c362aa62871db04",
+    "revision_no": 2
+  },
+  {
+    "change_kind": "CORRECT",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "e5ae9d2ba2a35fdf9be7ce9a45d131cd1628a899c9beed35f010b017dd616278",
+        "controlled_excerpt": "本地桥接主网关端口统一固定为 8787，前端开发端口为 5173",
+        "message_id": null,
+        "observed_at": 1798642960.8887634,
+        "provenance_id": "prov_2196de041163423b877f9cea5bf9cc63",
+        "session_id": null,
+        "source_event_id": "showcase-port-rev-3",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_d9b84eeffacd42ecaf1738d78b435ff8",
+    "revision_no": 3
+  }
+]

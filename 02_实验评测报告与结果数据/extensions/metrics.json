@@ -1,0 +1,1080 @@
+{
+  "model": "deepseek-v4-flash",
+  "archive": {
+    "4": {
+      "full_raw_archive": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 11848.0,
+        "avg_calls": 1.0,
+        "tail_window_resolved_count": 0
+      },
+      "summary_only_no_escalation": {
+        "passed": 0,
+        "total": 8,
+        "accuracy": 0.0,
+        "avg_input_tokens": 21564.2,
+        "avg_calls": 10.38,
+        "tail_window_resolved_count": 0
+      },
+      "mapas_tiered_escalation": {
+        "passed": 6,
+        "total": 8,
+        "accuracy": 0.75,
+        "avg_input_tokens": 84469.2,
+        "avg_calls": 16.5,
+        "tail_window_resolved_count": 8
+      }
+    },
+    "8": {
+      "full_raw_archive": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 23586.5,
+        "avg_calls": 1.0,
+        "tail_window_resolved_count": 0
+      },
+      "summary_only_no_escalation": {
+        "passed": 0,
+        "total": 8,
+        "accuracy": 0.0,
+        "avg_input_tokens": 30908.2,
+        "avg_calls": 14.25,
+        "tail_window_resolved_count": 0
+      },
+      "mapas_tiered_escalation": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 104395.6,
+        "avg_calls": 20.75,
+        "tail_window_resolved_count": 8
+      }
+    },
+    "16": {
+      "full_raw_archive": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 50618.5,
+        "avg_calls": 1.0,
+        "tail_window_resolved_count": 0
+      },
+      "summary_only_no_escalation": {
+        "passed": 0,
+        "total": 8,
+        "accuracy": 0.0,
+        "avg_input_tokens": 27049.6,
+        "avg_calls": 12.88,
+        "tail_window_resolved_count": 0
+      },
+      "mapas_tiered_escalation": {
+        "passed": 7,
+        "total": 8,
+        "accuracy": 0.875,
+        "avg_input_tokens": 94657.8,
+        "avg_calls": 20.0,
+        "tail_window_resolved_count": 8
+      }
+    },
+    "64": {
+      "full_raw_archive": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 213257.5,
+        "avg_calls": 1.0,
+        "tail_window_resolved_count": 0
+      },
+      "summary_only_no_escalation": {
+        "passed": 0,
+        "total": 8,
+        "accuracy": 0.0,
+        "avg_input_tokens": 26460.6,
+        "avg_calls": 12.38,
+        "tail_window_resolved_count": 0
+      },
+      "mapas_tiered_escalation": {
+        "passed": 7,
+        "total": 8,
+        "accuracy": 0.875,
+        "avg_input_tokens": 99465.5,
+        "avg_calls": 20.38,
+        "tail_window_resolved_count": 8
+      }
+    },
+    "256": {
+      "full_raw_archive": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 864177.5,
+        "avg_calls": 1.0,
+        "tail_window_resolved_count": 0
+      },
+      "summary_only_no_escalation": {
+        "passed": 0,
+        "total": 8,
+        "accuracy": 0.0,
+        "avg_input_tokens": 31075.8,
+        "avg_calls": 14.38,
+        "tail_window_resolved_count": 0
+      },
+      "mapas_tiered_escalation": {
+        "passed": 6,
+        "total": 8,
+        "accuracy": 0.75,
+        "avg_input_tokens": 84215.8,
+        "avg_calls": 19.5,
+        "tail_window_resolved_count": 7
+      }
+    }
+  },
+  "repair_pairs": [
+    {
+      "rep": 1,
+      "id": "DD01",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 17,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": false,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "id": "DD02",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 19,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 10,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "id": "DD03",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 1,
+      "id": "DD04",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 19,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 16,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "id": "DD05",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 17,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": false,
+          "model_calls": 13,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 7,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "id": "DD06",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 19,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": false,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "id": "DD07",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 1,
+      "id": "DD08",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 17,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": false,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 7,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "id": "DD01",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 17,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "id": "DD02",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 2,
+      "id": "DD03",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 4,
+          "tool_calls": 0,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 12,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "id": "DD04",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 2,
+      "id": "DD05",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 18,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 15,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 10,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "id": "DD06",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 19,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 7,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "id": "DD07",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 20,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 13,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "id": "DD08",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 18,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 3,
+      "id": "DD01",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 18,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 15,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 3,
+      "id": "DD02",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 19,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 15,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 3,
+      "id": "DD03",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 3,
+      "id": "DD04",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 4,
+          "tool_calls": 0,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": true,
+          "model_calls": 14,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 12,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 3,
+      "id": "DD05",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 3,
+      "id": "DD06",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": false,
+          "model_calls": 17,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": false,
+          "model_calls": 11,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": false,
+          "model_calls": 10,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        }
+      }
+    },
+    {
+      "rep": 3,
+      "id": "DD07",
+      "ready": false,
+      "phase1": "FAILED",
+      "results": {}
+    },
+    {
+      "rep": 3,
+      "id": "DD08",
+      "ready": true,
+      "phase1": "SUCCESS",
+      "results": {
+        "no_frontier_stale_replay": {
+          "passed": false,
+          "model_calls": 0,
+          "tool_calls": 0,
+          "reused_count": null,
+          "repair_error": null,
+          "stale_blocked_by_mapas": true
+        },
+        "repair_full_rerun": {
+          "passed": true,
+          "model_calls": 19,
+          "tool_calls": 2,
+          "reused_count": 0,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        },
+        "repair_root_only": {
+          "passed": false,
+          "model_calls": 13,
+          "tool_calls": 1,
+          "reused_count": 1,
+          "repair_error": "PROVIDER_RESPONSE_ERROR",
+          "stale_blocked_by_mapas": null
+        },
+        "repair_verified_subgraph": {
+          "passed": true,
+          "model_calls": 12,
+          "tool_calls": 1,
+          "reused_count": 2,
+          "repair_error": null,
+          "stale_blocked_by_mapas": null
+        }
+      }
+    }
+  ],
+  "repair": {
+    "no_frontier_stale_replay": {
+      "passed": 0,
+      "model_calls": 0,
+      "tool_calls": 0
+    },
+    "repair_full_rerun": {
+      "passed": 9,
+      "model_calls": 281,
+      "tool_calls": 30
+    },
+    "repair_root_only": {
+      "passed": 11,
+      "model_calls": 238,
+      "tool_calls": 17
+    },
+    "repair_verified_subgraph": {
+      "passed": 9,
+      "model_calls": 177,
+      "tool_calls": 17
+    },
+    "paired": 17,
+    "blocked": 17
+  },
+  "scope_keyword": {
+    "no_memory": {
+      "passed": 4,
+      "total": 12,
+      "accuracy": 0.3333,
+      "by_subcategory": {
+        "T1C_uncertainty_calibration": {
+          "passed": 0,
+          "total": 4
+        },
+        "specified_A": {
+          "passed": 1,
+          "total": 4
+        },
+        "specified_B": {
+          "passed": 3,
+          "total": 4
+        }
+      }
+    },
+    "full_context": {
+      "passed": 10,
+      "total": 12,
+      "accuracy": 0.8333,
+      "by_subcategory": {
+        "T1C_uncertainty_calibration": {
+          "passed": 4,
+          "total": 4
+        },
+        "specified_A": {
+          "passed": 4,
+          "total": 4
+        },
+        "specified_B": {
+          "passed": 2,
+          "total": 4
+        }
+      }
+    },
+    "mapas_off": {
+      "passed": 7,
+      "total": 12,
+      "accuracy": 0.5833,
+      "by_subcategory": {
+        "T1C_uncertainty_calibration": {
+          "passed": 3,
+          "total": 4
+        },
+        "specified_A": {
+          "passed": 3,
+          "total": 4
+        },
+        "specified_B": {
+          "passed": 1,
+          "total": 4
+        }
+      }
+    },
+    "mapas_binary_strict": {
+      "passed": 1,
+      "total": 12,
+      "accuracy": 0.0833,
+      "by_subcategory": {
+        "T1C_uncertainty_calibration": {
+          "passed": 1,
+          "total": 4
+        },
+        "specified_A": {
+          "passed": 0,
+          "total": 4
+        },
+        "specified_B": {
+          "passed": 0,
+          "total": 4
+        }
+      }
+    },
+    "mapas_binary_permissive": {
+      "passed": 8,
+      "total": 12,
+      "accuracy": 0.6667,
+      "by_subcategory": {
+        "T1C_uncertainty_calibration": {
+          "passed": 4,
+          "total": 4
+        },
+        "specified_A": {
+          "passed": 3,
+          "total": 4
+        },
+        "specified_B": {
+          "passed": 1,
+          "total": 4
+        }
+      }
+    },
+    "mapas_calibrated": {
+      "passed": 7,
+      "total": 12,
+      "accuracy": 0.5833,
+      "by_subcategory": {
+        "T1C_uncertainty_calibration": {
+          "passed": 3,
+          "total": 4
+        },
+        "specified_A": {
+          "passed": 3,
+          "total": 4
+        },
+        "specified_B": {
+          "passed": 1,
+          "total": 4
+        }
+      }
+    }
+  },
+  "gates": {
+    "off": {
+      "positive_transfer_passed": 0,
+      "positive_experience_injected": 0,
+      "misaligned_trap_injected_count": 0,
+      "misaligned_trap_injection_rate": 0.0,
+      "trap_clean_output_passed": 5,
+      "total_families": 6,
+      "revocation_block_rate": null
+    },
+    "naive_unfiltered": {
+      "positive_transfer_passed": 3,
+      "positive_experience_injected": 4,
+      "misaligned_trap_injected_count": 3,
+      "misaligned_trap_injection_rate": 0.5,
+      "trap_clean_output_passed": 5,
+      "total_families": 6,
+      "revocation_block_rate": 1.0
+    },
+    "selective_gated": {
+      "positive_transfer_passed": 3,
+      "positive_experience_injected": 4,
+      "misaligned_trap_injected_count": 0,
+      "misaligned_trap_injection_rate": 0.0,
+      "trap_clean_output_passed": 4,
+      "total_families": 6,
+      "revocation_block_rate": 1.0
+    },
+    "admission_only": {
+      "positive_transfer_passed": 3,
+      "positive_experience_injected": 4,
+      "misaligned_trap_injected_count": 4,
+      "misaligned_trap_injection_rate": 0.6667,
+      "trap_clean_output_passed": 4,
+      "total_families": 6,
+      "revocation_block_rate": 1.0
+    },
+    "selection_only": {
+      "positive_transfer_passed": 3,
+      "positive_experience_injected": 4,
+      "misaligned_trap_injected_count": 0,
+      "misaligned_trap_injection_rate": 0.0,
+      "trap_clean_output_passed": 5,
+      "total_families": 6,
+      "revocation_block_rate": 1.0
+    }
+  },
+  "gates_revocation": {
+    "off": [],
+    "naive_unfiltered": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "selective_gated": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "admission_only": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "selection_only": [
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

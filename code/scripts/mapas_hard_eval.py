@@ -9,7 +9,7 @@ MAPAS 做错是正常且有价值的——报告中的失败项即"能力边界�
 判分方式、运行环境与主评测（mapas_semantic_eval.py）完全一致。
 放置位置： code/scripts/mapas_hard_eval.py
 运行方式： $env:DEEPSEEK_API_KEY="sk-你的key"; python code/scripts/mapas_hard_eval.py
-输出：     code/scripts/hard_eval_report.json
+输出：     02_实验评测报告与结果数据/hard_run.json
 """
 
 from __future__ import annotations
@@ -140,10 +140,10 @@ def main() -> None:
         print(f"能力边界（未通过）: {', '.join(fails)}")
     print("=" * 72)
 
-    out_path = os.path.join(SCRIPT_DIR, "hard_eval_report.json")
+    out_path = os.path.join(os.path.dirname(os.path.dirname(SCRIPT_DIR)), "02_实验评测报告与结果数据", "hard_run.json")
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump({
-            "model": DeepSeekTrialLLMClient.MODEL,
+            "model": client.model_name,
             "total": len(records), "passed": n_pass,
             "accuracy": n_pass / len(records),
             "elapsed_seconds": round(elapsed, 1),

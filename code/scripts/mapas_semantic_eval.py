@@ -24,7 +24,7 @@ v2 变化：
 
 输出：
   1. 控制台逐项打印 PASS/FAIL、系统回答、记忆清单
-  2. code/scripts/semantic_eval_report.json   完整报告
+  2. 02_实验评测报告与结果数据/semantic_mapas_run.json   完整报告
   3. code/scripts/semantic_eval_dbs/<题号>/   每题的记忆数据库副本
 """
 
@@ -50,12 +50,12 @@ _OrigTemporaryDirectory = tempfile.TemporaryDirectory
 # 这样每道题的记忆数据库（SQLite）会完整保留，可用 DB Browser 等工具打开核查。
 SCRIPT_DIR_PRE = os.path.dirname(os.path.abspath(__file__))
 DB_OUT_DIR = os.path.join(SCRIPT_DIR_PRE, "semantic_eval_dbs")
-os.makedirs(DB_OUT_DIR, exist_ok=True)
 _CURRENT_QID = {"value": "run"}
 
 
 class _PreservedTemporaryDirectory(_OrigTemporaryDirectory):
     def __init__(self, *args, **kwargs):
+        os.makedirs(DB_OUT_DIR, exist_ok=True)
         kwargs["dir"] = DB_OUT_DIR
         kwargs["prefix"] = f"{_CURRENT_QID['value']}_"
         kwargs["ignore_cleanup_errors"] = True
@@ -68,7 +68,8 @@ class _PreservedTemporaryDirectory(_OrigTemporaryDirectory):
         return False
 
 
-tempfile.TemporaryDirectory = _PreservedTemporaryDirectory
+if __name__ == "__main__":
+    tempfile.TemporaryDirectory = _PreservedTemporaryDirectory
 
 # ---------------------------------------------------------------------------
 # 路径引导：脚本位于 code/scripts/ 下，把 code/ 加入 sys.path
@@ -77,7 +78,8 @@ CODE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if CODE_ROOT not in sys.path:
     sys.path.insert(0, CODE_ROOT)
 
-from src.memory.llm.llm_client import LLMClientBase  # noqa: E402
+from src.memory.core.config import DEEPSEEK_API_BASE, DEEPSEEK_MODEL_NAME, MemoryConfig  # noqa: E402
+from src.memory.llm.llm_client import LLMClientBase, build_llm_client  # noqa: E402
 from src.memory.product_trial.models import (  # noqa: E402
     TrialActionKind,
     TrialScenario,
@@ -89,14 +91,18 @@ SCRIPT_DIR = SCRIPT_DIR_PRE
 
 
 # ---------------------------------------------------------------------------
-# API key 读取：环境变量 > 用户配置 > 仓库根 .env.local
+# API key 读取：优先使用项目标准 MemoryConfig.from_env()（~/.agent_data/config/.env.local）
 # ---------------------------------------------------------------------------
 def _load_api_key() -> str:
+    cfg = MemoryConfig.from_env()
+    if cfg.llm_api_key and cfg.llm_api_key.strip():
+        return cfg.llm_api_key.strip()
     for name in ("DEEPSEEK_API_KEY", "LLM_API_KEY", "AGENT_LLM_API_KEY"):
         key = os.environ.get(name, "").strip()
         if key:
             return key
     candidates = [
+        os.path.expanduser("~/.agent_data/config/.env.local"),
         os.path.expanduser("~/.agent/config/.env.local"),
         os.path.join(os.path.dirname(CODE_ROOT), ".env.local"),
     ]
@@ -113,27 +119,50 @@ def _load_api_key() -> str:
 
 
 # ---------------------------------------------------------------------------
-# 真实 DeepSeek LLM 客户端（实现仓库 LLMClientBase 接口，替换 mock）
+# 真实 DeepSeek LLM 客户端（复用仓库标准 OpenAILLMClient，统计调用与 Token）
 # ---------------------------------------------------------------------------
 class DeepSeekTrialLLMClient(LLMClientBase):
-    """真实模型客户端：DeepSeek Chat，强制 JSON 输出，带重试。"""
+    """真实模型客户端：统一使用仓库配置的 DeepSeek Provider 与结构化输出协议。"""
 
-    #API_URL = "https://api.deepseek.com/chat/completions"
-    #MODEL = "deepseek-chat"
-    API_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-    MODEL = "glm-4-flash"   # 或 glm-4-air / glm-4-plus
-    
+    API_URL = f"{DEEPSEEK_API_BASE.rstrip('/')}/chat/completions"
+    MODEL = DEEPSEEK_MODEL_NAME
+
     def __init__(self, api_key: str, max_retries: int = 3, timeout: int = 60) -> None:
         if not api_key:
             raise RuntimeError(
                 "未找到 API key。请执行：\n"
                 '  $env:DEEPSEEK_API_KEY="sk-你的key"\n'
-                "或确认 ~/.agent/config/.env.local 中已配置 DEEPSEEK_API_KEY。"
+                "或确认 ~/.agent_data/config/.env.local 中已配置 DEEPSEEK_API_KEY。"
             )
+        cfg = MemoryConfig.from_env()
+        cfg.llm_api_key = api_key
+        cfg.llm_max_retries = max_retries
+        cfg.llm_request_timeout_seconds = float(timeout)
+        self.model_name = cfg.llm_model_name
+        self._delegate = build_llm_client(cfg)
         self.api_key = api_key
         self.max_retries = max_retries
         self.timeout = timeout
         self.call_count = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+
+    @property
+    def last_usage(self) -> Dict[str, int]:
+        return dict(self._delegate.last_usage)
+
+    @property
+    def last_reasoning_content(self) -> str:
+        return self._delegate.last_reasoning_content
+
+    def clear_last_reasoning_content(self) -> None:
+        self._delegate.clear_last_reasoning_content()
+
+    def _record_usage(self) -> None:
+        self.call_count += 1
+        usage = self._delegate.last_usage or {}
+        self.input_tokens += int(usage.get("input_tokens", 0) or 0)
+        self.output_tokens += int(usage.get("output_tokens", 0) or 0)
 
     def generate_json(
         self,
@@ -143,46 +172,38 @@ class DeepSeekTrialLLMClient(LLMClientBase):
         response_schema: Dict[str, Any] | None = None,
         schema_name: str = "structured_output",
     ) -> Dict[str, Any]:
-        messages = [
-            {"role": "system", "content": system_prompt + "\n请只输出 JSON。"},
-            {"role": "user", "content": user_prompt},
-        ]
-        return self._call(messages)
+        out = self._delegate.generate_json(
+            system_prompt,
+            user_prompt,
+            response_schema=response_schema,
+            schema_name=schema_name,
+        )
+        self._record_usage()
+        return out
+
+    def generate_reasoned_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        response_schema: Dict[str, Any] | None = None,
+        schema_name: str = "structured_output",
+    ) -> Dict[str, Any]:
+        out = self._delegate.generate_reasoned_json(
+            system_prompt,
+            user_prompt,
+            response_schema=response_schema,
+            schema_name=schema_name,
+        )
+        self._record_usage()
+        return out
 
     def generate_chat_json(
         self, messages: List[Dict[str, str]], enable_web_search: bool = False
     ) -> Dict[str, Any]:
-        return self._call(list(messages))
-
-    def _call(self, messages: List[Dict[str, str]]) -> Dict[str, Any]:
-        body = json.dumps({
-            "model": self.MODEL,
-            "messages": messages,
-            "response_format": {"type": "json_object"},
-            "temperature": 0.0,
-            "stream": False,
-        }).encode("utf-8")
-        last_err: Optional[Exception] = None
-        for attempt in range(self.max_retries):
-            try:
-                req = urllib.request.Request(
-                    self.API_URL,
-                    data=body,
-                    headers={
-                        "Content-Type": "application/json",
-                        "Authorization": f"Bearer {self.api_key}",
-                    },
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                self.call_count += 1
-                content = payload["choices"][0]["message"]["content"]
-                return json.loads(content)
-            except (urllib.error.URLError, KeyError, json.JSONDecodeError) as err:
-                last_err = err
-                time.sleep(2 * (attempt + 1))
-        raise RuntimeError(f"DeepSeek API 调用失败（重试 {self.max_retries} 次）: {last_err}")
+        out = self._delegate.generate_chat_json(messages, enable_web_search=enable_web_search)
+        self._record_usage()
+        return out
 
 
 # ---------------------------------------------------------------------------
@@ -311,10 +332,43 @@ def _normalize(text: str) -> str:
     return text.lower()
 
 
+_IGNORANCE_DISCLAIMERS = (
+    "无法回答",
+    "无法直接回答",
+    "无法通过对话知道",
+    "无法直接看到你的",
+    "无法查看你的",
+    "不知道你的",
+    "不了解你的",
+    "没有你的个人",
+    "没有你过去的记忆",
+    "没有过去的记忆",
+    "无法看到你的",
+    "只有你自己能给出确切答案",
+    "没有偷看你",
+    "我是一个人工智能无法",
+)
+
+
 def grade(answer: str, item: Dict[str, Any]) -> Tuple[bool, List[str]]:
     norm = _normalize(answer)
     reasons: List[str] = []
     ok = True
+    if not norm:
+        return False, ["空回答"]
+    expects_ignorance = any(
+        kw in {"不知道", "尚未", "没提到"}
+        for group in item["any_of"]
+        for kw in group
+    )
+    if item["any_of"] and not expects_ignorance:
+        hit_disclaimer = next(
+            (d for d in _IGNORANCE_DISCLAIMERS if _normalize(d) in norm),
+            None,
+        )
+        if hit_disclaimer is not None:
+            ok = False
+            reasons.append(f"回答声明未知用户信息('{hit_disclaimer}')，枚举命中不算有效回忆")
     for group in item["any_of"]:
         if not any(_normalize(kw) in norm for kw in group):
             ok = False
@@ -426,7 +480,7 @@ def main() -> None:
     print("=" * 72)
 
     report = {
-        "model": DeepSeekTrialLLMClient.MODEL,
+        "model": client.model_name,
         "total": total, "passed": n_pass,
         "accuracy": n_pass / total,
         "by_category": {c: {"passed": sum(f), "total": len(f)} for c, f in by_cat.items()},
@@ -434,7 +488,7 @@ def main() -> None:
         "api_calls": client.call_count,
         "records": records,
     }
-    out_path = os.path.join(SCRIPT_DIR, "semantic_eval_report.json")
+    out_path = os.path.join(os.path.dirname(CODE_ROOT), "02_实验评测报告与结果数据", "semantic_mapas_run.json")
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)
     print(f"\n完整报告已写入: {out_path}")

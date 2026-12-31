@@ -1,20 +1,31 @@
 {
-  "checkpoint": null,
+  "checkpoint": {
+    "continuation_note": "",
+    "current_step": null,
+    "focus": "复用已核验双链核查经验汇总最新 MAPAS-Bench 指标",
+    "next_action": null,
+    "world_state": null
+  },
   "constraints": [],
   "decisions": [],
-  "goals": [],
+  "goals": [
+    "复用已核验双链核查经验汇总最新 MAPAS-Bench 指标"
+  ],
   "open_questions": [],
-  "progress": [],
-  "status": "UNBOUND",
-  "summary": "当前会话未绑定 Task",
-  "task_id": null,
+  "progress": [
+    "已成功读取 eval_run.txt：batch_id=EVAL-208，observed_tests=647，reuse_mode=verified_subgraph。",
+    "已成功读取 metrics_spec.txt：benchmark_suite=MAPAS-Bench-v1，target_tests=647，contamination_cap=0.00。"
+  ],
+  "status": "COMPLETED",
+  "summary": "复用已核验双链核查经验汇总最新 MAPAS-Bench 指标",
+  "task_id": "task_2_88b31f",
   "workspace": {
-    "current_root": "D:\\projects",
+    "current_root": "D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace",
     "roots": [
       {
         "current": true,
         "exists": true,
-        "path": "D:\\projects"
+        "path": "D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace"
       }
     ]
   }

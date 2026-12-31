@@ -1,5 +1,5 @@
 {
-  "agentHome": "C:\\Users\\ZhuanZ1\\.agent_data",
+  "agentHome": "D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\agent_data",
   "capabilities": {
     "approvals": true,
     "collaborationRepair": true,

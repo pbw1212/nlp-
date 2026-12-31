@@ -1,0 +1,138 @@
+{
+  "request_id": "turn_806d0a904fe5",
+  "schema_version": 2,
+  "selected_memory_ids": [
+    "mem_b52bee165f2f",
+    "mem_658c5018e208",
+    "mem_5c61ea63a983"
+  ],
+  "session_id": "session_a6ac32c0e1bd",
+  "sufficiency": {
+    "missing_aspect_count": 0,
+    "reason_codes": [
+      "UNCERTAINTY_OR_OMISSION_PRESENT"
+    ],
+    "status": "PARTIAL",
+    "uncertain_memory_ids": [
+      "mem_b52bee165f2f",
+      "mem_658c5018e208",
+      "mem_5c61ea63a983"
+    ],
+    "unresolved_conflict_memory_ids": []
+  },
+  "task_id": "__unbound__",
+  "trace": {
+    "applicability": {
+      "assessment_count": 4,
+      "rejected_count": 1,
+      "warning_count": 1
+    },
+    "evidence_candidate_count": 4,
+    "evidence_candidates": [
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_b52bee165f2f",
+        "rank": 1,
+        "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+        "score": 8.709806384053525,
+        "score_breakdown": {
+          "content_bm25": 8.709806384053525,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_658c5018e208",
+        "rank": 2,
+        "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+        "score": 6.381853515622152,
+        "score_breakdown": {
+          "content_bm25": 6.381853515622152,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_5c61ea63a983",
+        "rank": 3,
+        "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+        "score": 3.581475854122247,
+        "score_breakdown": {
+          "content_bm25": 3.581475854122247,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "REJECT",
+        "applicability_status": "MISMATCH",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_e4e0085eed18",
+        "rank": 4,
+        "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+        "score": 2.737700506551055,
+        "score_breakdown": {
+          "content_bm25": 2.737700506551055,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": false
+      }
+    ],
+    "recall": {
+      "candidate_counts": {
+        "下周末": 1,
+        "下周末我带实验室 6 个师弟师妹去莫干山团建住两晚，餐饮和住宿上有什么需要注意的我的个人禁忌？": 4,
+        "两晚": 1,
+        "团建": 0,
+        "实验室 6 个师弟师妹": 1,
+        "莫干山": 0
+      },
+      "query_variants": [
+        "下周末我带实验室 6 个师弟师妹去莫干山团建住两晚，餐饮和住宿上有什么需要注意的我的个人禁忌？",
+        "莫干山",
+        "两晚",
+        "下周末",
+        "实验室 6 个师弟师妹",
+        "团建"
+      ],
+      "stages": [
+        "lexical_bm25",
+        "multi_query_union",
+        "graph_no_edges"
+      ],
+      "warnings": []
+    }
+  },
+  "turn_id": "turn_806d0a904fe5",
+  "warnings": [
+    "scope_interpretation_unavailable:deepseek:memory_scope"
+  ]
+}

@@ -33,8 +33,8 @@ from src.memory.storage.sqlite_manager import SQLiteMemoryManager
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILE_FIXTURE = ROOT / "benchmarks/task2/applicability_profiles_v1.json"
-CONTEXT_FIXTURE = ROOT / "benchmarks/task2/applicability_contexts_v1.json"
+PROFILE_FIXTURE = ROOT / "03_自建评测基准数据集/task2/applicability_profiles_v1.json"
+CONTEXT_FIXTURE = ROOT / "03_自建评测基准数据集/task2/applicability_contexts_v1.json"
 
 MEMORIES = {
     "app_solo_shanghai": "独自去上海旅行时，住宿喜欢住市中心，出行方便。",

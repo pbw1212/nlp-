@@ -61,6 +61,7 @@ Absence of a restriction is UNSPECIFIED, never EXPLICIT_GENERAL. EXPLICIT_GENERA
 Emit explicit constraints/general rules and only those UNSPECIFIED rules that represent a preference-relevant applicability axis genuinely considered by the statement. Do not enumerate every registry field.
 Metadata mentions are hints, not proof of scope. Prefer revision content and provenance-backed evidence.
 Do not flatten complex conditional logic that this schema cannot represent; emit UNSPECIFIED plus a warning.
+Test each proposed constraint against the WHOLE revision. A restriction is a scope guard only if the entire revision becomes irrelevant outside that restriction. A predicate deciding between different outcomes inside one policy is not a prerequisite for retrieving that policy. If the revision distinguishes alternatives, mark the branching axis UNSPECIFIED and leave the alternatives in the original content. Retain independently supported constraints shared by all branches, including audience restrictions. Do not treat an outcome that prohibits an action as exclusion of the memory itself.
 Evidence refs must point to revision, metadata field, or provenance IDs; do not copy source text.
 Counterexample: 'I like hotels with rich breakfast' may have LOCATION.destination and TASK.trip_type UNSPECIFIED; it does not make either EXPLICIT_GENERAL. A location metadata mention alone is not a location constraint.
 Unknown fields or enums are forbidden. If no supported field fits, omit it and add a warning."""

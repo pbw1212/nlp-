@@ -21,7 +21,7 @@ from src.memory.retrieval.tokenizer import tokenize
 from src.memory.storage.sqlite_manager import SQLiteMemoryManager
 
 
-DATASET_PATH = Path(__file__).resolve().parents[2] / "benchmarks/task2/retrieval_eval_v1/dataset.json"
+DATASET_PATH = Path(__file__).resolve().parents[2] / "03_自建评测基准数据集/task2/retrieval_eval_v1/dataset.json"
 K_VALUES = (1, 4, 8)
 
 

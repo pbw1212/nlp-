@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "error_type": null,
+    "event_id": "ma_dafbd3f5357baedaecb41c65",
+    "run_id": "ma_0f6e22fc3469de9a35a95569",
+    "status": "SUCCEEDED",
+    "updated": 1798642871.46831
+  }
+]

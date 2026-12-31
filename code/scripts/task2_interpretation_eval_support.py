@@ -34,7 +34,7 @@ from src.memory.llm.errors import ProviderResponseError
 from src.memory.storage.sqlite_manager import SQLiteMemoryManager
 
 
-ROOT = Path(__file__).resolve().parents[2] / "benchmarks/task2/context_interpretation_eval_v1"
+ROOT = Path(__file__).resolve().parents[2] / "03_自建评测基准数据集/task2/context_interpretation_eval_v1"
 
 
 @dataclass(frozen=True)

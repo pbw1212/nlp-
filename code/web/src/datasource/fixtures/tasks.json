@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "created_at": 1798642786.4551954,
+    "is_active": false,
+    "status": "COMPLETED",
+    "summary": "核查 metrics_spec.txt 与 eval_run.txt 的双链指标一致性并输出对比报告",
+    "task_id": "task_1_ebaa9e"
+  },
+  {
+    "created_at": 1798642927.7361243,
+    "is_active": true,
+    "status": "COMPLETED",
+    "summary": "复用已核验双链核查经验汇总最新 MAPAS-Bench 指标",
+    "task_id": "task_2_88b31f"
+  }
+]

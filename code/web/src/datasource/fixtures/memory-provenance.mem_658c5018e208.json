@@ -1,0 +1,20 @@
+[
+  {
+    "change_kind": "ADD",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "547549215f315c064a2d116bf4a3aee86e90e56274e67f3d50f51c521f4d2028",
+        "controlled_excerpt": "我对芒果严重过敏，任何餐饮绝对不能含芒果",
+        "message_id": null,
+        "observed_at": 1798642962.4860914,
+        "provenance_id": "prov_1ec68cbf86bb40a2918796d88dac7c03",
+        "session_id": null,
+        "source_event_id": "evt_485a6640d2f6490ab866659adbbb937b",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+    "revision_no": 1
+  }
+]

@@ -28,7 +28,7 @@ export function TurnTimeline({
   pendingMessage?: Message | null
   onDecide(pendingActionId: string, decision: 'CONFIRM' | 'REJECT'): void
 }) {
-  if (timeline.length === 0) {
+  if (timeline.length === 0 && pendingMessage == null) {
     return (
       <div style={{ padding: 24, color: 'var(--fg-subtle)', fontSize: 13, lineHeight: 1.8 }}>
         这个会话还没有内容。发一条消息，就能看到这一轮里 Agent 的阶段、工具调用和最终回答。
@@ -96,7 +96,9 @@ function TurnBlockView({
     block.warnings.length
 
   const statusTone: Tone =
-    block.status === 'SUCCESS' ? 'verified' : block.status === 'FAILED' ? 'failed' : 'running'
+    block.status === 'SUCCESS' ? 'verified' : block.status === 'FAILED' ? 'failed'
+      : block.status === 'WAITING' ? 'waiting' : block.status === 'CANCELLED' ? 'cancelled'
+        : block.status === 'UNKNOWN' ? 'pending' : 'running'
 
   return (
     <section style={{ display: 'grid', gap: 8 }}>

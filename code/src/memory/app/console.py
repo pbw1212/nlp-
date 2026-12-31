@@ -277,6 +277,8 @@ class PersonalAgentApp:
         execution_mode: str = "single",
         collaboration_limits: Any | None = None,
         task_lifecycle_enabled: bool = True,
+        collaboration_policy: Any | None = None,
+        applicability_policy: str = "calibrated",
     ) -> None:
         if execution_mode not in {"single", "multi_fixed"}:
             raise ValueError("execution_mode must be single or multi_fixed")
@@ -390,6 +392,7 @@ class PersonalAgentApp:
             memory_config=self.config,
             llm_client=self.llm_client,
             task3_db_path=self.task_db_path,
+            applicability_policy=applicability_policy,
         )
         self.runtime: AgentRuntime = build_agent_runtime(config=runtime_cfg)
 
@@ -444,6 +447,7 @@ class PersonalAgentApp:
                 memory_repository=self.long_term_memory_mgr.sqlite_mgr,
                 prompt_composer=PromptComposer(workspace_manager=self.workspace),
                 conversation_repository=self.conversation_repo,
+                policy=collaboration_policy,
             )
             self.agent.prepared_runner = self.collaboration
             if self.task_lifecycle_enabled:
@@ -505,7 +509,7 @@ class PersonalAgentApp:
             spec is None
             or executor is None
             or spec.effect != ToolEffect.READ_ONLY
-            or not spec.returns_user_facing_result
+            or (not spec.returns_user_facing_result and tool_name != "get_current_time")
         ):
             raise ValueError(f"工具 '{tool_name}' 不是可直接执行的只读工具")
         valid, message = self.registry.validate_arguments(tool_name, arguments)

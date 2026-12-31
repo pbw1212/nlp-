@@ -1483,7 +1483,7 @@ def build_product_tool_registry(
         description="获取当前系统本地日期与时间。无参数。",
         parameters_schema={"type": "object", "properties": {}},
         effect=ToolEffect.READ_ONLY,
-        returns_user_facing_result=True,
+        returns_user_facing_result=False,
     )
     registry.register(time_spec, TimeLookupExecutor())
 

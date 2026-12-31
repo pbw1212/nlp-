@@ -3,7 +3,7 @@
 """把桥接运行时的真实响应录制成前端 fixture（P5）。
 
 用途：录一次真实运行，之后前端可以 `?src=fixture` 离线回放——
-答辩现场即使没有 API 密钥、没有额度、桥接没启动，界面里也全是**真实录下来的数据**。
+即使没有 API 密钥、没有额度、桥接没启动，界面里也全是**真实录下来的数据**。
 
 原则（重要）：本工具只**原样搬运** bridge 的响应，不做任何加工或补造。
 
@@ -89,10 +89,11 @@ def record(base: str, token: Optional[str], out_dir: str) -> List[str]:
 
     # ---- 长期记忆 ----
     memories: List[Dict[str, Any]] = rec.get("/api/memories")["memories"]
+    recycle_bin: List[Dict[str, Any]] = rec.get("/api/memories/recycle-bin")["memories"]
     rec.write("memories", memories, out_dir)
-    rec.write("recycle-bin", rec.get("/api/memories/recycle-bin")["memories"], out_dir)
+    rec.write("recycle-bin", recycle_bin, out_dir)
     rec.write("profile", rec.get("/api/memories/profile"), out_dir)
-    for memory in memories:
+    for memory in memories + recycle_bin:
         mid = memory.get("memory_id")
         if not mid:
             continue
@@ -135,8 +136,44 @@ def record(base: str, token: Optional[str], out_dir: str) -> List[str]:
         pass
 
     # ---- 协作 / 修复 / 经验 ----
-    rec.write("graphs", rec.get("/api/collaboration/runs")["graphs"], out_dir)
-    rec.write("repairs", rec.get("/api/repairs")["repairs"], out_dir)
+    graphs: List[Dict[str, Any]] = rec.get("/api/collaboration/runs?all=1&limit=30")["graphs"]
+    rec.write("graphs", graphs, out_dir)
+    for g in graphs[:15]:
+        rid = g.get("run_id") or g.get("runId")
+        if not rid:
+            continue
+        try:
+            rec.write(
+                f"collaboration-run.{rid}",
+                rec.get(f"/api/collaboration/runs/{urllib.parse.quote(str(rid), safe='')}"),
+                out_dir,
+            )
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            rec.write(
+                f"graph.{rid}",
+                rec.get(f"/api/collaboration/runs/{urllib.parse.quote(str(rid), safe='')}/graph"),
+                out_dir,
+            )
+        except Exception:  # noqa: BLE001
+            pass
+
+    repairs: List[Dict[str, Any]] = rec.get("/api/repairs")["repairs"]
+    rec.write("repairs", repairs, out_dir)
+    for rep in repairs[:15]:
+        rep_id = rep.get("repair_id") or rep.get("repairId")
+        if not rep_id:
+            continue
+        try:
+            rec.write(
+                f"repair.{rep_id}",
+                rec.get(f"/api/repairs/{urllib.parse.quote(str(rep_id), safe='')}"),
+                out_dir,
+            )
+        except Exception:  # noqa: BLE001
+            pass
+
     rec.write("experiences", rec.get("/api/experiences")["experiences"], out_dir)
     return rec.written
 
@@ -146,9 +183,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--bridge", default="http://127.0.0.1:8787", help="桥接地址")
     parser.add_argument("--token", default=None, help="桥接 token（若未用 --no-token 启动）")
     parser.add_argument("--out", default=DEFAULT_OUT, help="输出目录（默认 src/datasource/fixtures）")
+    parser.add_argument("--clean", action="store_true", help="录制前清理输出目录中旧的 *.json fixture")
     args = parser.parse_args(argv)
 
     out_dir = os.path.abspath(args.out)
+    if args.clean and os.path.isdir(out_dir):
+        for fname in os.listdir(out_dir):
+            if fname.endswith(".json"):
+                os.remove(os.path.join(out_dir, fname))
     try:
         written = record(args.bridge, args.token, out_dir)
     except urllib.error.URLError as exc:  # type: ignore[attr-defined]

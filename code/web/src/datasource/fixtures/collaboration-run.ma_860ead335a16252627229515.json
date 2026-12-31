@@ -1,0 +1,870 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "ma_0f7bf36e45a14f4a0a5cd0ef",
+      "stage_key": "execute:read_a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_c1a3b2ce0c61e8bed0178dd4",
+      "stage_key": "execute:read_b",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_7bb7ba1ba857e4727d97b93a",
+      "stage_key": "execute:audit_a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_4ee99f260f17611f56726aa5",
+      "stage_key": "execute:audit_b",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_56e8a70d57abd30f2fb0e440",
+      "stage_key": "execute:merge",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "graphId": "ma_47825059e12d32e65cb58dbf",
+  "handoffs": [
+    {
+      "receiver": "Coordinator",
+      "sender": "Planner",
+      "stage_key": "plan"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Coordinator",
+      "stage_key": "repair-task-state:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Coordinator",
+      "stage_key": "repair-task-state:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Coordinator",
+      "stage_key": "repair-task-state:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:overall"
+    }
+  ],
+  "limits": {
+    "deadline_seconds": 240,
+    "max_completion_tokens": 4096,
+    "max_model_calls": 38,
+    "max_token_units": 360000
+  },
+  "modelCalls": {
+    "byRole": [
+      {
+        "calls": 6,
+        "chargedUnits": 25782,
+        "estimatedCalls": 0,
+        "failed": 2,
+        "inputTokens": 22014,
+        "outputTokens": 3768,
+        "role": "Executor"
+      },
+      {
+        "calls": 3,
+        "chargedUnits": 6180,
+        "estimatedCalls": 0,
+        "failed": 0,
+        "inputTokens": 6087,
+        "outputTokens": 93,
+        "role": "Memory"
+      },
+      {
+        "calls": 4,
+        "chargedUnits": 19526,
+        "estimatedCalls": 0,
+        "failed": 0,
+        "inputTokens": 16928,
+        "outputTokens": 2598,
+        "role": "Verifier"
+      }
+    ],
+    "chargedUnits": 51488,
+    "failed": 2,
+    "failedWithEmptyUsage": 0,
+    "list": [
+      {
+        "call_id": null,
+        "charged_units": 1301,
+        "elapsed": 0.6775324000045657,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 1270,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 1024,
+          "prompt_cache_miss_tokens": 246,
+          "reasoning_tokens": 0,
+          "total_tokens": 1301
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2817,
+        "elapsed": 0.8492457999964245,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2763,
+          "output_tokens": 54,
+          "prompt_cache_hit_tokens": 2560,
+          "prompt_cache_miss_tokens": 203,
+          "reasoning_tokens": 11,
+          "total_tokens": 2817
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 4578,
+        "elapsed": 2.149647799989907,
+        "operation": "task_state_proposal_batch_v1",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 4047,
+          "output_tokens": 531,
+          "prompt_cache_hit_tokens": 3584,
+          "prompt_cache_miss_tokens": 463,
+          "reasoning_tokens": 0,
+          "total_tokens": 4578
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2464,
+        "elapsed": 1.2312565999891376,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2231,
+          "output_tokens": 233,
+          "prompt_cache_hit_tokens": 1408,
+          "prompt_cache_miss_tokens": 823,
+          "reasoning_tokens": 0,
+          "total_tokens": 2464
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 1943,
+        "elapsed": 0.8738518000027398,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 1912,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 1144,
+          "reasoning_tokens": 0,
+          "total_tokens": 1943
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3861,
+        "elapsed": 2.950272500005667,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "FAILED",
+        "usage": {
+          "input_tokens": 3265,
+          "output_tokens": 596,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 1089,
+          "reasoning_tokens": 228,
+          "total_tokens": 3861
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3826,
+        "elapsed": 2.0740250000089873,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 3345,
+          "output_tokens": 481,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 1169,
+          "reasoning_tokens": 131,
+          "total_tokens": 3826
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3372,
+        "elapsed": 1.794773300003726,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2803,
+          "output_tokens": 569,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1907,
+          "reasoning_tokens": 0,
+          "total_tokens": 3372
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2936,
+        "elapsed": 0.6877084000007017,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2905,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 2009,
+          "reasoning_tokens": 0,
+          "total_tokens": 2936
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 5451,
+        "elapsed": 4.285617199988337,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "FAILED",
+        "usage": {
+          "input_tokens": 4257,
+          "output_tokens": 1194,
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 1953,
+          "reasoning_tokens": 213,
+          "total_tokens": 5451
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 5249,
+        "elapsed": 4.061544700001832,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 4337,
+          "output_tokens": 912,
+          "prompt_cache_hit_tokens": 2304,
+          "prompt_cache_miss_tokens": 2033,
+          "reasoning_tokens": 237,
+          "total_tokens": 5249
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 5301,
+        "elapsed": 2.4787094999919645,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 4422,
+          "output_tokens": 879,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 3526,
+          "reasoning_tokens": 0,
+          "total_tokens": 5301
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 8389,
+        "elapsed": 2.4811241999996128,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 7472,
+          "output_tokens": 917,
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 5680,
+          "reasoning_tokens": 0,
+          "total_tokens": 8389
+        },
+        "usage_source": "provider"
+      }
+    ],
+    "total": 13
+  },
+  "nodes": [
+    {
+      "artifact_id": "ma_0f7bf36e45a14f4a0a5cd0ef",
+      "node_id": "ma_26651e33753f85623d8a8ac4",
+      "node_key": "read_a",
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_7bb7ba1ba857e4727d97b93a",
+      "node_id": "ma_7eb8533d7119f2c75fe7c152",
+      "node_key": "audit_a",
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_c1a3b2ce0c61e8bed0178dd4",
+      "node_id": "ma_c9e44c689c5b8da6e940147a",
+      "node_key": "read_b",
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_4ee99f260f17611f56726aa5",
+      "node_id": "ma_6183b2c778dfc8966da9003b",
+      "node_key": "audit_b",
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_56e8a70d57abd30f2fb0e440",
+      "node_id": "ma_d0b732aa6f07989f0e3f78c8",
+      "node_key": "merge",
+      "status": "VERIFIED"
+    }
+  ],
+  "plan": {
+    "schema_version": 1,
+    "subtasks": [
+      {
+        "completion_criteria": "read_file 成功返回 metrics_spec.txt 的文本内容，且内容中出现的编号、字段名与数值均被原样保留，可供 audit_a 逐字核对。",
+        "dependencies": [],
+        "key": "read_a",
+        "objective": "使用 read_file 读取 metrics_spec.txt 的完整内容，保留所有编号、字段名与数值的字面形式，不做改写或推断。",
+        "tool_names": [
+          "read_file"
+        ]
+      },
+      {
+        "completion_criteria": "输出 A 分支关键字段清单，每项均标注其字面字段名、编号与数值，且与 read_a 返回的 metrics_spec.txt 原文逐字一致；原文未出现的字段明确标注为未出现，而非推测填充。",
+        "dependencies": [
+          "read_a"
+        ],
+        "key": "audit_a",
+        "objective": "仅依据 read_a 返回的 metrics_spec.txt 原文，核对并整理 A 分支的关键字段字面值，逐项列出字段名、编号与数值，不猜测、不补全缺失项。",
+        "tool_names": []
+      },
+      {
+        "completion_criteria": "read_file 成功返回 eval_run.txt 的文本内容，且内容中出现的编号、字段名与数值均被原样保留，可供 audit_b 逐字核对。",
+        "dependencies": [],
+        "key": "read_b",
+        "objective": "使用 read_file 读取 eval_run.txt 的完整内容，保留所有编号、字段名与数值的字面形式，不做改写或推断。",
+        "tool_names": [
+          "read_file"
+        ]
+      },
+      {
+        "completion_criteria": "输出 B 分支关键字段清单，每项均标注其字面字段名、编号与数值，且与 read_b 返回的 eval_run.txt 原文逐字一致；原文未出现的字段明确标注为未出现，而非推测填充。",
+        "dependencies": [
+          "read_b"
+        ],
+        "key": "audit_b",
+        "objective": "仅依据 read_b 返回的 eval_run.txt 原文，核对并整理 B 分支的关键字段字面值，逐项列出字段名、编号与数值，不猜测、不补全缺失项。",
+        "tool_names": []
+      },
+      {
+        "completion_criteria": "输出一份合并汇总，同时包含 A 分支（metrics_spec.txt）与 B 分支（eval_run.txt）的精确字面字段名、编号与数值，所有编号与数值与各自审计结果逐字一致，且对两侧对应字段给出明确的一致/差异结论，无任何猜测性数值。",
+        "dependencies": [
+          "audit_a",
+          "audit_b"
+        ],
+        "key": "merge",
+        "objective": "合并 audit_a 与 audit_b 的核查结果，输出双分支两阶段核查汇总，并列呈现两侧精确字面字段与数值，并指出两侧对应字段的一致或差异之处。",
+        "tool_names": []
+      }
+    ]
+  },
+  "result": {
+    "collaborationUsage": {
+      "calls": [
+        {
+          "charged_units": 1301,
+          "elapsed": 0.6775324000045657,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 1270,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 1024,
+            "prompt_cache_miss_tokens": 246,
+            "reasoning_tokens": 0,
+            "total_tokens": 1301
+          },
+          "usage_json": "{\"input_tokens\":1270,\"output_tokens\":31,\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":246,\"reasoning_tokens\":0,\"total_tokens\":1301}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2817,
+          "elapsed": 0.8492457999964245,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2763,
+            "output_tokens": 54,
+            "prompt_cache_hit_tokens": 2560,
+            "prompt_cache_miss_tokens": 203,
+            "reasoning_tokens": 11,
+            "total_tokens": 2817
+          },
+          "usage_json": "{\"input_tokens\":2763,\"output_tokens\":54,\"prompt_cache_hit_tokens\":2560,\"prompt_cache_miss_tokens\":203,\"reasoning_tokens\":11,\"total_tokens\":2817}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 4578,
+          "elapsed": 2.149647799989907,
+          "operation": "task_state_proposal_batch_v1",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 4047,
+            "output_tokens": 531,
+            "prompt_cache_hit_tokens": 3584,
+            "prompt_cache_miss_tokens": 463,
+            "reasoning_tokens": 0,
+            "total_tokens": 4578
+          },
+          "usage_json": "{\"input_tokens\":4047,\"output_tokens\":531,\"prompt_cache_hit_tokens\":3584,\"prompt_cache_miss_tokens\":463,\"reasoning_tokens\":0,\"total_tokens\":4578}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2464,
+          "elapsed": 1.2312565999891376,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2231,
+            "output_tokens": 233,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 823,
+            "reasoning_tokens": 0,
+            "total_tokens": 2464
+          },
+          "usage_json": "{\"input_tokens\":2231,\"output_tokens\":233,\"prompt_cache_hit_tokens\":1408,\"prompt_cache_miss_tokens\":823,\"reasoning_tokens\":0,\"total_tokens\":2464}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 1943,
+          "elapsed": 0.8738518000027398,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 1912,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1144,
+            "reasoning_tokens": 0,
+            "total_tokens": 1943
+          },
+          "usage_json": "{\"input_tokens\":1912,\"output_tokens\":31,\"prompt_cache_hit_tokens\":768,\"prompt_cache_miss_tokens\":1144,\"reasoning_tokens\":0,\"total_tokens\":1943}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3861,
+          "elapsed": 2.950272500005667,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "FAILED",
+          "usage": {
+            "input_tokens": 3265,
+            "output_tokens": 596,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 1089,
+            "reasoning_tokens": 228,
+            "total_tokens": 3861
+          },
+          "usage_json": "{\"input_tokens\":3265,\"output_tokens\":596,\"prompt_cache_hit_tokens\":2176,\"prompt_cache_miss_tokens\":1089,\"reasoning_tokens\":228,\"total_tokens\":3861}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3826,
+          "elapsed": 2.0740250000089873,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 3345,
+            "output_tokens": 481,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 1169,
+            "reasoning_tokens": 131,
+            "total_tokens": 3826
+          },
+          "usage_json": "{\"input_tokens\":3345,\"output_tokens\":481,\"prompt_cache_hit_tokens\":2176,\"prompt_cache_miss_tokens\":1169,\"reasoning_tokens\":131,\"total_tokens\":3826}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3372,
+          "elapsed": 1.794773300003726,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2803,
+            "output_tokens": 569,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1907,
+            "reasoning_tokens": 0,
+            "total_tokens": 3372
+          },
+          "usage_json": "{\"input_tokens\":2803,\"output_tokens\":569,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":1907,\"reasoning_tokens\":0,\"total_tokens\":3372}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2936,
+          "elapsed": 0.6877084000007017,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2905,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 2009,
+            "reasoning_tokens": 0,
+            "total_tokens": 2936
+          },
+          "usage_json": "{\"input_tokens\":2905,\"output_tokens\":31,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":2009,\"reasoning_tokens\":0,\"total_tokens\":2936}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 5451,
+          "elapsed": 4.285617199988337,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "FAILED",
+          "usage": {
+            "input_tokens": 4257,
+            "output_tokens": 1194,
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 1953,
+            "reasoning_tokens": 213,
+            "total_tokens": 5451
+          },
+          "usage_json": "{\"input_tokens\":4257,\"output_tokens\":1194,\"prompt_cache_hit_tokens\":2304,\"prompt_cache_miss_tokens\":1953,\"reasoning_tokens\":213,\"total_tokens\":5451}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 5249,
+          "elapsed": 4.061544700001832,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 4337,
+            "output_tokens": 912,
+            "prompt_cache_hit_tokens": 2304,
+            "prompt_cache_miss_tokens": 2033,
+            "reasoning_tokens": 237,
+            "total_tokens": 5249
+          },
+          "usage_json": "{\"input_tokens\":4337,\"output_tokens\":912,\"prompt_cache_hit_tokens\":2304,\"prompt_cache_miss_tokens\":2033,\"reasoning_tokens\":237,\"total_tokens\":5249}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 5301,
+          "elapsed": 2.4787094999919645,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 4422,
+            "output_tokens": 879,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3526,
+            "reasoning_tokens": 0,
+            "total_tokens": 5301
+          },
+          "usage_json": "{\"input_tokens\":4422,\"output_tokens\":879,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":3526,\"reasoning_tokens\":0,\"total_tokens\":5301}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 8389,
+          "elapsed": 2.4811241999996128,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 7472,
+            "output_tokens": 917,
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 5680,
+            "reasoning_tokens": 0,
+            "total_tokens": 8389
+          },
+          "usage_json": "{\"input_tokens\":7472,\"output_tokens\":917,\"prompt_cache_hit_tokens\":1792,\"prompt_cache_miss_tokens\":5680,\"reasoning_tokens\":0,\"total_tokens\":8389}",
+          "usage_source": "provider"
+        }
+      ],
+      "charged_token_units": 51488,
+      "estimated_token_units": 0,
+      "model_calls": 13,
+      "provider_reported_token_units": 51488
+    },
+    "errorInfo": null,
+    "executedToolCalls": [
+      "call_ee47e9f364a5"
+    ],
+    "executionMode": "multi_fixed",
+    "finalResponse": "双分支两阶段核查合并汇总（依据 metrics_spec.txt 与 eval_run.txt 的读取原文，所有字段名与数值均逐字照录，未作任何推测或补全）\n\n一、A 分支（metrics_spec.txt）\n文件：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace\\metrics_spec.txt\n原文标题行：# MAPAS 结题质量门禁规范\n键值字段（共 3 项，原文全部字段）：\n1. benchmark_suite=MAPAS-Bench-v1\n2. target_tests=647\n3. contamination_cap=0.00\n说明：原文无其他字段，无额外编号项。\n\n二、B 分支（eval_run.txt）\n文件：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace\\eval_run.txt\n原文首行注释：# 阶段二实测回执（子图修复升级终版）\n键值字段（共 3 项，原文全部字段）：\n1. batch_id=EVAL-208\n2. observed_tests=647\n3. reuse_mode=verified_subgraph\n说明：原文无其他字段，无额外编号项。\n\n三、两侧对应字段的一致／差异结论\n1. 一致项（唯一存在对应关系的数值对）：A 侧 target_tests=647 与 B 侧 observed_tests=647 —— 数值逐字一致（647 = 647）；但两侧字段名不同（target_tests vs observed_tests），且无原文说明二者为同一指标，故仅报告数值一致，不对语义等价性作推断。\n2. 不成对的字段（另一侧原文未出现，无法比较，均标注为“未出现”）：\n   - A 侧 benchmark_suite=MAPAS-Bench-v1：B 分支原文未出现对应字段。\n   - A 侧 contamination_cap=0.00：B 分支原文未出现对应字段。\n   - B 侧 batch_id=EVAL-208：A 分支原文未出现对应字段。\n   - B 侧 reuse_mode=verified_subgraph：A 分支原文未出现对应字段。\n3. 标题行对比：A 侧为 “# MAPAS 结题质量门禁规范”，B 侧为 “# 阶段二实测回执（子图修复升级终版）”，两侧标题行文字不同，分别对应规范与实测回执两类文档，无共同行。\n4. 汇总计数：两文件各含 1 行标题加 3 个键值字段；两侧仅 1 组字段存在数值对照（均为 647），其余 4 个字段在对方文件中未出现。全文中未出现任何其他编号或数值。",
+    "sourceReads": [],
+    "status": "SUCCESS",
+    "verifiedSubtasks": [
+      "read_a",
+      "read_b",
+      "audit_a",
+      "audit_b",
+      "merge"
+    ],
+    "warnings": []
+  },
+  "roles": [
+    {
+      "role": "Planner",
+      "stage_key": "plan",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:read_a",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:read_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:read_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:read_b",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "Coordinator",
+      "stage_key": "repair-task-state:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:audit_a",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:audit_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:audit_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:audit_b",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "Coordinator",
+      "stage_key": "repair-task-state:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:merge",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "Coordinator",
+      "stage_key": "repair-task-state:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:overall",
+      "status": "PRODUCED"
+    }
+  ],
+  "runId": "ma_860ead335a16252627229515",
+  "sessionId": "session_0d44099f4871",
+  "started": 1798642844.2828233,
+  "status": "SUCCEEDED",
+  "taskId": "task_1_ebaa9e",
+  "turnId": "ma_e058fe818fb95a358c5c5edd",
+  "usage": {
+    "chargedTokenUnits": 51488,
+    "estimatedTokenUnits": 0,
+    "modelCalls": 13,
+    "providerReportedTokenUnits": 51488
+  }
+}

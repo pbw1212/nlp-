@@ -13,7 +13,7 @@ from scripts.task2_interpretation_eval_support import evaluate
 
 
 ROOT = Path(__file__).resolve().parents[2]
-HARD_ROOT = ROOT / "benchmarks/task2/context_interpretation_hard_v1"
+HARD_ROOT = ROOT / "03_自建评测基准数据集/task2/context_interpretation_hard_v1"
 BEFORE = {
     "context_f1": 0.1026,
     "false_known": 0.7619,

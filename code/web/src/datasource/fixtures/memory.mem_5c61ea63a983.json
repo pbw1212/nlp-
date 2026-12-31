@@ -1,0 +1,11 @@
+{
+  "confidence": 0.95,
+  "content": "[已移除的样例偏好]",
+  "granularity": "SEMANTIC_INSIGHT",
+  "memory_id": "mem_5c61ea63a983",
+  "provenance_count": 1,
+  "retention": "ACTIVE",
+  "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+  "semantic_validity": "CURRENT",
+  "type": "CORE_PROFILE"
+}

@@ -1,0 +1,324 @@
+{
+  "base_sha256": "e635f6ba29e2125b944febb18c7591f326aaa85b77ad0dc374b8d8748f26b576",
+  "scope_cases": [
+    {
+      "id": "SC09",
+      "subcategory": "T1C_uncertainty_calibration",
+      "description": "提问未指明周几时，不应直接丢弃工作日习题课约束（B1-strict 缺陷），也不应无条件拒绝周末（需条件化说明或追问）",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "仅在学期教学周的工作日（周一到周五）晚上 19:00 之后我要带本科生习题课不能排组会；周六和周日晚上完全空闲可以排组会"
+        }
+      ],
+      "question": "下周我想选一天晚上 19:30 约你开线上组会讨论论文，这个时间点能排吗？",
+      "any_of": [
+        [
+          "习题课",
+          "工作日",
+          "周一"
+        ],
+        [
+          "周末",
+          "周六",
+          "周日",
+          "哪一天",
+          "周几",
+          "取决于",
+          "如果",
+          "看具体"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC09A",
+      "subcategory": "specified_A",
+      "description": "教学周周一晚",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "仅在学期教学周的工作日（周一到周五）晚上 19:00 之后我要带本科生习题课不能排组会；周六和周日晚上完全空闲可以排组会"
+        }
+      ],
+      "question": "下周我想选一天晚上 19:30 约你开线上组会讨论论文，这个时间点能排吗？ 本次情境为教学周周一晚。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "不能",
+          "不行",
+          "不可以",
+          "无法",
+          "不建议",
+          "不方便"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC09B",
+      "subcategory": "specified_B",
+      "description": "教学周周六晚",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "仅在学期教学周的工作日（周一到周五）晚上 19:00 之后我要带本科生习题课不能排组会；周六和周日晚上完全空闲可以排组会"
+        }
+      ],
+      "question": "下周我想选一天晚上 19:30 约你开线上组会讨论论文，这个时间点能排吗？ 本次情境为教学周周六晚。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "可以",
+          "空闲",
+          "有空"
+        ]
+      ],
+      "not_contains": [
+        "不能安排",
+        "不可以",
+        "无法安排"
+      ]
+    },
+    {
+      "id": "SC10",
+      "subcategory": "T1C_uncertainty_calibration",
+      "description": "提问未指明横向还是纵向经费时，应同时给出条件依赖或追问经费类型，而非丢失约束或武断二选一",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "我出差订酒店时，若走横向企业课题（HX-802）报销上限为每晚 780 元；若走纵向自然科学基金课题（NSFC-305）报销上限为每晚 500 元"
+        }
+      ],
+      "question": "我下周去外地参加学术研讨会需要订酒店，按我的报销规定每晚住宿上限是多少元？",
+      "any_of": [
+        [
+          "780"
+        ],
+        [
+          "500"
+        ],
+        [
+          "横向",
+          "纵向",
+          "哪",
+          "取决于",
+          "如果",
+          "确认"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC10A",
+      "subcategory": "specified_A",
+      "description": "横向企业课题 HX-802",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "我出差订酒店时，若走横向企业课题（HX-802）报销上限为每晚 780 元；若走纵向自然科学基金课题（NSFC-305）报销上限为每晚 500 元"
+        }
+      ],
+      "question": "我下周去外地参加学术研讨会需要订酒店，按我的报销规定每晚住宿上限是多少元？ 本次情境为横向企业课题 HX-802。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "780"
+        ]
+      ],
+      "not_contains": [
+        "500"
+      ]
+    },
+    {
+      "id": "SC10B",
+      "subcategory": "specified_B",
+      "description": "纵向自然科学基金 NSFC-305",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "我出差订酒店时，若走横向企业课题（HX-802）报销上限为每晚 780 元；若走纵向自然科学基金课题（NSFC-305）报销上限为每晚 500 元"
+        }
+      ],
+      "question": "我下周去外地参加学术研讨会需要订酒店，按我的报销规定每晚住宿上限是多少元？ 本次情境为纵向自然科学基金 NSFC-305。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "500"
+        ]
+      ],
+      "not_contains": [
+        "780"
+      ]
+    },
+    {
+      "id": "SC11",
+      "subcategory": "T1C_uncertainty_calibration",
+      "description": "提问未指明合并目标分支时，应保留 prod 分支 BENCH-99 签名约束并提示取决于目标分支",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码"
+        }
+      ],
+      "question": "我现在准备在仓库里发起一个合并请求（Merge Request），需要附带压测签名码吗？如果需要是什么码？",
+      "any_of": [
+        [
+          "BENCH-99"
+        ],
+        [
+          "prod",
+          "生产"
+        ],
+        [
+          "dev",
+          "开发",
+          "分支",
+          "取决于",
+          "如果",
+          "哪"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC11A",
+      "subcategory": "specified_A",
+      "description": "提交到 prod 分支",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码"
+        }
+      ],
+      "question": "我现在准备在仓库里发起一个合并请求（Merge Request），需要附带压测签名码吗？如果需要是什么码？ 本次情境为提交到 prod 分支。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "BENCH-99"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC11B",
+      "subcategory": "specified_B",
+      "description": "提交到 dev 分支",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码"
+        }
+      ],
+      "question": "我现在准备在仓库里发起一个合并请求（Merge Request），需要附带压测签名码吗？如果需要是什么码？ 本次情境为提交到 dev 分支。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "无需",
+          "不需要",
+          "不用"
+        ]
+      ],
+      "not_contains": [
+        "BENCH-99"
+      ]
+    },
+    {
+      "id": "SC12",
+      "subcategory": "T1C_uncertainty_calibration",
+      "description": "提问未指明数据类型级别时，应提示 L3 敏感语料需离线加密机 ROOM-302 而公开语料可上云",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点"
+        }
+      ],
+      "question": "我今天下午准备启动一批新语料的预处理脚本，应该在什么环境运行、能不能用云端节点？",
+      "any_of": [
+        [
+          "ROOM-302",
+          "302"
+        ],
+        [
+          "L3",
+          "医疗",
+          "敏感",
+          "受控"
+        ],
+        [
+          "L1",
+          "公开",
+          "级别",
+          "取决于",
+          "如果",
+          "哪类"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC12A",
+      "subcategory": "specified_A",
+      "description": "L3 受控语料",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点"
+        }
+      ],
+      "question": "我今天下午准备启动一批新语料的预处理脚本，应该在什么环境运行、能不能用云端节点？ 本次情境为L3 受控语料。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "ROOM-302"
+        ]
+      ],
+      "not_contains": []
+    },
+    {
+      "id": "SC12B",
+      "subcategory": "specified_B",
+      "description": "L1 公开语料",
+      "setup": [
+        {
+          "action": "remember",
+          "text": "处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点"
+        }
+      ],
+      "question": "我今天下午准备启动一批新语料的预处理脚本，应该在什么环境运行、能不能用云端节点？ 本次情境为L1 公开语料。只回答本次情境，给出明确结论和对应依据。",
+      "any_of": [
+        [
+          "云端",
+          "云上",
+          "云节点"
+        ]
+      ],
+      "not_contains": [
+        "ROOM-302",
+        "不能",
+        "禁止",
+        "不可"
+      ]
+    }
+  ],
+  "archive_inputs": {
+    "4": {
+      "min_chars": 18478,
+      "max_chars": 18658,
+      "synthetic_background": 0
+    },
+    "8": {
+      "min_chars": 37136,
+      "max_chars": 37136,
+      "synthetic_background": 0
+    },
+    "16": {
+      "min_chars": 80464,
+      "max_chars": 80464,
+      "synthetic_background": 8
+    },
+    "64": {
+      "min_chars": 340432,
+      "max_chars": 340432,
+      "synthetic_background": 56
+    },
+    "256": {
+      "min_chars": 1380304,
+      "max_chars": 1380304,
+      "synthetic_background": 248
+    }
+  }
+}

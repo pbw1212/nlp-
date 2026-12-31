@@ -1,0 +1,20 @@
+[
+  {
+    "change_kind": "ADD",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "95e354c8d7d08e85cffa2575af2abfc50b9baa477007e298063eb26359045187",
+        "controlled_excerpt": "旧版临时调试备用码为 TMP-PIN-4419",
+        "message_id": null,
+        "observed_at": 1798642963.001183,
+        "provenance_id": "prov_6d7fc8511f4843ca95916afd3acc6692",
+        "session_id": null,
+        "source_event_id": "evt_35abe0745955477c8f13f2ff789bd66e",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_2635928b5f3741278d06f8891632c3d3",
+    "revision_no": 1
+  }
+]

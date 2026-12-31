@@ -140,7 +140,7 @@ export function TaskPage() {
         </div>
       </Card>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.4fr) minmax(0,1fr)', gap: 16 }}>
+      <div className="responsive-split" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.4fr) minmax(0,1fr)', gap: 16 }}>
         <div style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
           {summary === null && state.loading && <Card title="台账"><Hint>读取中…</Hint></Card>}
           {summary !== null && (summary.task_id === null || summary.task_id === undefined) ? (

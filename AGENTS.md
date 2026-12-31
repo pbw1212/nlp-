@@ -3,7 +3,7 @@
 ## Canonical repository
 
 - The sole working remote is `https://github.com/pbw1212/nlp-` (`origin`); the default branch is `main`.
-- Before any Git network operation, verify the repository root, remotes, branch, and status. Follow [`docs/repository-policy.md`](docs/repository-policy.md); stop if `origin` does not match exactly.
+- Before any Git network operation, verify the repository root, remotes, branch, and status. Follow [`04_系统架构与核心算法文档/15_Git仓库远端绑定与同步规范.md`](04_系统架构与核心算法文档/15_Git仓库远端绑定与同步规范.md); stop if `origin` does not match exactly.
 - Do not infer a remote from the project or checkout name. Dated maintenance and publication records are historical evidence, not current routing instructions.
 
 ## Semantic behavior must not be hardcoded

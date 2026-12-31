@@ -11,8 +11,8 @@ const THREAD_STATUS_TONE: Record<string, 'verified' | 'pending' | 'cancelled'> =
 /**
  * 会话列表（对话页内部左列）。
  *
- * 每个会话右侧有「⋯」更多操作：重命名 / 删除 / 导出（暂未实现）。
- * 重命名与删除都是真实写回后端的操作（后端无正式接口，由桥接层受控写库实现），
+ * 每个会话右侧有「⋯」更多操作：重命名 / 删除 / 导出。
+ * 重命名与删除通过桥接调用后端正式接口，
  * 失败会显示真实原因，不做本地假改名。
  */
 export function ThreadList({
@@ -146,7 +146,9 @@ export function ThreadList({
             onChange={(event) => {
               const file = event.target.files?.[0]
               event.target.value = ''
-              if (file) void onImport(file)
+              if (file) void onImport(file).catch((cause: unknown) => {
+                setError(cause instanceof Error ? cause.message : String(cause))
+              })
             }}
           />
           <button
@@ -268,7 +270,7 @@ export function ThreadList({
                   {confirming ? (
                     <>
                       <div className="thread-menu__hint">
-                        确认删除？会话与其消息会被移除，不可恢复。
+                        确认删除？会话将从列表中移除，历史消息保留供来源追溯。
                       </div>
                       <button
                         type="button"

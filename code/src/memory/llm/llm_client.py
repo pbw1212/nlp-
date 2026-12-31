@@ -512,6 +512,16 @@ class OpenAILLMClient(LLMClientBase):
                         operation="chat.completions",
                     )
                 if response_schema is not None:
+                    # Some JSON-mode providers emit the argument object directly.
+                    # Only normalize its wire representation, then validate as usual.
+                    if (schema_name == "agent_action"
+                            and parsed.get("action_kind") == "TOOL_CALL"
+                            and isinstance(parsed.get("tool_arguments"), dict)
+                            and response_schema.get("properties", {}).get("tool_arguments", {}).get("type") == ["string", "null"]):
+                        parsed["tool_arguments"] = json.dumps(
+                            parsed["tool_arguments"], ensure_ascii=False, allow_nan=False
+                        )
+                        logger.info("agent_action_arguments_serialized")
                     try:
                         Draft202012Validator(response_schema).validate(parsed)
                     except ValidationError as exc:

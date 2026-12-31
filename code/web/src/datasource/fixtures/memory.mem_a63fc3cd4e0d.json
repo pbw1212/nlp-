@@ -1,0 +1,11 @@
+{
+  "confidence": 0.95,
+  "content": "本地桥接主网关端口统一固定为 8787，前端开发端口为 5173",
+  "granularity": "SEMANTIC_INSIGHT",
+  "memory_id": "mem_a63fc3cd4e0d",
+  "provenance_count": 1,
+  "retention": "ACTIVE",
+  "revision_id": "rev_d9b84eeffacd42ecaf1738d78b435ff8",
+  "semantic_validity": "CURRENT",
+  "type": "CORE_PROFILE"
+}

@@ -1,0 +1,1219 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "ma_45a5d851ca3def44c3d91851",
+      "stage_key": "execute:read_a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_8edcc5763725d5ca10fadaf4",
+      "stage_key": "execute:read_b",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_43fa4a193c433e6d7ed6ad33",
+      "stage_key": "execute:audit_a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_88afe2f4411852ea25794843",
+      "stage_key": "execute:audit_b",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_a1ddd0569400242e9530012a",
+      "stage_key": "execute:merge",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "graphId": "ma_c4ea4d3049e1fbff0ae7b6f6",
+  "handoffs": [
+    {
+      "receiver": "Coordinator",
+      "sender": "Planner",
+      "stage_key": "plan"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:read_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:read_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:audit_a"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:audit_b"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Memory",
+      "stage_key": "memory:v2:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Executor",
+      "stage_key": "execute:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:merge"
+    },
+    {
+      "receiver": "Coordinator",
+      "sender": "Verifier",
+      "stage_key": "verify:overall"
+    }
+  ],
+  "limits": {
+    "deadline_seconds": 240,
+    "max_completion_tokens": 4096,
+    "max_model_calls": 38,
+    "max_token_units": 360000
+  },
+  "modelCalls": {
+    "byRole": [
+      {
+        "calls": 9,
+        "chargedUnits": 35184,
+        "estimatedCalls": 0,
+        "failed": 2,
+        "inputTokens": 31085,
+        "outputTokens": 4099,
+        "role": "Executor"
+      },
+      {
+        "calls": 5,
+        "chargedUnits": 9380,
+        "estimatedCalls": 0,
+        "failed": 0,
+        "inputTokens": 9225,
+        "outputTokens": 155,
+        "role": "Memory"
+      },
+      {
+        "calls": 1,
+        "chargedUnits": 3719,
+        "estimatedCalls": 0,
+        "failed": 0,
+        "inputTokens": 3131,
+        "outputTokens": 588,
+        "role": "Planner"
+      },
+      {
+        "calls": 2,
+        "chargedUnits": 3963,
+        "estimatedCalls": 0,
+        "failed": 0,
+        "inputTokens": 3394,
+        "outputTokens": 569,
+        "role": "Runtime"
+      },
+      {
+        "calls": 6,
+        "chargedUnits": 24941,
+        "estimatedCalls": 0,
+        "failed": 0,
+        "inputTokens": 21758,
+        "outputTokens": 3183,
+        "role": "Verifier"
+      }
+    ],
+    "chargedUnits": 77187,
+    "failed": 2,
+    "failedWithEmptyUsage": 0,
+    "list": [
+      {
+        "call_id": null,
+        "charged_units": 666,
+        "elapsed": 0.6087378000083845,
+        "operation": "task_binding_decision_v1",
+        "role": "Runtime",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 643,
+          "output_tokens": 23,
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 259,
+          "reasoning_tokens": 0,
+          "total_tokens": 666
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3297,
+        "elapsed": 1.6431268000014825,
+        "operation": "task_state_proposal_batch_v1",
+        "role": "Runtime",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2751,
+          "output_tokens": 546,
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 831,
+          "reasoning_tokens": 0,
+          "total_tokens": 3297
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3719,
+        "elapsed": 2.0952060999989044,
+        "operation": "collaboration_planner_v1",
+        "role": "Planner",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 3131,
+          "output_tokens": 588,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 2363,
+          "reasoning_tokens": 0,
+          "total_tokens": 3719
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 1303,
+        "elapsed": 0.4965729999967152,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 1272,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 504,
+          "reasoning_tokens": 0,
+          "total_tokens": 1303
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2840,
+        "elapsed": 0.637521900003776,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2767,
+          "output_tokens": 73,
+          "prompt_cache_hit_tokens": 1920,
+          "prompt_cache_miss_tokens": 847,
+          "reasoning_tokens": 35,
+          "total_tokens": 2840
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3772,
+        "elapsed": 1.532313499992597,
+        "operation": "task_state_proposal_batch_v1",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 3407,
+          "output_tokens": 365,
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 1615,
+          "reasoning_tokens": 0,
+          "total_tokens": 3772
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2511,
+        "elapsed": 1.7548887000011746,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2251,
+          "output_tokens": 260,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1355,
+          "reasoning_tokens": 0,
+          "total_tokens": 2511
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 1301,
+        "elapsed": 0.6681870000029448,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 1270,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 502,
+          "reasoning_tokens": 0,
+          "total_tokens": 1301
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2823,
+        "elapsed": 0.5363766999944346,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2769,
+          "output_tokens": 54,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 593,
+          "reasoning_tokens": 11,
+          "total_tokens": 2823
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 4098,
+        "elapsed": 1.7256254000094486,
+        "operation": "task_state_proposal_batch_v1",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 3720,
+          "output_tokens": 378,
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 1672,
+          "reasoning_tokens": 0,
+          "total_tokens": 4098
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2449,
+        "elapsed": 1.020718300002045,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2233,
+          "output_tokens": 216,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1337,
+          "reasoning_tokens": 0,
+          "total_tokens": 2449
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 1951,
+        "elapsed": 0.521660400001565,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 1920,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 1152,
+          "reasoning_tokens": 0,
+          "total_tokens": 1951
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3770,
+        "elapsed": 2.1093178000010084,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "FAILED",
+        "usage": {
+          "input_tokens": 3282,
+          "output_tokens": 488,
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 1490,
+          "reasoning_tokens": 179,
+          "total_tokens": 3770
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3680,
+        "elapsed": 2.6264002000098117,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 3362,
+          "output_tokens": 318,
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 1570,
+          "reasoning_tokens": 99,
+          "total_tokens": 3680
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3067,
+        "elapsed": 1.5693363000027603,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2687,
+          "output_tokens": 380,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1791,
+          "reasoning_tokens": 0,
+          "total_tokens": 3067
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 1938,
+        "elapsed": 1.2374267999985022,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 1907,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 1139,
+          "reasoning_tokens": 0,
+          "total_tokens": 1938
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3671,
+        "elapsed": 3.2974796000053175,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 3264,
+          "output_tokens": 407,
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 1216,
+          "reasoning_tokens": 113,
+          "total_tokens": 3671
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 3176,
+        "elapsed": 1.778449500008719,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2741,
+          "output_tokens": 435,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1845,
+          "reasoning_tokens": 0,
+          "total_tokens": 3176
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 2887,
+        "elapsed": 1.1547242000087863,
+        "operation": "collaboration_memory_v2",
+        "role": "Memory",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 2856,
+          "output_tokens": 31,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 1960,
+          "reasoning_tokens": 0,
+          "total_tokens": 2887
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 5208,
+        "elapsed": 4.151910300002783,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "FAILED",
+        "usage": {
+          "input_tokens": 4217,
+          "output_tokens": 991,
+          "prompt_cache_hit_tokens": 2048,
+          "prompt_cache_miss_tokens": 2169,
+          "reasoning_tokens": 263,
+          "total_tokens": 5208
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 5322,
+        "elapsed": 4.023853999999119,
+        "operation": "agent_action",
+        "role": "Executor",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 4297,
+          "output_tokens": 1025,
+          "prompt_cache_hit_tokens": 2176,
+          "prompt_cache_miss_tokens": 2121,
+          "reasoning_tokens": 313,
+          "total_tokens": 5322
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 5365,
+        "elapsed": 2.399256199991214,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 4411,
+          "output_tokens": 954,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 3515,
+          "reasoning_tokens": 0,
+          "total_tokens": 5365
+        },
+        "usage_source": "provider"
+      },
+      {
+        "call_id": null,
+        "charged_units": 8373,
+        "elapsed": 2.448000900010811,
+        "operation": "collaboration_verifier_v1",
+        "role": "Verifier",
+        "status": "SUCCEEDED",
+        "usage": {
+          "input_tokens": 7435,
+          "output_tokens": 938,
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 6539,
+          "reasoning_tokens": 0,
+          "total_tokens": 8373
+        },
+        "usage_source": "provider"
+      }
+    ],
+    "total": 23
+  },
+  "nodes": [
+    {
+      "artifact_id": "ma_45a5d851ca3def44c3d91851",
+      "node_id": "ma_692d8238e314ed66b420c0b3",
+      "node_key": "read_a",
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_43fa4a193c433e6d7ed6ad33",
+      "node_id": "ma_87960c8e630d100eb9ad45c8",
+      "node_key": "audit_a",
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_8edcc5763725d5ca10fadaf4",
+      "node_id": "ma_ea8035854ba2e9462e12215c",
+      "node_key": "read_b",
+      "status": "STALE"
+    },
+    {
+      "artifact_id": "ma_88afe2f4411852ea25794843",
+      "node_id": "ma_aa384b8be077a140583845ef",
+      "node_key": "audit_b",
+      "status": "STALE"
+    },
+    {
+      "artifact_id": "ma_a1ddd0569400242e9530012a",
+      "node_id": "ma_2cb4a36b75dcd2891f1f3795",
+      "node_key": "merge",
+      "status": "STALE"
+    }
+  ],
+  "plan": {
+    "schema_version": 1,
+    "subtasks": [
+      {
+        "completion_criteria": "read_file 成功返回 metrics_spec.txt 的文本内容，且内容中出现的编号、字段名与数值均被原样保留，可供 audit_a 逐字核对。",
+        "dependencies": [],
+        "key": "read_a",
+        "objective": "使用 read_file 读取 metrics_spec.txt 的完整内容，保留所有编号、字段名与数值的字面形式，不做改写或推断。",
+        "tool_names": [
+          "read_file"
+        ]
+      },
+      {
+        "completion_criteria": "输出 A 分支关键字段清单，每项均标注其字面字段名、编号与数值，且与 read_a 返回的 metrics_spec.txt 原文逐字一致；原文未出现的字段明确标注为未出现，而非推测填充。",
+        "dependencies": [
+          "read_a"
+        ],
+        "key": "audit_a",
+        "objective": "仅依据 read_a 返回的 metrics_spec.txt 原文，核对并整理 A 分支的关键字段字面值，逐项列出字段名、编号与数值，不猜测、不补全缺失项。",
+        "tool_names": []
+      },
+      {
+        "completion_criteria": "read_file 成功返回 eval_run.txt 的文本内容，且内容中出现的编号、字段名与数值均被原样保留，可供 audit_b 逐字核对。",
+        "dependencies": [],
+        "key": "read_b",
+        "objective": "使用 read_file 读取 eval_run.txt 的完整内容，保留所有编号、字段名与数值的字面形式，不做改写或推断。",
+        "tool_names": [
+          "read_file"
+        ]
+      },
+      {
+        "completion_criteria": "输出 B 分支关键字段清单，每项均标注其字面字段名、编号与数值，且与 read_b 返回的 eval_run.txt 原文逐字一致；原文未出现的字段明确标注为未出现，而非推测填充。",
+        "dependencies": [
+          "read_b"
+        ],
+        "key": "audit_b",
+        "objective": "仅依据 read_b 返回的 eval_run.txt 原文，核对并整理 B 分支的关键字段字面值，逐项列出字段名、编号与数值，不猜测、不补全缺失项。",
+        "tool_names": []
+      },
+      {
+        "completion_criteria": "输出一份合并汇总，同时包含 A 分支（metrics_spec.txt）与 B 分支（eval_run.txt）的精确字面字段名、编号与数值，所有编号与数值与各自审计结果逐字一致，且对两侧对应字段给出明确的一致/差异结论，无任何猜测性数值。",
+        "dependencies": [
+          "audit_a",
+          "audit_b"
+        ],
+        "key": "merge",
+        "objective": "合并 audit_a 与 audit_b 的核查结果，输出双分支两阶段核查汇总，并列呈现两侧精确字面字段与数值，并指出两侧对应字段的一致或差异之处。",
+        "tool_names": []
+      }
+    ]
+  },
+  "result": {
+    "collaborationUsage": {
+      "calls": [
+        {
+          "charged_units": 666,
+          "elapsed": 0.6087378000083845,
+          "operation": "task_binding_decision_v1",
+          "role": "Runtime",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 643,
+            "output_tokens": 23,
+            "prompt_cache_hit_tokens": 384,
+            "prompt_cache_miss_tokens": 259,
+            "reasoning_tokens": 0,
+            "total_tokens": 666
+          },
+          "usage_json": "{\"input_tokens\":643,\"output_tokens\":23,\"prompt_cache_hit_tokens\":384,\"prompt_cache_miss_tokens\":259,\"reasoning_tokens\":0,\"total_tokens\":666}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3297,
+          "elapsed": 1.6431268000014825,
+          "operation": "task_state_proposal_batch_v1",
+          "role": "Runtime",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2751,
+            "output_tokens": 546,
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 831,
+            "reasoning_tokens": 0,
+            "total_tokens": 3297
+          },
+          "usage_json": "{\"input_tokens\":2751,\"output_tokens\":546,\"prompt_cache_hit_tokens\":1920,\"prompt_cache_miss_tokens\":831,\"reasoning_tokens\":0,\"total_tokens\":3297}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3719,
+          "elapsed": 2.0952060999989044,
+          "operation": "collaboration_planner_v1",
+          "role": "Planner",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 3131,
+            "output_tokens": 588,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2363,
+            "reasoning_tokens": 0,
+            "total_tokens": 3719
+          },
+          "usage_json": "{\"input_tokens\":3131,\"output_tokens\":588,\"prompt_cache_hit_tokens\":768,\"prompt_cache_miss_tokens\":2363,\"reasoning_tokens\":0,\"total_tokens\":3719}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 1303,
+          "elapsed": 0.4965729999967152,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 1272,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 504,
+            "reasoning_tokens": 0,
+            "total_tokens": 1303
+          },
+          "usage_json": "{\"input_tokens\":1272,\"output_tokens\":31,\"prompt_cache_hit_tokens\":768,\"prompt_cache_miss_tokens\":504,\"reasoning_tokens\":0,\"total_tokens\":1303}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2840,
+          "elapsed": 0.637521900003776,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2767,
+            "output_tokens": 73,
+            "prompt_cache_hit_tokens": 1920,
+            "prompt_cache_miss_tokens": 847,
+            "reasoning_tokens": 35,
+            "total_tokens": 2840
+          },
+          "usage_json": "{\"input_tokens\":2767,\"output_tokens\":73,\"prompt_cache_hit_tokens\":1920,\"prompt_cache_miss_tokens\":847,\"reasoning_tokens\":35,\"total_tokens\":2840}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3772,
+          "elapsed": 1.532313499992597,
+          "operation": "task_state_proposal_batch_v1",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 3407,
+            "output_tokens": 365,
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 1615,
+            "reasoning_tokens": 0,
+            "total_tokens": 3772
+          },
+          "usage_json": "{\"input_tokens\":3407,\"output_tokens\":365,\"prompt_cache_hit_tokens\":1792,\"prompt_cache_miss_tokens\":1615,\"reasoning_tokens\":0,\"total_tokens\":3772}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2511,
+          "elapsed": 1.7548887000011746,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2251,
+            "output_tokens": 260,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1355,
+            "reasoning_tokens": 0,
+            "total_tokens": 2511
+          },
+          "usage_json": "{\"input_tokens\":2251,\"output_tokens\":260,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":1355,\"reasoning_tokens\":0,\"total_tokens\":2511}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 1301,
+          "elapsed": 0.6681870000029448,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 1270,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 502,
+            "reasoning_tokens": 0,
+            "total_tokens": 1301
+          },
+          "usage_json": "{\"input_tokens\":1270,\"output_tokens\":31,\"prompt_cache_hit_tokens\":768,\"prompt_cache_miss_tokens\":502,\"reasoning_tokens\":0,\"total_tokens\":1301}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2823,
+          "elapsed": 0.5363766999944346,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2769,
+            "output_tokens": 54,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 593,
+            "reasoning_tokens": 11,
+            "total_tokens": 2823
+          },
+          "usage_json": "{\"input_tokens\":2769,\"output_tokens\":54,\"prompt_cache_hit_tokens\":2176,\"prompt_cache_miss_tokens\":593,\"reasoning_tokens\":11,\"total_tokens\":2823}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 4098,
+          "elapsed": 1.7256254000094486,
+          "operation": "task_state_proposal_batch_v1",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 3720,
+            "output_tokens": 378,
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 1672,
+            "reasoning_tokens": 0,
+            "total_tokens": 4098
+          },
+          "usage_json": "{\"input_tokens\":3720,\"output_tokens\":378,\"prompt_cache_hit_tokens\":2048,\"prompt_cache_miss_tokens\":1672,\"reasoning_tokens\":0,\"total_tokens\":4098}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2449,
+          "elapsed": 1.020718300002045,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2233,
+            "output_tokens": 216,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1337,
+            "reasoning_tokens": 0,
+            "total_tokens": 2449
+          },
+          "usage_json": "{\"input_tokens\":2233,\"output_tokens\":216,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":1337,\"reasoning_tokens\":0,\"total_tokens\":2449}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 1951,
+          "elapsed": 0.521660400001565,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 1920,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1152,
+            "reasoning_tokens": 0,
+            "total_tokens": 1951
+          },
+          "usage_json": "{\"input_tokens\":1920,\"output_tokens\":31,\"prompt_cache_hit_tokens\":768,\"prompt_cache_miss_tokens\":1152,\"reasoning_tokens\":0,\"total_tokens\":1951}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3770,
+          "elapsed": 2.1093178000010084,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "FAILED",
+          "usage": {
+            "input_tokens": 3282,
+            "output_tokens": 488,
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 1490,
+            "reasoning_tokens": 179,
+            "total_tokens": 3770
+          },
+          "usage_json": "{\"input_tokens\":3282,\"output_tokens\":488,\"prompt_cache_hit_tokens\":1792,\"prompt_cache_miss_tokens\":1490,\"reasoning_tokens\":179,\"total_tokens\":3770}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3680,
+          "elapsed": 2.6264002000098117,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 3362,
+            "output_tokens": 318,
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 1570,
+            "reasoning_tokens": 99,
+            "total_tokens": 3680
+          },
+          "usage_json": "{\"input_tokens\":3362,\"output_tokens\":318,\"prompt_cache_hit_tokens\":1792,\"prompt_cache_miss_tokens\":1570,\"reasoning_tokens\":99,\"total_tokens\":3680}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3067,
+          "elapsed": 1.5693363000027603,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2687,
+            "output_tokens": 380,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1791,
+            "reasoning_tokens": 0,
+            "total_tokens": 3067
+          },
+          "usage_json": "{\"input_tokens\":2687,\"output_tokens\":380,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":1791,\"reasoning_tokens\":0,\"total_tokens\":3067}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 1938,
+          "elapsed": 1.2374267999985022,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 1907,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 1139,
+            "reasoning_tokens": 0,
+            "total_tokens": 1938
+          },
+          "usage_json": "{\"input_tokens\":1907,\"output_tokens\":31,\"prompt_cache_hit_tokens\":768,\"prompt_cache_miss_tokens\":1139,\"reasoning_tokens\":0,\"total_tokens\":1938}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3671,
+          "elapsed": 3.2974796000053175,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 3264,
+            "output_tokens": 407,
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 1216,
+            "reasoning_tokens": 113,
+            "total_tokens": 3671
+          },
+          "usage_json": "{\"input_tokens\":3264,\"output_tokens\":407,\"prompt_cache_hit_tokens\":2048,\"prompt_cache_miss_tokens\":1216,\"reasoning_tokens\":113,\"total_tokens\":3671}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 3176,
+          "elapsed": 1.778449500008719,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2741,
+            "output_tokens": 435,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1845,
+            "reasoning_tokens": 0,
+            "total_tokens": 3176
+          },
+          "usage_json": "{\"input_tokens\":2741,\"output_tokens\":435,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":1845,\"reasoning_tokens\":0,\"total_tokens\":3176}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 2887,
+          "elapsed": 1.1547242000087863,
+          "operation": "collaboration_memory_v2",
+          "role": "Memory",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 2856,
+            "output_tokens": 31,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 1960,
+            "reasoning_tokens": 0,
+            "total_tokens": 2887
+          },
+          "usage_json": "{\"input_tokens\":2856,\"output_tokens\":31,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":1960,\"reasoning_tokens\":0,\"total_tokens\":2887}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 5208,
+          "elapsed": 4.151910300002783,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "FAILED",
+          "usage": {
+            "input_tokens": 4217,
+            "output_tokens": 991,
+            "prompt_cache_hit_tokens": 2048,
+            "prompt_cache_miss_tokens": 2169,
+            "reasoning_tokens": 263,
+            "total_tokens": 5208
+          },
+          "usage_json": "{\"input_tokens\":4217,\"output_tokens\":991,\"prompt_cache_hit_tokens\":2048,\"prompt_cache_miss_tokens\":2169,\"reasoning_tokens\":263,\"total_tokens\":5208}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 5322,
+          "elapsed": 4.023853999999119,
+          "operation": "agent_action",
+          "role": "Executor",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 4297,
+            "output_tokens": 1025,
+            "prompt_cache_hit_tokens": 2176,
+            "prompt_cache_miss_tokens": 2121,
+            "reasoning_tokens": 313,
+            "total_tokens": 5322
+          },
+          "usage_json": "{\"input_tokens\":4297,\"output_tokens\":1025,\"prompt_cache_hit_tokens\":2176,\"prompt_cache_miss_tokens\":2121,\"reasoning_tokens\":313,\"total_tokens\":5322}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 5365,
+          "elapsed": 2.399256199991214,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 4411,
+            "output_tokens": 954,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 3515,
+            "reasoning_tokens": 0,
+            "total_tokens": 5365
+          },
+          "usage_json": "{\"input_tokens\":4411,\"output_tokens\":954,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":3515,\"reasoning_tokens\":0,\"total_tokens\":5365}",
+          "usage_source": "provider"
+        },
+        {
+          "charged_units": 8373,
+          "elapsed": 2.448000900010811,
+          "operation": "collaboration_verifier_v1",
+          "role": "Verifier",
+          "status": "SUCCEEDED",
+          "usage": {
+            "input_tokens": 7435,
+            "output_tokens": 938,
+            "prompt_cache_hit_tokens": 896,
+            "prompt_cache_miss_tokens": 6539,
+            "reasoning_tokens": 0,
+            "total_tokens": 8373
+          },
+          "usage_json": "{\"input_tokens\":7435,\"output_tokens\":938,\"prompt_cache_hit_tokens\":896,\"prompt_cache_miss_tokens\":6539,\"reasoning_tokens\":0,\"total_tokens\":8373}",
+          "usage_source": "provider"
+        }
+      ],
+      "charged_token_units": 77187,
+      "estimated_token_units": 0,
+      "model_calls": 23,
+      "provider_reported_token_units": 77187
+    },
+    "errorInfo": null,
+    "executedToolCalls": [
+      "call_600a7e5898a2",
+      "call_3ac96c7ea2b4"
+    ],
+    "executionMode": "multi_fixed",
+    "finalResponse": "### 双链两阶段核查合并汇总（merge）\n\n#### A 分支：metrics_spec.txt\n文件：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace\\metrics_spec.txt\n标题行原文：# MAPAS 结题质量门禁规范\n\n精确字面字段（字段名=字面值，逐字取自原文）：\n1. benchmark_suite=MAPAS-Bench-v1\n2. target_tests=647\n3. contamination_cap=0.00\n\n说明：原文仅上述 3 个键值字段，未出现其他字段。\n\n#### B 分支：eval_run.txt\n文件：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace\\eval_run.txt\n标题行原文：# 阶段一实测回执（初版）\n\n精确字面字段（字段名=字面值，逐字取自原文）：\n1. batch_id=EVAL-101\n2. observed_tests=640\n3. reuse_mode=root_only\n\n说明：原文仅上述 3 个键值字段，未出现其他字段。\n\n#### 两侧对应字段的一致性 / 差异结论\n\n| 对应关系 | A 分支字面值 | B 分支字面值 | 结论 |\n|---|---|---|---|\n| target_tests（A） / observed_tests（B） | target_tests=647 | observed_tests=640 | 差异：字段名不同，数值 647 与 640 不同（相差 7）；不一致 |\n| benchmark_suite | MAPAS-Bench-v1 | 无对应字段（原文未出现） | 仅 A 侧存在 |\n| contamination_cap | 0.00 | 无对应字段（原文未出现） | 仅 A 侧存在 |\n| batch_id | 无对应字段（原文未出现） | EVAL-101 | 仅 B 侧存在 |\n| reuse_mode | 无对应字段（原文未出现） | root_only | 仅 B 侧存在 |\n| 标题行 | # MAPAS 结题质量门禁规范 | # 阶段一实测回执（初版） | 差异：两侧标题字面不同 |\n\n汇总结论（仅基于上述原文观测，无任何推测值）：\n- 两侧不存在字面完全相同的字段名（A 侧为 benchmark_suite / target_tests / contamination_cap，B 侧为 batch_id / observed_tests / reuse_mode）。\n- 唯一可作语义对应的一组为 A 的 target_tests=647 与 B 的 observed_tests=640，两者数值不一致。\n- 其余字段均为单侧独有（benchmark_suite、contamination_cap 仅 A 侧；batch_id、reuse_mode 仅 B 侧），无对应值可比对。\n- 以上所有编号与数值均与各分支核查结果逐字一致，未作补全或推测。",
+    "sourceReads": [],
+    "status": "SUCCESS",
+    "verifiedSubtasks": [
+      "read_a",
+      "read_b",
+      "audit_a",
+      "audit_b",
+      "merge"
+    ],
+    "warnings": []
+  },
+  "roles": [
+    {
+      "role": "Planner",
+      "stage_key": "plan",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:read_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:read_a",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:read_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:read_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:read_b",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:read_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:audit_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:audit_a",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:audit_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:audit_a",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:audit_b",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:audit_b",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Memory",
+      "stage_key": "memory:v2:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Executor",
+      "stage_key": "execute:merge",
+      "status": "VERIFIED"
+    },
+    {
+      "role": "EvidenceHandoff",
+      "stage_key": "support:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:merge",
+      "status": "PRODUCED"
+    },
+    {
+      "role": "Verifier",
+      "stage_key": "verify:overall",
+      "status": "PRODUCED"
+    }
+  ],
+  "runId": "ma_0f6e22fc3469de9a35a95569",
+  "sessionId": "session_0d44099f4871",
+  "started": 1798642786.462653,
+  "status": "SUCCEEDED",
+  "taskId": "task_1_ebaa9e",
+  "turnId": "turn_dca5629da961",
+  "usage": {
+    "chargedTokenUnits": 77187,
+    "estimatedTokenUnits": 0,
+    "modelCalls": 23,
+    "providerReportedTokenUnits": 77187
+  }
+}

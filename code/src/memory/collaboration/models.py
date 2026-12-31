@@ -54,17 +54,23 @@ SUBTASK_SCHEMA = object_schema(
         "completion_criteria": TEXT,
     }
 )
-PLAN_SCHEMA = object_schema(
-    {
-        "schema_version": VERSION,
-        "subtasks": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 3,
-            "items": SUBTASK_SCHEMA,
-        },
-    }
-)
+def plan_schema(max_subtasks: int = 3) -> dict[str, Any]:
+    if type(max_subtasks) is not int or not 1 <= max_subtasks <= 8:
+        raise ValueError("max_subtasks must be an integer between 1 and 8")
+    return object_schema(
+        {
+            "schema_version": VERSION,
+            "subtasks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": max_subtasks,
+                "items": SUBTASK_SCHEMA,
+            },
+        }
+    )
+
+
+PLAN_SCHEMA = plan_schema(3)
 MEMORY_SCHEMA = object_schema(
     {
         "schema_version": {"type": "integer", "const": 2},
@@ -231,6 +237,37 @@ class RoleContext:
 
 
 @dataclass(frozen=True)
+class CollaborationPolicy:
+    """Deterministic collaboration capacity and ablation controls."""
+
+    max_subtasks: int = 5
+    repair_reuse_mode: str = "subgraph"
+    enable_source_escalation: bool = True
+    enable_supporting_evidence_handoff: bool = True
+    experience_mode: str = "selective_gated"
+
+    def __post_init__(self) -> None:
+        if type(self.max_subtasks) is not int or not 1 <= self.max_subtasks <= 8:
+            raise ValueError("max_subtasks must be an integer in [1, 8]")
+        if self.repair_reuse_mode not in {"subgraph", "root_only", "none"}:
+            raise ValueError("repair_reuse_mode must be subgraph, root_only, or none")
+        if not isinstance(self.enable_source_escalation, bool) or not isinstance(
+            self.enable_supporting_evidence_handoff, bool
+        ):
+            raise ValueError("collaboration boolean switches must be bool")
+        if self.experience_mode not in {
+            "selective_gated",
+            "naive_unfiltered",
+            "admission_only",
+            "selection_only",
+            "off",
+        }:
+            raise ValueError(
+                "unsupported experience_mode"
+            )
+
+
+@dataclass(frozen=True)
 class Subtask:
     key: str
     objective: str
@@ -239,8 +276,13 @@ class Subtask:
     completion_criteria: str
 
 
-def parse_plan(raw: dict[str, Any], available_tools: set[str]) -> tuple[Subtask, ...]:
-    validate(raw, PLAN_SCHEMA)
+def parse_plan(
+    raw: dict[str, Any],
+    available_tools: set[str],
+    *,
+    max_subtasks: int = 8,
+) -> tuple[Subtask, ...]:
+    validate(raw, plan_schema(max_subtasks))
     rows = {item["key"]: item for item in raw["subtasks"]}
     if len(rows) != len(raw["subtasks"]):
         raise ValueError("duplicate subtask identity")

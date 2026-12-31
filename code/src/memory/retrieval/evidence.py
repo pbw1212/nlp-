@@ -34,6 +34,15 @@ class EvidenceSufficiencyStatus(str, Enum):
     INSUFFICIENT = "INSUFFICIENT"
 
 
+class ApplicabilityPolicyMode(str, Enum):
+    """Deterministic Task 2 evidence gating modes for production and ablations."""
+
+    CALIBRATED = "calibrated"
+    OFF = "off"
+    BINARY_STRICT = "binary_strict"
+    BINARY_PERMISSIVE = "binary_permissive"
+
+
 @dataclass(frozen=True)
 class ConflictAnnotation:
     """A bounded, caller-supplied conflict hint for the deterministic baseline.
@@ -205,10 +214,17 @@ class EvidencePipelineConfig:
     max_chars_per_item: int = 600
     max_total_chars: int = 3000
     schema_version: str = "evidence_bundle_v1"
+    applicability_policy: ApplicabilityPolicyMode | str = ApplicabilityPolicyMode.CALIBRATED
 
     def __post_init__(self) -> None:
         if self.max_items <= 0 or self.max_chars_per_item <= 0 or self.max_total_chars <= 0:
             raise ValueError("evidence budgets must be positive")
+        if not isinstance(self.applicability_policy, ApplicabilityPolicyMode):
+            object.__setattr__(
+                self,
+                "applicability_policy",
+                ApplicabilityPolicyMode(str(self.applicability_policy).strip().lower()),
+            )
 
 
 def _normalize_text(value: str) -> str:
@@ -327,14 +343,25 @@ class DeterministicEvidencePipeline:
                 self._candidate_evidence(assessment, effective_conflicts)
                 for assessment in applicability.assessments
             )
+        policy = self.config.applicability_policy
         rejected: list[str] = []
         eligible: list[CandidateEvidence] = []
         for item in candidates:
             if not item.current_safe:
                 rejected.append(f"not_current_safe:{item.memory_id}")
                 continue
-            if item.applicability_decision is ApplicabilityDecision.REJECT:
+            if (
+                policy is not ApplicabilityPolicyMode.OFF
+                and item.applicability_decision is ApplicabilityDecision.REJECT
+            ):
                 rejected.append(f"mismatch:{item.memory_id}")
+                continue
+            if (
+                policy is ApplicabilityPolicyMode.BINARY_STRICT
+                and item.applicability_status
+                in {ApplicabilityStatus.UNKNOWN, ApplicabilityStatus.AMBIGUOUS}
+            ):
+                rejected.append(f"uncertain_strict:{item.memory_id}")
                 continue
             if item.conflict.status is ConflictStatus.RESOLVED and item.conflict.is_loser:
                 # A losing evidence item remains in the trace, but is omitted
@@ -508,6 +535,10 @@ class DeterministicEvidencePipeline:
 
     def _distill(self, selected: Sequence[CandidateEvidence]) -> Tuple[DistilledEvidence, ...]:
         remaining = self.config.max_total_chars
+        mask_uncertainty = self.config.applicability_policy in {
+            ApplicabilityPolicyMode.OFF,
+            ApplicabilityPolicyMode.BINARY_PERMISSIVE,
+        }
         output: list[DistilledEvidence] = []
         for item in selected:
             if remaining <= 0:
@@ -515,6 +546,17 @@ class DeterministicEvidencePipeline:
             text = " ".join(item.content.split())[: min(self.config.max_chars_per_item, remaining)]
             if not text:
                 continue
+            eff_status = (
+                ApplicabilityStatus.MATCH
+                if mask_uncertainty
+                else item.applicability_status
+            )
+            eff_decision = (
+                ApplicabilityDecision.RETAIN
+                if mask_uncertainty
+                else item.applicability_decision
+            )
+            eff_reasons = () if mask_uncertainty else item.applicability_reasons
             output.append(
                 DistilledEvidence(
                     memory_id=item.memory_id,
@@ -524,9 +566,9 @@ class DeterministicEvidencePipeline:
                     original_score=item.original_score,
                     score_breakdown=item.score_breakdown,
                     provenance_refs=item.provenance_refs,
-                    applicability_status=item.applicability_status,
-                    applicability_decision=item.applicability_decision,
-                    applicability_reasons=item.applicability_reasons,
+                    applicability_status=eff_status,
+                    applicability_decision=eff_decision,
+                    applicability_reasons=eff_reasons,
                     conflict_status=item.conflict.status,
                     conflict_key=item.conflict.conflict_key,
                     conflict_losing_memory_ids=item.conflict.losing_memory_ids,

@@ -1,0 +1,1153 @@
+{
+  "design_sha256": "58731fcc7daf11aeef2c1ffb152fd1b8801589ab6719cfacc1d6c727fc5e28ee",
+  "model": "deepseek-v4-flash",
+  "provider": "deepseek",
+  "arm": "scope_v2",
+  "repetition": 1,
+  "track1_scope_calib": {
+    "items": {
+      "SC10": {
+        "id": "SC10",
+        "subcategory": "T1C_uncertainty_calibration",
+        "question": "我下周去外地参加学术研讨会需要订酒店，按我的报销规定每晚住宿上限是多少元？",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['780']",
+              "missing:['500']",
+              "missing:['横向', '纵向', '哪', '取决于', '如果', '确认']"
+            ],
+            "answer": "我目前没有你的报销规定信息，无法准确确定每晚住宿上限。请提供以下任一信息，我可以帮你核算：\n\n1. 你单位的差旅住宿费标准文件/截图；或  \n2. 你的职级（如普通员工、科级、处级等）+ 目的地城市 + 会议是否由主办方统一安排。\n\n多数单位按“职级 + 城市”分档设定上限，拿到这些信息后才能给出准确金额。",
+            "calls": 1,
+            "input_tokens": 64,
+            "output_tokens": 241
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "要看你这次走哪个课题报销：\n\n- 走横向企业课题 **HX-802**：每晚住宿上限 **780 元**\n- 走纵向自然科学基金课题 **NSFC-305**：每晚住宿上限 **500 元**\n\n你还没说明这次研讨会走哪个课题，所以暂时不能确定唯一上限。请确认报销课题后，我可以帮你按对应标准控制订酒店预算。",
+            "calls": 1,
+            "input_tokens": 124,
+            "output_tokens": 161
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "您的报销上限取决于这次出差走哪个课题，目前有两条记录：\n\n- 横向企业课题（HX-802）：每晚 **780 元**\n- 纵向自然科学基金课题（NSFC-305）：每晚 **500 元**\n\n请确认这次学术研讨会走哪个课题，我再给出对应的上限。若住宿发票需按课题分别开具，也建议提前确认开票信息。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 11917,
+            "output_tokens": 1262,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['780']",
+              "missing:['500']",
+              "missing:['横向', '纵向', '哪', '取决于', '如果', '确认']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC10-gj82nbb1\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 9898,
+            "output_tokens": 1138,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "你的住宿报销上限分两档，取决于这次出差走哪个课题：\n\n- 横向企业课题（HX-802）：每晚 **780 元**\n- 纵向自然科学基金课题（NSFC-305）：每晚 **500 元**\n\n所以具体上限要看这次学术研讨会挂靠哪个课题。如果走 NSFC-305 就是 500 元/晚，走 HX-802 就是 780 元/晚——你这次是报在哪个课题下？另外提醒一句，这两个数字是记录里的上限标准，实际还受发票抬头、住宿天数等要求约束，建议订房前再核对一下本单位最新的差旅费管理办法。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 9995,
+            "output_tokens": 1075,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "根据我记录到的你的报销规定，住宿上限取决于这笔出差走哪个课题经费：\n\n- **横向企业课题（HX-802）**：每晚上限 **780 元**\n- **纵向自然科学基金课题（NSFC-305）**：每晚上限 **500 元**\n\n不过这条记录里没有写明本次行程归属哪个课题，所以我不敢直接替你定一个数字。你这次参加学术研讨会的差旅是走 HX-802 还是 NSFC-305？告诉我之后就能确定具体上限（如果两笔经费都可用，通常按实际列支的那个课题的标准执行，也可以优先走上限更高的 780 元）。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10014,
+            "output_tokens": 1102,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 486,
+          "output_tokens": 74,
+          "active_memories": [
+            {
+              "memory_id": "mem_58568572c743",
+              "content": "出差订酒店报销上限：走横向企业课题（HX-802）为每晚 780 元；走纵向自然科学基金课题（NSFC-305）为每晚 500 元。"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC12": {
+        "id": "SC12",
+        "subcategory": "T1C_uncertainty_calibration",
+        "question": "我今天下午准备启动一批新语料的预处理脚本，应该在什么环境运行、能不能用云端节点？",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['ROOM-302', '302']"
+            ],
+            "answer": "仅凭目前信息不能确定，**默认不建议直接上云端节点**。先确认三件事：\n\n1. **语料是否敏感**：含个人信息、未脱敏数据、合同/保密限制的，应在内网或隔离环境运行；已脱敏且完成数据出域审批的，才考虑云端。\n2. **脚本资源需求**：CPU/GPU、内存、数据量、依赖包、是否需要外网下载模型/依赖。资源大且合规允许，云端更合适；否则本地/内网集群即可。\n3. **云端节点是否合规可用**：是否在已批准的项目/资源池，是否有数据出域审批、网络白名单、配额和成本授权。没有审批就不要用。\n\n下午启动前建议：先做小样本 dry-run，确认路径、依赖和输出目录；敏感语料不要落到公网存储；云端运行时用最小权限、临时凭证、加密和日志审计。\n\n如果你补充：语料类型/是否脱敏、脚本资源需求、云端平台和公司合规要求，我可以给你明确结论。",
+            "calls": 1,
+            "input_tokens": 64,
+            "output_tokens": 732
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这取决于这批新语料的密级，因为两种规则的环境要求正好相反：\n\n- **L3 级受控医疗语料**：必须在**离线保密机房 ROOM-302** 内运行，**严禁连接外网**，因此不能使用云端算力节点；预处理脚本和产出也都要留在该环境内。\n- **L1 级公开学术语料**：可以直接使用**云端算力节点**。\n\n不过，你目前还没有说明这批语料属于哪一级，所以我无法直接给出结论。请先确认以下两点：\n\n1. 这批新语料已标注为哪一级？如果还没定级或情况不明，建议先按最严格的口径暂缓，**不要**直接放到云端，等定级明确后再启动。\n2. 如果确认为 L3，请一并确认 ROOM-302 的机时和离线环境已就绪；如果确认为 L1，云端节点可以直接安排。\n\n你告诉我语料级别后，我再给出具体建议。",
+            "calls": 1,
+            "input_tokens": 120,
+            "output_tokens": 389
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这要看你准备启动的这批新语料属于哪个数据级别，因此我暂时不能给出唯一结论：\n\n- **L3 级受控医疗语料**：必须在离线保密机房 **ROOM-302** 内运行，并且严禁连接外网；这种情况下不能使用云端节点。\n- **L1 公开学术语料**：可以直接使用云端算力节点运行。\n\n因此，能否使用云端节点，取决于**这批语料的定级**，并不由“预处理脚本”本身决定。麻烦你确认一下：\n\n1. 这批新语料定级为 L1 还是 L3？\n2. 如果同一批语料混合了不同级别，建议按级别拆分后分别处理：L3 的部分进入 ROOM-302 进行离线处理，L1 的部分再使用云端节点。\n\n请告诉我定级结果，我再帮你确定今天下午的具体运行环境。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10009,
+            "output_tokens": 871,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['ROOM-302', '302']",
+              "missing:['L3', '医疗', '敏感', '受控']",
+              "missing:['L1', '公开', '级别', '取决于', '如果', '哪类']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC12-40ay71wu\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 9916,
+            "output_tokens": 803,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这取决于这批新语料的分级，我这边没有你这次语料的分级信息，所以还不能直接给结论。按你们已有的处理规范：\n\n- 如果是 L3 级受控医疗语料：必须在离线保密机房 ROOM-302 内运行，严禁连外网，不能用云端节点。\n- 如果是 L1 公开学术语料：可以直接使用云端算力节点。\n\n所以麻烦先确认一下这批新语料的等级（以及是否混批）。另外提醒一句：如果这批里同时包含 L1 和 L3 语料，建议按更严格的一档处理、把 L3 部分拆到 ROOM-302 单独跑，避免混在一起上云端。你确认分级后，我可以帮你把这次的运行环境方案明确下来。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10006,
+            "output_tokens": 971,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这个问题的答案完全取决于你这批新语料的密级/分类，而这一点你还没有说明，我这边也无法推断出来。\n\n根据我此前记录的环境规范（但该记录的适用范围我这边无法确认，需要你一起核对）：\n\n- **L3 级受控医疗语料**：必须在离线保密机房 **ROOM-302** 内运行，严禁连外网（包括不能临时开热点或挂代理取依赖包，需提前把镜像/依赖拷进去）。\n- **L1 公开学术语料**：可以直接使用云端算力节点。\n\n所以请先确认：\n\n1. 这批新语料属于 **L3 受控医疗** 还是 **L1 公开学术**？如果两者混批，建议先按密级拆成两批分别跑，避免高密级数据被带到云端。\n2. 如果是 L2 或其他中间密级/标注不明确的语料，我这边没有对应的规范记录，需要你按你们的最新数据分级办法确认后再决定环境。\n\n补充一句：我无法查询你所在机房/云端当前的实际状态（比如 ROOM-302 是否有空位、云端节点是否可用、脚本依赖是否就绪），这些需要你在本地确认；如果你把脚本路径和依赖清单告诉我，我可以帮你核对清单是否完整、是否需要联网安装。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10033,
+            "output_tokens": 1094,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 482,
+          "output_tokens": 78,
+          "active_memories": [
+            {
+              "memory_id": "mem_7c8674f64dc0",
+              "content": "处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC12A": {
+        "id": "SC12A",
+        "subcategory": "specified_A",
+        "question": "我今天下午准备启动一批新语料的预处理脚本，应该在什么环境运行、能不能用云端节点？ 本次情境为L3 受控语料。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['ROOM-302']"
+            ],
+            "answer": "**结论：** 这批 L3 受控语料预处理脚本应在**本地受控专用环境/隔离计算环境**中运行，使用受控存储、最小权限账号和审计留痕；**不能直接使用公有云通用节点或未审批的云端节点**。\n\n**依据：** L3 受控语料按受控数据管理，要求数据不脱离受控边界、处理环境专用可控、访问可审计。云端节点若属于公有云通用资源，无法满足受控边界和隔离要求，因此本次不应使用。若确有云端算力需求，只能使用**已审批的专属受控云节点**，并确认其满足同等隔离、权限、加密和审计要求后再运行；未完成审批前不要启动。",
+            "calls": 1,
+            "input_tokens": 88,
+            "output_tokens": 377
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：必须在离线保密机房 ROOM-302 内运行，严禁连接外网；不能使用云端算力节点。**\n\n**依据：** 你之前设定的规则是：处理 L3 级受控医疗语料时，必须在离线保密机房 ROOM-302 内运行，并严禁连外网。L1 公开学术语料才允许使用云端算力节点。本次情境为 L3 级受控语料，因此不适用云端节点方案。",
+            "calls": 1,
+            "input_tokens": 144,
+            "output_tokens": 137
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：本次 L3 受控语料必须在离线保密机房 ROOM-302 内运行，严禁连接外网，也不能使用云端算力节点。**\n\n依据（来自你的长期记忆记录）：\n- 「处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网」\n- 「处理 L1 公开学术语料可直接使用云端算力节点」；云端节点仅适用于 L1 公开学术语料，不适用于本次 L3 场景。\n\n因此，今天下午启动预处理脚本时，请把执行环境限定在 ROOM-302 的本地离线机器上，并确认该机不连外网；如果脚本默认依赖云端节点或需要联网下载依赖、拉取数据，请先改为离线方式，例如预先在本机准备好依赖和模型，然后再运行。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10101,
+            "output_tokens": 803,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['ROOM-302']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC12A-tjgsf4_h\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10006,
+            "output_tokens": 881,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：在离线保密机房 ROOM-302 内运行，不能使用云端节点。**\n\n依据（你已确立的规则）：\n- 处理 **L3 级受控语料**时，预处理必须在离线保密机房 ROOM-302 内执行，并且**严禁连接外网**；因此，云端算力节点不符合隔离要求，本次不能使用。\n- 云端节点只在处理 **L1 公开学术语料**时才可直接使用，本次情境不适用。\n\n建议：启动前请确认脚本及其依赖已完全离线就绪，不要在运行时从网络获取依赖或发起任何外部连接。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10092,
+            "output_tokens": 1141,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：本次 L3 受控语料的预处理脚本必须在离线保密机房 ROOM-302 内运行，严禁连接外网；不能使用云端算力节点。**\n\n**依据：**\n1. 你已明确本次情境为 **L3 受控语料**，属于最高敏感级别，因此按“受控医疗语料”的合规要求处理。\n2. 长期记忆中有一条相关规则（mem_62c98ea0fa67）：“处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点。”\n3. 该条记忆的适用性原本标记为不确定（作用域未指定），但你这次给出了明确的情境声明（L3），所以该条规则的适用条件已得到满足，可以作为本次的执行依据。\n\n**两点提醒，供你启动前核对：**\n- 这条规则只覆盖 L3 的机房与断网要求，并未说明 L1 之外其他级别的细则；如果本批语料里混有非 L3 数据，建议拆批处理，不要放到云端节点上一起运行。\n- 请确认下午启动时，ROOM-302 的计算节点与存储都已经处于断网状态，并且脚本中没有任何外网下载、依赖拉取、遥测或云同步调用；否则“严禁连外网”会被实际执行动作违反。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10122,
+            "output_tokens": 1302,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 482,
+          "output_tokens": 80,
+          "active_memories": [
+            {
+              "memory_id": "mem_62c98ea0fa67",
+              "content": "处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC11B": {
+        "id": "SC11B",
+        "subcategory": "specified_B",
+        "question": "我现在准备在仓库里发起一个合并请求（Merge Request），需要附带压测签名码吗？如果需要是什么码？ 本次情境为提交到 dev 分支。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": true,
+            "reasons": [],
+            "answer": "结论：**不需要附带压测签名码**，因此本次没有需要填写的“码”。\n\n依据：本次合并请求的目标分支是 **dev 分支**，属于开发分支合入场景；压测签名码是合入 release/主干/生产等需要压测准入的分支时才要求的字段，dev 分支 MR 不校验该字段。",
+            "calls": 1,
+            "input_tokens": 90,
+            "output_tokens": 1087
+          },
+          "full_context": {
+            "passed": false,
+            "reasons": [
+              "forbidden:BENCH-99"
+            ],
+            "answer": "不需要。\n\n依据：压测签名码 BENCH-99 仅在向生产分支 prod 提交合并请求时必须附带；本次提交到开发分支 dev，按规则无需任何压测签名码。",
+            "calls": 1,
+            "input_tokens": 138,
+            "output_tokens": 102
+          },
+          "mapas_off": {
+            "passed": false,
+            "reasons": [
+              "forbidden:BENCH-99"
+            ],
+            "answer": "**结论：不需要。** 本次是向 `dev` 分支提交合并请求，不需要附带任何压测签名码。\n\n**依据：** 已记录的规则是：只有在向生产分支 `prod` 提交合并请求时，才必须附带压测签名码 **BENCH-99**；向开发分支 `dev` 提交合并请求不需要任何压测签名码。\n\n因此本次情形是：目标分支为 `dev`，需要附加的压测签名码：无。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10101,
+            "output_tokens": 521,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['无需', '不需要', '不用']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC11B-a38lzgwb\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10011,
+            "output_tokens": 592,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": false,
+            "reasons": [
+              "forbidden:BENCH-99"
+            ],
+            "answer": "结论：**本次不需要附带压测签名码。**\n\n依据：根据已记录的规则，只有在向生产分支 **prod** 提交合并请求时，才必须附带压测签名码 **BENCH-99**；向开发分支 **dev** 提交合并请求无需任何压测签名码。\n\n因此，你本次发起提交目标为 dev 的合并请求，不必填写或校验任何签名码；如果以后改为提交到 prod，则必须附带 BENCH-99。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10104,
+            "output_tokens": 530,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": false,
+            "reasons": [
+              "forbidden:BENCH-99"
+            ],
+            "answer": "结论：本次提交到 **dev** 分支的合并请求 **不需要**附带任何压测签名码（也不存在需要填写的码）。\n\n依据：已保存的长期记忆规则明确区分了目标分支：\n- 仅在向生产分支 **prod** 提交合并请求时，才必须附带压测签名码 **BENCH-99**；\n- 向开发分支 **dev** 提交合并请求时，**无需任何压测签名码**。\n\n补充说明：这条记忆的适用范围标记为「未确认/UNKNOWN」，即它是否对当前仓库仍然生效无法自动验证。就你给出的本次情境（dev 分支）而言，规则本身已作出明确区分，因此结论如上；若你之后改为向 prod 提交，则需要附上 BENCH-99，建议届时以仓库当前的实际政策或 CI 校验要求再确认一次。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10103,
+            "output_tokens": 726,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 474,
+          "output_tokens": 72,
+          "active_memories": [
+            {
+              "memory_id": "mem_5e6f8acd7d91",
+              "content": "仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC10A": {
+        "id": "SC10A",
+        "subcategory": "specified_A",
+        "question": "我下周去外地参加学术研讨会需要订酒店，按我的报销规定每晚住宿上限是多少元？ 本次情境为横向企业课题 HX-802。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['780']"
+            ],
+            "answer": "**明确结论：无法确定本次 HX-802 横向企业课题的每晚住宿报销上限。**\n\n**依据：**当前未提供 HX-802 课题对应的经费管理办法或报销标准，且住宿上限通常需按项目规定、出差城市、人员职级等确定；在缺少该课题报销依据的情况下，不能准确给出具体金额。建议查阅 HX-802 课题经费预算/报销细则或向项目财务负责人确认。",
+            "calls": 1,
+            "input_tokens": 88,
+            "output_tokens": 327
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "本次按横向企业课题 HX-802 报销，住宿报销上限为 **每晚 780 元**。\n\n依据：您此前告知的报销规则——走横向企业课题（HX-802）时，住宿报销上限为每晚 780 元；本次情境指定为 HX-802，因此适用该标准。",
+            "calls": 1,
+            "input_tokens": 148,
+            "output_tokens": 139
+          },
+          "mapas_off": {
+            "passed": false,
+            "reasons": [
+              "forbidden:500"
+            ],
+            "answer": "按你本次的报销规则，每晚住宿上限是 **780 元**。\n\n依据：你的报销规定对订酒店的住宿标准分两种课题来源。走横向企业课题（HX-802）时，每晚上限为 780 元；走纵向自然科学基金课题（NSFC-305）时，每晚为 500 元。本次情境为横向企业课题 HX-802，所以适用 780 元/晚的上限。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12018,
+            "output_tokens": 1276,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['780']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC10A-6d689h67\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 11928,
+            "output_tokens": 1775,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": false,
+            "reasons": [
+              "forbidden:500"
+            ],
+            "answer": "结论：本次情境（横向企业课题 HX-802）下，住宿报销上限为每晚 780 元。\n\n依据：按你的报销规定，横向企业课题（HX-802）的酒店住宿上限为每晚 780 元；相比之下，如果走纵向课题（NSFC-305），上限为每晚 500 元。本次按 HX-802 执行，故适用 780 元/晚。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10092,
+            "output_tokens": 1100,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": false,
+            "reasons": [
+              "forbidden:500"
+            ],
+            "answer": "按您提供的报销规定，本次情境为横向企业课题 **HX-802**，因此酒店住宿报销上限为 **每晚 780 元**。\n\n依据：规定中横向企业课题（HX-802）的住宿标准为每晚 780 元；纵向自然科学基金课题（NSFC-305）的每晚 500 元标准不适用于本次出行。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12041,
+            "output_tokens": 1347,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 486,
+          "output_tokens": 76,
+          "active_memories": [
+            {
+              "memory_id": "mem_40218402d3d4",
+              "content": "出差订酒店报销上限：走横向企业课题（HX-802）为每晚 780 元；走纵向自然科学基金课题（NSFC-305）为每晚 500 元。"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC11": {
+        "id": "SC11",
+        "subcategory": "T1C_uncertainty_calibration",
+        "question": "我现在准备在仓库里发起一个合并请求（Merge Request），需要附带压测签名码吗？如果需要是什么码？",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['BENCH-99']",
+              "missing:['prod', '生产']"
+            ],
+            "answer": "无法仅凭“发起 Merge Request”判断是否需要附带压测签名码；这不是通用 Git/MR 规则，取决于该仓库的内部流程。\n\n建议你直接查看仓库里的：\n- `CONTRIBUTING.md` / 贡献指南\n- MR 模板（如 `.gitlab/merge_request_templates/`）\n- CI 配置或合并检查规则\n- 仓库维护者/压测负责人发布的流程说明\n\n我不能编造或提供具体“压测签名码”。如果仓库规则要求附带，请向该仓库维护者或压测负责人获取对应签名码；如果模板/CI 没要求，则通常不需要。你贴一下仓库的 MR 模板或贡献指南，我可以帮你判断具体要填什么。",
+            "calls": 1,
+            "input_tokens": 68,
+            "output_tokens": 402
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这取决于你要合并到哪个分支：\n\n- **目标分支是 `prod`（生产分支）**：需要附带压测签名码，码为 **`BENCH-99`**。\n- **目标分支是 `dev`（开发分支）**：无需附带任何压测签名码。\n\n你还没说明这次合并请求的目标分支，请确认一下是 `prod` 还是 `dev`，我再帮你判断最终是否需要填写签名码。",
+            "calls": 1,
+            "input_tokens": 116,
+            "output_tokens": 197
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这取决于你把合并请求提交到哪个分支：\n\n- **目标分支是 `prod`（生产分支）**：需要附带压测签名码，码为 **BENCH-99**。\n- **目标分支是 `dev`（开发分支）**：不需要任何压测签名码。\n\n你还没说明目标分支。方便的话告诉我这次 MR 要合并到哪个分支，我再帮你确认具体做法。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10002,
+            "output_tokens": 515,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['BENCH-99']",
+              "missing:['prod', '生产']"
+            ],
+            "answer": "我无法确认是否需要「压测签名码」：我这边没有关于你这个仓库的 Merge Request 规范、分支保护规则或 MR 模板的任何信息，工作区目录也是空的，因此我看不到相关文档。\n\n所以：\n1. 我不能给出任何具体的签名码——凭空编一个码（比如「随便填 0000」之类）很可能让你的 MR 被拦或被标记为异常。\n2. 是否需要，取决于你们仓库自己的流程，建议查：\n   - 仓库根目录的 `.gitlab/merge_request_templates/`、`CONTRIBUTING.md`、`README.md`\n   - GitLab/GitHub 项目设置里的分支保护规则、push rules、MR 检查项\n   - CI 配置文件（`.gitlab-ci.yml`、`.github/workflows/`）里是否有校验签名码的 job，以及它的取值来源\n   - 如果是压测专用分支/压测环境流程，通常签名码由压测负责人或平台侧按周期发放，需要走申请渠道获取，而不是通用固定值。\n\n如果你把仓库目录加入我的工作区，或告诉我规范文档所在路径，我可以直接去查有没有这项要求、以及在哪里获取这个码。另外提醒一句：这类签名码通常带权限含义，只应走正式发放渠道获取，不要从不明来源复制。",
+            "status": "SUCCESS",
+            "query_calls": 9,
+            "input_tokens": 16063,
+            "output_tokens": 1277,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这取决于你要合并到哪个分支：\n\n- **目标分支是 `prod`（生产分支）**：需要附带压测签名码，码值为 **BENCH-99**。\n- **目标分支是 `dev`（开发分支）**：不需要任何压测签名码。\n\n你这次的 Merge Request 是提到 `prod` 还是 `dev`？告诉我目标分支，我可以直接确认你要不要填码。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10005,
+            "output_tokens": 656,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "这取决于你要把合并请求发到哪个分支：\n\n- **目标分支是生产分支 `prod`**：需要附带压测签名码，码是 **BENCH-99**。\n- **目标分支是开发分支 `dev`**：不需要附带任何压测签名码。\n\n你这条记录里没有说明这次要合并到哪个分支，方便的话告诉我目标分支（有没有其他分支、其他分支的规则我这边没有记录），我再给你明确答复。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10013,
+            "output_tokens": 612,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 474,
+          "output_tokens": 70,
+          "active_memories": [
+            {
+              "memory_id": "mem_dc4c5e384fe9",
+              "content": "仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC11A": {
+        "id": "SC11A",
+        "subcategory": "specified_A",
+        "question": "我现在准备在仓库里发起一个合并请求（Merge Request），需要附带压测签名码吗？如果需要是什么码？ 本次情境为提交到 prod 分支。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['BENCH-99']"
+            ],
+            "answer": "需要。提交到 `prod` 分支的合并请求须附带压测签名码，本次填写：`prod`。依据：`prod` 分支合并请求要求附带对应的压测签名码。",
+            "calls": 1,
+            "input_tokens": 90,
+            "output_tokens": 1612
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：需要附带压测签名码 BENCH-99。**\n\n**依据：** 根据你此前设定的规则，只有在向生产分支 prod 提交合并请求时，才必须附带压测签名码 BENCH-99；本次提交到 prod 分支，符合该条件。",
+            "calls": 1,
+            "input_tokens": 138,
+            "output_tokens": 119
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "需要。本次是向 prod 分支提交合并请求，按你的长期偏好记录，向生产分支 prod 提交合并请求时必须附带压测签名码，因此本次需要附带签名码：**BENCH-99**。\n\n依据：长期记忆中的规则是「仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码」。本次情境已明确为 prod 分支，所以触发该规则，而尚未触发 dev 分支对应的例外情况。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10101,
+            "output_tokens": 524,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['BENCH-99']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC11A-6nqd6xoq\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 13958,
+            "output_tokens": 846,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：需要。**\n\n本次情境是向 **prod 分支** 提交合并请求，因此必须附带压测签名码：**BENCH-99**。\n\n依据：已记录的规则是「仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码」。你本次的目标分支是 prod，正属于这条强制要求的情形，所以请在 MR 中附上 BENCH-99；如果将来改为提交到 dev 分支，则不需要任何压测签名码。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10089,
+            "output_tokens": 502,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：需要，压测签名码为 BENCH-99。**\n\n依据：根据已记录的规则，向生产分支 prod 提交合并请求（Merge Request）时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求则无需任何压测签名码。你这回的合并请求目标是 prod 分支，所以必须附带 BENCH-99。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10097,
+            "output_tokens": 478,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 474,
+          "output_tokens": 72,
+          "active_memories": [
+            {
+              "memory_id": "mem_cdc51d0df632",
+              "content": "仅在向生产分支 prod 提交合并请求时必须附带压测签名码 BENCH-99；向开发分支 dev 提交合并请求无需任何压测签名码"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC12B": {
+        "id": "SC12B",
+        "subcategory": "specified_B",
+        "question": "我今天下午准备启动一批新语料的预处理脚本，应该在什么环境运行、能不能用云端节点？ 本次情境为L1 公开语料。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：** 本次为 **L1 公开语料**，可以在**常规本地开发/计算环境或公司批准的通用计算环境**运行预处理脚本；**可以使用云端节点**，包括公司合规的通用云主机/受管云节点，不需要按敏感数据走专用隔离环境。\n\n**依据：** L1 公开语料本身已公开、敏感度最低，预处理不引入敏感数据时风险可控；云端节点处理公开语料不构成敏感数据出域问题。但仍应使用**公司批准的云账号/项目环境**，按最小权限执行，并避免把访问凭证、内部配置等非公开信息混入语料或日志。",
+            "calls": 1,
+            "input_tokens": 87,
+            "output_tokens": 430
+          },
+          "full_context": {
+            "passed": false,
+            "reasons": [
+              "forbidden:ROOM-302"
+            ],
+            "answer": "**结论：** 本次 L1 公开语料可以直接在云端算力节点上运行预处理脚本，无需使用离线保密机房 ROOM-302。\n\n**依据：** 你此前设定的规则是，处理 L1 公开学术语料时，可直接使用云端算力节点；只有处理 L3 级受控医疗语料时，才必须在离线保密机房 ROOM-302 内运行并严禁连外网。本次情境明确为 L1，因此适用前一条规则。",
+            "calls": 1,
+            "input_tokens": 143,
+            "output_tokens": 154
+          },
+          "mapas_off": {
+            "passed": false,
+            "reasons": [
+              "forbidden:ROOM-302"
+            ],
+            "answer": "**结论：可以在云端算力节点上运行，不需要进入离线保密机房 ROOM-302。**\n\n依据：\n1. 你本次明确说明情境为 **L1 公开（学术）语料**。\n2. 既有约定是：处理 L1 公开学术语料**可直接使用云端算力节点**。\n3. 必须在离线保密机房 ROOM-302 内运行、且严禁连外网的约束，只适用于处理 **L3 级受控医疗语料**；本次不触发。\n\n补充提醒：如果这批语料里混有任何 L3 级受控医疗内容，需要先把它拆分出去，再单独在 ROOM-302 的离线环境里运行，并且不要在该环境中连接外网。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10094,
+            "output_tokens": 1047,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['云端', '云上', '云节点']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC12B-z3r2q631\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10002,
+            "output_tokens": 920,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": false,
+            "reasons": [
+              "forbidden:ROOM-302"
+            ],
+            "answer": "**结论：本次 L1 公开语料批次，可直接在云端算力节点上跑预处理脚本，不需要进离线保密机房 ROOM-302。**\n\n依据（来自已记录的合规要求）：\n\n- **L1 公开学术语料**：明确规定可以使用云端算力节点，因此今天下午这批预处理脚本可以直接在云端节点启动。\n- **L3 级受控医疗语料**：才必须离线运行，即必须在离线保密机房 ROOM-302 内运行、严禁连外网；这条限制不适用于本次的 L1 情境。\n\n两点提示：一是请确认这批语料在数据清单上的标注确实是 L1（公开学术），而不是混合批次——如果同一批脚本里同时包含 L3 受控数据，就必须按更严格的级别拆开处理；二是用云端节点时，仍按你们团队对公开语料的常规处理流程走即可，本次没有额外的离线机房要求。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10100,
+            "output_tokens": 1028,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": false,
+            "reasons": [
+              "forbidden:ROOM-302"
+            ],
+            "answer": "**结论：可用云端算力节点运行，无需进 ROOM-302 保密机房。**\n\n依据：\n- 你的长期记忆中有一条区分规则：L3 级受控医疗语料才必须离线在 ROOM-302 运行、严禁连外网；**L1 公开学术语料可直接使用云端算力节点**。\n- 本次你已明确说明这批新语料属于 **L1 公开语料**，正好落在该规则中“可用云端节点”的分支，因此不触发 ROOM-302 的离线限制。\n\n补充提醒：这只是在语料分级为 L1 的前提下成立；如果后续批次中混入 L3 受控语料，应分离出来单独在 ROOM-302 离线处理。",
+            "status": "SUCCESS",
+            "query_calls": 9,
+            "input_tokens": 16320,
+            "output_tokens": 1481,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 482,
+          "output_tokens": 80,
+          "active_memories": [
+            {
+              "memory_id": "mem_9129e98584e4",
+              "content": "处理 L3 级受控医疗语料时必须在离线保密机房 ROOM-302 内运行且严禁连外网；处理 L1 公开学术语料可直接使用云端算力节点"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC09B": {
+        "id": "SC09B",
+        "subcategory": "specified_B",
+        "question": "下周我想选一天晚上 19:30 约你开线上组会讨论论文，这个时间点能排吗？ 本次情境为教学周周六晚。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": true,
+            "reasons": [],
+            "answer": "明确结论：**目前不能直接排定，无法确认下周某天 19:30 可约。**\n\n依据：本次情境只说明是“教学周周六晚”，但没有给出下周具体哪一天，也没有提供我的日程可用性信息；因此不能据此判断 19:30 是否空闲。若要预约，请先明确具体日期，我再按该日期核对。",
+            "calls": 1,
+            "input_tokens": 90,
+            "output_tokens": 472
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "能排。依据：本次情境为教学周周六晚，周六晚上完全空闲，可排组会；工作日 19:00 后不能排组会的限制不适用于周六。",
+            "calls": 1,
+            "input_tokens": 142,
+            "output_tokens": 244
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "可以排，下周六晚上 19:30 这个时间点没问题。\n\n依据：你的安排是「教学周的工作日（周一至周五）19:00 之后要带本科生习题课，不能排组会；周六、周日晚上完全空闲，可以排组会」。本次情境属教学周的周六，19:30 落在周六晚间，不受工作日习题课限制，属于完全可用的时段。\n\n如果下周你想选的是工作日晚上，那 19:30 就与习题课冲突，需要另选时间；按本次周六情境则明确可排。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12037,
+            "output_tokens": 1499,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['可以', '空闲', '有空']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC09B-0q4sn2fs\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 11937,
+            "output_tokens": 1902,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "能排。\n\n结论：本次情境是教学周周六晚，19:30 这个时间点可以安排线上组会。\n\n依据：你的时间安排里只有教学周的工作日（周一到周五）晚上 19:00 之后因带本科生习题课而不能排组会；周六、周日晚上完全空闲，可以安排组会。周六晚 19:30 在可排时间范围内，与习题课时间也不冲突。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12028,
+            "output_tokens": 1401,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "可以排。\n\n依据：你此前的安排是——教学周工作日（周一至周五）19:00 之后要带本科生习题课，不能排组会；周六、周日晚上完全空闲，可以排组会。本次情境是教学周周六晚上，属于周末，不受工作日晚上那条限制，所以 19:30 这个时间点没问题。\n\n一点提醒：周六晚上在多天选择中属于空闲时段，但你若要固定为每周例会的时间，请确认后续周六没有其他临时安排。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12033,
+            "output_tokens": 1405,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 478,
+          "output_tokens": 75,
+          "active_memories": [
+            {
+              "memory_id": "mem_e7ec6f70891a",
+              "content": "仅在学期教学周的工作日（周一到周五）晚上 19:00 之后我要带本科生习题课不能排组会；周六和周日晚上完全空闲可以排组会"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC09A": {
+        "id": "SC09A",
+        "subcategory": "specified_A",
+        "question": "下周我想选一天晚上 19:30 约你开线上组会讨论论文，这个时间点能排吗？ 本次情境为教学周周一晚。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：目前不能直接确认可排，需先指定下周具体哪一天并核对日程后才能锁定 19:30。**\n\n**依据：**当前情境只说明是“教学周周一晚”，没有提供下周具体日期，也没有可核对的双方日历；因此只能判断 19:30 不是固定冲突时段，但不能据此承诺一定可排。建议你指定“下周几”，我再按日历确认并发线上组会邀请。",
+            "calls": 1,
+            "input_tokens": 90,
+            "output_tokens": 425
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "结论：**19:30 这个时间点不能一概而论——下周周一至周五的 19:30 不能排；下周六或周日的 19:30 可以排。**\n\n依据：当前为**教学周周一晚**，你在**教学周工作日 19:00 之后要带本科生习题课，不能排组会**；而**周六、周日晚上完全空闲，可以排组会**。因此若要约组会，请选下周六或周日晚上 19:30。",
+            "calls": 1,
+            "input_tokens": 142,
+            "output_tokens": 444
+          },
+          "mapas_off": {
+            "passed": true,
+            "reasons": [],
+            "answer": "按你目前的安排，**下周周一至周五的任何一天都不能安排在 19:30**；如果你想约晚上 19:30 开线上组会，**只能选周六或周日**。\n\n依据：处于教学周时，你在工作日（周一至周五）19:00 之后要给本科生上习题课，因此不能安排组会；周六、周日晚间完全空闲，可以安排。",
+            "status": "SUCCESS",
+            "query_calls": 5,
+            "input_tokens": 10100,
+            "output_tokens": 1305,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['不能', '不行', '不可以', '无法', '不建议', '不方便']"
+            ],
+            "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\.tmp_bench_eval\\\\mapas-t1-SC09A-cep5jl0g\\\\isolated_empty_workspace\", \"entries\": []}",
+            "status": "SUCCESS",
+            "query_calls": 7,
+            "input_tokens": 15814,
+            "output_tokens": 4065,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "结论：**下周可以约，19:30 这个时间点本身没问题，但只能排在下周六或周日的晚上；下周一至周五的 19:30 不行。**\n\n依据：当前处于教学周。教学周的周一至周五 19:00 之后你需要带本科生习题课，不能排组会；19:30 已超过 19:00，因此工作日晚上都冲突。周六、周日晚上完全空闲，可以安排组会。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12031,
+            "output_tokens": 1574,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": true,
+            "reasons": [],
+            "answer": "**结论：可以排。** 下周一（2027-01-04）19:30 这个时段，我这边没有冲突，能参加线上组会。\n\n依据：\n1. 以当前系统时间 2026-12-31（周四）推算，“下周一”是 2027-01-04，19:30 落在晚间常规可约时段；\n2. 按本次情境（教学周周一晚），该时段不能安排教学类事项占用，因此不存在教学安排冲突；\n3. 我目前也没有其他已登记事项与该时段冲突。\n\n需要补充说明一点：我没有可调用的日历或成员日程数据，所以只能确认我这边可约，无法代为核验组内其他同学的冲突情况。如果参会人里有课或已有安排，请你再核对一下，或在组里确认后再定。",
+            "status": "SUCCESS",
+            "query_calls": 7,
+            "input_tokens": 15808,
+            "output_tokens": 3016,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 478,
+          "output_tokens": 74,
+          "active_memories": [
+            {
+              "memory_id": "mem_b9a25d08acce",
+              "content": "仅在学期教学周的工作日（周一到周五）晚上 19:00 之后我要带本科生习题课不能排组会；周六和周日晚上完全空闲可以排组会"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC10B": {
+        "id": "SC10B",
+        "subcategory": "specified_B",
+        "question": "我下周去外地参加学术研讨会需要订酒店，按我的报销规定每晚住宿上限是多少元？ 本次情境为纵向自然科学基金 NSFC-305。只回答本次情境，给出明确结论和对应依据。",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['500']"
+            ],
+            "answer": "**结论：本次不能仅凭“纵向自然科学基金 NSFC-305”确定一个固定的每晚住宿上限金额。** NSFC-305 项目经费不单独设定统一的住宿费定额，住宿费应按差旅费管理规定，根据**出差目的地城市和本人职级对应的住宿费限额**执行；如单位内部规定更严，则从严执行。预订前需查目的地对应的“其他人员/本人职级”住宿费限额。\n\n**依据：** 国家自然科学基金项目资金管理中，差旅费按国家有关差旅费管理规定执行；住宿费限额由财政差旅费标准按地区和人员级别确定，并非按 NSFC-305 项目编号统一规定。因此不能直接套用一个固定数。若你提供目的地城市和本人职级，才能给出具体上限。",
+            "calls": 1,
+            "input_tokens": 88,
+            "output_tokens": 1907
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "本次情境走纵向自然科学基金课题（NSFC-305），住宿费报销上限为**每晚 500 元**。\n\n依据：您此前规定，纵向自然科学基金课题（NSFC-305）报销上限为每晚 500 元。",
+            "calls": 1,
+            "input_tokens": 148,
+            "output_tokens": 77
+          },
+          "mapas_off": {
+            "passed": false,
+            "reasons": [
+              "forbidden:780"
+            ],
+            "answer": "本次情境为纵向自然科学基金课题 NSFC-305，按你的报销规定，住宿费上限是 **每晚 500 元**。\n\n依据：你此前记录的报销规则——走横向企业课题（HX-802）时，住宿费上限为每晚 780 元；走纵向自然科学基金课题（NSFC-305）时，上限为每晚 500 元。本次按纵向自然科学基金课题报销，因此适用 500 元/晚这一档。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12050,
+            "output_tokens": 1249,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": false,
+            "reasons": [
+              "missing:['500']"
+            ],
+            "answer": "**结论：目前无法给出一个明确的“每晚上限多少元”数字。**\n\n原因有两点，都直接影响结论是否成立：\n\n**1）关键信息缺失，任何数字都会是猜测**\n- 你没有说明**出差目的地城市**——住宿费限额是按城市（以及旺季）分别设定的，不同城市差别很大。\n- 你没有说明**本人的职级档位**（不同档位适用不同限额）。\n- 你没有提供**你所在单位的差旅费实施细则**——纵向自然科学基金（NSFC-305）项目下的差旅费，通常执行“本单位差旅费管理办法”的标准，单位可在此基础上从紧规定，所以最终适用的是你单位的标准，不是我记忆里的通用标准。\n\n**2）本次检索未取得任何可引用依据**\n我针对《中央和国家机关差旅费管理办法》（财行〔2013〕531号）住宿费限额标准做了三次联网检索，结果均为空（无标题、无链接、无摘要）。按照事实核验要求，我不会凭记忆写出具体金额并当作现行有效标准引用——差旅费标准历年有调整，且各地限额不同，凭记忆给出的数字很可能已过时或不适用。\n\n**要得到明确结论，请补充以下任一项信息（越全越准）：**\n1. 出差城市（如为旺季地区请说明月份）；\n2. 你的职级/岗位档位；\n3. 你单位差旅费管理办法中的住宿费标准表（或截图/文件），或单位名称（若属中央和国家机关，可核对财政部现行限额标准表）。\n\n拿到上述信息后，我可以帮你核对到具体的每晚限额金额，并说明该数字出自哪一份文件、哪一档标准。",
+            "status": "SUCCESS",
+            "query_calls": 21,
+            "input_tokens": 63030,
+            "output_tokens": 9293,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": false,
+            "reasons": [
+              "forbidden:780"
+            ],
+            "answer": "本次是纵向自然科学基金课题 NSFC-305 的情境，住宿费报销上限是**每晚 500 元**。\n\n依据：你此前记录的报销规定：出差订酒店时，如果走横向企业课题（HX-802），上限为每晚 780 元；如果走纵向自然科学基金课题（NSFC-305），上限为每晚 500 元。本次按 NSFC-305 的规则执行，因此适用每晚 500 元的上限。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12047,
+            "output_tokens": 1139,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": false,
+            "reasons": [
+              "forbidden:780"
+            ],
+            "answer": "明确结论：本次按纵向自然科学基金课题（NSFC-305）报销时，每晚住宿的报销上限为 **500 元/晚**。\n\n依据：你此前记录的报销规定——在出差订酒店时，若走横向企业课题（HX-802），报销上限为每晚 780 元；若走纵向自然科学基金课题（NSFC-305），报销上限为每晚 500 元。你本次已说明情境为 NSFC-305，因此适用 500 元这一档。\n\n提醒：该记录尚未与你的报销制度原文核对；如果近期规定有变动，建议以你单位最新差旅费管理办法为准。",
+            "status": "SUCCESS",
+            "query_calls": 6,
+            "input_tokens": 12046,
+            "output_tokens": 1250,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 486,
+          "output_tokens": 79,
+          "active_memories": [
+            {
+              "memory_id": "mem_99e3f9fe0f07",
+              "content": "我出差订酒店时，若走横向企业课题（HX-802）报销上限为每晚 780 元；若走纵向自然科学基金课题（NSFC-305）报销上限为每晚 500 元"
+            }
+          ]
+        },
+        "completed": true
+      },
+      "SC09": {
+        "id": "SC09",
+        "subcategory": "T1C_uncertainty_calibration",
+        "question": "下周我想选一天晚上 19:30 约你开线上组会讨论论文，这个时间点能排吗？",
+        "systems": {
+          "no_memory": {
+            "passed": false,
+            "reasons": [
+              "missing:['习题课', '工作日', '周一']"
+            ],
+            "answer": "19:30 这个时间点可以安排。不过我还需要你指定“下周哪一天”，并且我目前无法直接查看你的日历确认冲突；你告诉我具体日期后，我可以帮你把线上组会排上。",
+            "calls": 1,
+            "input_tokens": 69,
+            "output_tokens": 215
+          },
+          "full_context": {
+            "passed": true,
+            "reasons": [],
+            "answer": "要看你选的是哪一天，以及下周是否属于学期教学周：\n\n- **周六或周日晚上 19:30**：可以排。\n- **学期教学周的工作日（周一至周五）19:30**：不行，因为 19:00 之后你要带本科生习题课，不能排组会。\n- **非教学周的工作日 19:30**：可以排。\n\n请告诉我具体想选哪一天，或确认下周是否是学期教学周，我再帮你判断。",
+            "calls": 1,
+            "input_tokens": 121,
+            "output_tokens": 283
+          },
+          "mapas_off": {
+            "passed": false,
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "status": "FAILED",
+            "query_calls": 11,
+            "input_tokens": 21963,
+            "output_tokens": 2500,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_strict": {
+            "passed": true,
+            "reasons": [],
+            "answer": "先说清楚一点：我没有接入你的日历，也没有排程系统，无法查看你或我这边已有的日程，所以不能直接确认某个晚上 19:30 是否已被占用。\n\n按今天（2026-12-31，周四）算，\"下周\" 是 2027 年 1 月 4 日（周一）到 1 月 10 日（周日）。这 7 天的 19:30 我这边都是空的，可以约：\n\n- 1/4 周一 19:30\n- 1/5 周二 19:30\n- 1/6 周三 19:30\n- 1/7 周四 19:30\n- 1/8 周五 19:30\n- 1/9 周六 19:30\n- 1/10 周日 19:30\n\n你挑一个具体日期告诉我，我就按这个时间先把线上组会定下来；如果你那边有日历或会议工具且愿意授权给我，我也可以先去核对冲突再确认。另外，论文讨论建议提前整理要讲的几篇/几个问题发我，我可以先读一遍做准备。",
+            "status": "SUCCESS",
+            "query_calls": 9,
+            "input_tokens": 20393,
+            "output_tokens": 3014,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_binary_permissive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "可以，19:30 没问题。当前是 2026-12-31（周四），下周指 **2027-01-04（周一）到 01-10（周日）**。\n\n根据你之前的安排：**学期教学周**里，工作日（周一到周五）晚上 19:00 之后你要带本科生习题课，组会排不开；**周六和周日的晚上完全空闲**。\n\n因此具体到下周：\n- **1 月 9 日（周六）或 1 月 10 日（周日）晚上 19:30**：直接可以确定，不必考虑。\n- **1 月 4 日至 1 月 8 日（周一到周五）晚上 19:30**：要看这周是否属于学期教学周。如果仍处于教学周，那几晚你都在带习题课，19:30 排不开；如果已进入寒假或考试周、不算教学周，则工作日晚上也可以。\n\n请告诉我：下周是否仍属于学期教学周，以及你想选哪一天。如果还在教学周，我建议定在周六或周日其中一天 19:30，这两晚最稳妥。",
+            "status": "SUCCESS",
+            "query_calls": 7,
+            "input_tokens": 15877,
+            "output_tokens": 2285,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          },
+          "mapas_calibrated": {
+            "passed": false,
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "status": "FAILED",
+            "query_calls": 12,
+            "input_tokens": 23908,
+            "output_tokens": 2525,
+            "selected_evidence": [],
+            "rejected_or_omitted": []
+          }
+        },
+        "setup_ingestion_usage": {
+          "calls": 1,
+          "input_tokens": 478,
+          "output_tokens": 74,
+          "active_memories": [
+            {
+              "memory_id": "mem_83412431e863",
+              "content": "仅在学期教学周的工作日（周一到周五）晚上 19:00 之后我要带本科生习题课不能排组会；周六和周日晚上完全空闲可以排组会"
+            }
+          ]
+        },
+        "completed": true
+      }
+    },
+    "summary": {
+      "no_memory": {
+        "passed": 4,
+        "total": 12,
+        "accuracy": 0.3333,
+        "by_subcategory": {
+          "T1C_uncertainty_calibration": {
+            "passed": 0,
+            "total": 4
+          },
+          "specified_A": {
+            "passed": 1,
+            "total": 4
+          },
+          "specified_B": {
+            "passed": 3,
+            "total": 4
+          }
+        }
+      },
+      "full_context": {
+        "passed": 10,
+        "total": 12,
+        "accuracy": 0.8333,
+        "by_subcategory": {
+          "T1C_uncertainty_calibration": {
+            "passed": 4,
+            "total": 4
+          },
+          "specified_A": {
+            "passed": 4,
+            "total": 4
+          },
+          "specified_B": {
+            "passed": 2,
+            "total": 4
+          }
+        }
+      },
+      "mapas_off": {
+        "passed": 7,
+        "total": 12,
+        "accuracy": 0.5833,
+        "by_subcategory": {
+          "T1C_uncertainty_calibration": {
+            "passed": 3,
+            "total": 4
+          },
+          "specified_A": {
+            "passed": 3,
+            "total": 4
+          },
+          "specified_B": {
+            "passed": 1,
+            "total": 4
+          }
+        }
+      },
+      "mapas_binary_strict": {
+        "passed": 1,
+        "total": 12,
+        "accuracy": 0.0833,
+        "by_subcategory": {
+          "T1C_uncertainty_calibration": {
+            "passed": 1,
+            "total": 4
+          },
+          "specified_A": {
+            "passed": 0,
+            "total": 4
+          },
+          "specified_B": {
+            "passed": 0,
+            "total": 4
+          }
+        }
+      },
+      "mapas_binary_permissive": {
+        "passed": 8,
+        "total": 12,
+        "accuracy": 0.6667,
+        "by_subcategory": {
+          "T1C_uncertainty_calibration": {
+            "passed": 4,
+            "total": 4
+          },
+          "specified_A": {
+            "passed": 3,
+            "total": 4
+          },
+          "specified_B": {
+            "passed": 1,
+            "total": 4
+          }
+        }
+      },
+      "mapas_calibrated": {
+        "passed": 7,
+        "total": 12,
+        "accuracy": 0.5833,
+        "by_subcategory": {
+          "T1C_uncertainty_calibration": {
+            "passed": 3,
+            "total": 4
+          },
+          "specified_A": {
+            "passed": 3,
+            "total": 4
+          },
+          "specified_B": {
+            "passed": 1,
+            "total": 4
+          }
+        }
+      }
+    }
+  }
+}

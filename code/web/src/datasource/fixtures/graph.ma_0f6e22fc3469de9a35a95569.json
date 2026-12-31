@@ -1,0 +1,673 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "ma_45a5d851ca3def44c3d91851",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "stage_key": "execute:read_a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_8edcc5763725d5ca10fadaf4",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "stage_key": "execute:read_b",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_43fa4a193c433e6d7ed6ad33",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "stage_key": "execute:audit_a",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_88afe2f4411852ea25794843",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "stage_key": "execute:audit_b",
+      "verification_status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_a1ddd0569400242e9530012a",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "stage_key": "execute:merge",
+      "verification_status": "VERIFIED"
+    }
+  ],
+  "budget": {
+    "charged_units": 77187,
+    "model_calls": 23
+  },
+  "graph_id": "ma_c4ea4d3049e1fbff0ae7b6f6",
+  "handoffs": [
+    {
+      "message_id": "ma_0eace19eee86350996a8993d",
+      "payload_hash": "1c0771453a3f7a62cdf3abe401bb5d3222b87f265d49fec2ab83dc479e748f4b",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Planner",
+      "stage_key": "plan"
+    },
+    {
+      "message_id": "ma_a88f33e1bd003af96e1d7c11",
+      "payload_hash": "b26c41cb847de8c35c643425fe0ad1bacd820b762b5197f0b1ed11d0a8d284af",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Memory",
+      "stage_key": "memory:v2:read_a"
+    },
+    {
+      "message_id": "ma_f911290eb35986ec3c37dabf",
+      "payload_hash": "a3ba192aefe00b3618e7fa131fc2522941e8dffa0fbaf71682627a64dab914b3",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Executor",
+      "stage_key": "execute:read_a"
+    },
+    {
+      "message_id": "ma_b0965c8eb97f96d7b16fba3c",
+      "payload_hash": "1559fc501a297b9bda8aa3ecbda002ef8b6615e3952ebab5467949ca207d2662",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:read_a"
+    },
+    {
+      "message_id": "ma_7bb574fd0248d0c479de61e7",
+      "payload_hash": "6926a53910ca0f355fd104da9ef4160027454ffe5f6ef98ef1679b5be75eea6e",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Verifier",
+      "stage_key": "verify:read_a"
+    },
+    {
+      "message_id": "ma_801f860108c4b702f12ffc94",
+      "payload_hash": "b26c41cb847de8c35c643425fe0ad1bacd820b762b5197f0b1ed11d0a8d284af",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Memory",
+      "stage_key": "memory:v2:read_b"
+    },
+    {
+      "message_id": "ma_ed1bad7d2be357d3de026dff",
+      "payload_hash": "3d626dd1f35d758c9a79bc3d297d3acdcc4b6ac9747eb146e16a27102b2764d4",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Executor",
+      "stage_key": "execute:read_b"
+    },
+    {
+      "message_id": "ma_c227aef52f79b0589d8ba7d8",
+      "payload_hash": "87d9d65020a1991b9174b8796becb173c1924a98fca5f6a5335325f31aa80c73",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:read_b"
+    },
+    {
+      "message_id": "ma_cb8de31007ddf4e12fcfa921",
+      "payload_hash": "759c7eb49bfe019c04351c00d7f38b808602e563faac287ca45eea9cd0de5d2f",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Verifier",
+      "stage_key": "verify:read_b"
+    },
+    {
+      "message_id": "ma_713bc2fff9400841c61ea051",
+      "payload_hash": "b26c41cb847de8c35c643425fe0ad1bacd820b762b5197f0b1ed11d0a8d284af",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Memory",
+      "stage_key": "memory:v2:audit_a"
+    },
+    {
+      "message_id": "ma_e58e4e70789ef1d3995fea26",
+      "payload_hash": "0560fc643898c3030dd4b1ced34374862209ba2d4d77419d6dce099625479252",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Executor",
+      "stage_key": "execute:audit_a"
+    },
+    {
+      "message_id": "ma_4f96251e364984e7e7c08d2b",
+      "payload_hash": "2e72c3bb73ccb2420bab5423379e46d5c7a27dbfd69fd808e964cfc2d17d07c7",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:audit_a"
+    },
+    {
+      "message_id": "ma_d0a2b2332062e170a4843afd",
+      "payload_hash": "46b3156576b579b29c1a18b267a44b414db057ec633bd8f63c3b1e60e2b4570a",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Verifier",
+      "stage_key": "verify:audit_a"
+    },
+    {
+      "message_id": "ma_ab5a2910275120f26e46c2f6",
+      "payload_hash": "b26c41cb847de8c35c643425fe0ad1bacd820b762b5197f0b1ed11d0a8d284af",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Memory",
+      "stage_key": "memory:v2:audit_b"
+    },
+    {
+      "message_id": "ma_3abf22fddb6f7053715b67e3",
+      "payload_hash": "50646bfac0884f1d7a9eb6e8fe85aaead7e49c41855667231700c1d5052111f3",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Executor",
+      "stage_key": "execute:audit_b"
+    },
+    {
+      "message_id": "ma_849d3a17909c2f84719b8901",
+      "payload_hash": "e307cf467aca93c4bc059f36183319f21602b06099f025ae739d3d159a11170e",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:audit_b"
+    },
+    {
+      "message_id": "ma_dd0ae9fb8927aa634a02f752",
+      "payload_hash": "5eb0eacd70430497cb50592a8e2097203b2c0b5d405acf8a9ab3f0a784daac2e",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Verifier",
+      "stage_key": "verify:audit_b"
+    },
+    {
+      "message_id": "ma_4a372a4cbc8c986145e493af",
+      "payload_hash": "b26c41cb847de8c35c643425fe0ad1bacd820b762b5197f0b1ed11d0a8d284af",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Memory",
+      "stage_key": "memory:v2:merge"
+    },
+    {
+      "message_id": "ma_dea2385e7a7a3508d70554fe",
+      "payload_hash": "dace57817a9d69381ab4450de510b7cf6f9f2d810f5fe3bcaf5f41ae235934a4",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Executor",
+      "stage_key": "execute:merge"
+    },
+    {
+      "message_id": "ma_f2240317fd4b0995ee214a11",
+      "payload_hash": "418692bd98327493dbd1613f447ec6f44e2d282a8f32270144e93ffd3f16ecaa",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "EvidenceHandoff",
+      "stage_key": "support:merge"
+    },
+    {
+      "message_id": "ma_0666aeff9f78b8402151424e",
+      "payload_hash": "0421c2e6ef45b1a997db493891004f8debcbbb1fc7d5d315506829a691c63c7e",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Verifier",
+      "stage_key": "verify:merge"
+    },
+    {
+      "message_id": "ma_3dee0466ec2b73246f9f20ac",
+      "payload_hash": "cf905032426a23a29337e041c488662145e449e9f255f23beead35707ff3f0b3",
+      "receiver": "Coordinator",
+      "run_id": "ma_0f6e22fc3469de9a35a95569",
+      "sender": "Verifier",
+      "stage_key": "verify:overall"
+    }
+  ],
+  "model_calls": [
+    {
+      "call_id": null,
+      "charged_units": 666,
+      "elapsed": 0.6087378000083845,
+      "operation": "task_binding_decision_v1",
+      "role": "Runtime",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 643,
+        "output_tokens": 23,
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 259,
+        "reasoning_tokens": 0,
+        "total_tokens": 666
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3297,
+      "elapsed": 1.6431268000014825,
+      "operation": "task_state_proposal_batch_v1",
+      "role": "Runtime",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2751,
+        "output_tokens": 546,
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 831,
+        "reasoning_tokens": 0,
+        "total_tokens": 3297
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3719,
+      "elapsed": 2.0952060999989044,
+      "operation": "collaboration_planner_v1",
+      "role": "Planner",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 3131,
+        "output_tokens": 588,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 2363,
+        "reasoning_tokens": 0,
+        "total_tokens": 3719
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 1303,
+      "elapsed": 0.4965729999967152,
+      "operation": "collaboration_memory_v2",
+      "role": "Memory",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 1272,
+        "output_tokens": 31,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 504,
+        "reasoning_tokens": 0,
+        "total_tokens": 1303
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 2840,
+      "elapsed": 0.637521900003776,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2767,
+        "output_tokens": 73,
+        "prompt_cache_hit_tokens": 1920,
+        "prompt_cache_miss_tokens": 847,
+        "reasoning_tokens": 35,
+        "total_tokens": 2840
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3772,
+      "elapsed": 1.532313499992597,
+      "operation": "task_state_proposal_batch_v1",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 3407,
+        "output_tokens": 365,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 1615,
+        "reasoning_tokens": 0,
+        "total_tokens": 3772
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 2511,
+      "elapsed": 1.7548887000011746,
+      "operation": "collaboration_verifier_v1",
+      "role": "Verifier",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2251,
+        "output_tokens": 260,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1355,
+        "reasoning_tokens": 0,
+        "total_tokens": 2511
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 1301,
+      "elapsed": 0.6681870000029448,
+      "operation": "collaboration_memory_v2",
+      "role": "Memory",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 1270,
+        "output_tokens": 31,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 502,
+        "reasoning_tokens": 0,
+        "total_tokens": 1301
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 2823,
+      "elapsed": 0.5363766999944346,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2769,
+        "output_tokens": 54,
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 593,
+        "reasoning_tokens": 11,
+        "total_tokens": 2823
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 4098,
+      "elapsed": 1.7256254000094486,
+      "operation": "task_state_proposal_batch_v1",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 3720,
+        "output_tokens": 378,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 1672,
+        "reasoning_tokens": 0,
+        "total_tokens": 4098
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 2449,
+      "elapsed": 1.020718300002045,
+      "operation": "collaboration_verifier_v1",
+      "role": "Verifier",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2233,
+        "output_tokens": 216,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1337,
+        "reasoning_tokens": 0,
+        "total_tokens": 2449
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 1951,
+      "elapsed": 0.521660400001565,
+      "operation": "collaboration_memory_v2",
+      "role": "Memory",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 1920,
+        "output_tokens": 31,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1152,
+        "reasoning_tokens": 0,
+        "total_tokens": 1951
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3770,
+      "elapsed": 2.1093178000010084,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "FAILED",
+      "usage_json": {
+        "input_tokens": 3282,
+        "output_tokens": 488,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 1490,
+        "reasoning_tokens": 179,
+        "total_tokens": 3770
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3680,
+      "elapsed": 2.6264002000098117,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 3362,
+        "output_tokens": 318,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 1570,
+        "reasoning_tokens": 99,
+        "total_tokens": 3680
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3067,
+      "elapsed": 1.5693363000027603,
+      "operation": "collaboration_verifier_v1",
+      "role": "Verifier",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2687,
+        "output_tokens": 380,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1791,
+        "reasoning_tokens": 0,
+        "total_tokens": 3067
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 1938,
+      "elapsed": 1.2374267999985022,
+      "operation": "collaboration_memory_v2",
+      "role": "Memory",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 1907,
+        "output_tokens": 31,
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 1139,
+        "reasoning_tokens": 0,
+        "total_tokens": 1938
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3671,
+      "elapsed": 3.2974796000053175,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 3264,
+        "output_tokens": 407,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 1216,
+        "reasoning_tokens": 113,
+        "total_tokens": 3671
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 3176,
+      "elapsed": 1.778449500008719,
+      "operation": "collaboration_verifier_v1",
+      "role": "Verifier",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2741,
+        "output_tokens": 435,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1845,
+        "reasoning_tokens": 0,
+        "total_tokens": 3176
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 2887,
+      "elapsed": 1.1547242000087863,
+      "operation": "collaboration_memory_v2",
+      "role": "Memory",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 2856,
+        "output_tokens": 31,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 1960,
+        "reasoning_tokens": 0,
+        "total_tokens": 2887
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 5208,
+      "elapsed": 4.151910300002783,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "FAILED",
+      "usage_json": {
+        "input_tokens": 4217,
+        "output_tokens": 991,
+        "prompt_cache_hit_tokens": 2048,
+        "prompt_cache_miss_tokens": 2169,
+        "reasoning_tokens": 263,
+        "total_tokens": 5208
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 5322,
+      "elapsed": 4.023853999999119,
+      "operation": "agent_action",
+      "role": "Executor",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 4297,
+        "output_tokens": 1025,
+        "prompt_cache_hit_tokens": 2176,
+        "prompt_cache_miss_tokens": 2121,
+        "reasoning_tokens": 313,
+        "total_tokens": 5322
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 5365,
+      "elapsed": 2.399256199991214,
+      "operation": "collaboration_verifier_v1",
+      "role": "Verifier",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 4411,
+        "output_tokens": 954,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 3515,
+        "reasoning_tokens": 0,
+        "total_tokens": 5365
+      }
+    },
+    {
+      "call_id": null,
+      "charged_units": 8373,
+      "elapsed": 2.448000900010811,
+      "operation": "collaboration_verifier_v1",
+      "role": "Verifier",
+      "status": "SUCCEEDED",
+      "usage_json": {
+        "input_tokens": 7435,
+        "output_tokens": 938,
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 6539,
+        "reasoning_tokens": 0,
+        "total_tokens": 8373
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "artifact_id": "ma_45a5d851ca3def44c3d91851",
+      "attempt_id": "ma_6cca4d11372d24fe0d05c529",
+      "node_id": "ma_692d8238e314ed66b420c0b3",
+      "node_key": "read_a",
+      "spec": {
+        "completion_criteria": "read_file 成功返回 metrics_spec.txt 的文本内容，且内容中出现的编号、字段名与数值均被原样保留，可供 audit_a 逐字核对。",
+        "dependencies": [],
+        "key": "read_a",
+        "objective": "使用 read_file 读取 metrics_spec.txt 的完整内容，保留所有编号、字段名与数值的字面形式，不做改写或推断。",
+        "tool_names": [
+          "read_file"
+        ]
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_43fa4a193c433e6d7ed6ad33",
+      "attempt_id": "ma_93ae7bf73994596771b0a8c1",
+      "node_id": "ma_87960c8e630d100eb9ad45c8",
+      "node_key": "audit_a",
+      "spec": {
+        "completion_criteria": "输出 A 分支关键字段清单，每项均标注其字面字段名、编号与数值，且与 read_a 返回的 metrics_spec.txt 原文逐字一致；原文未出现的字段明确标注为未出现，而非推测填充。",
+        "dependencies": [
+          "read_a"
+        ],
+        "key": "audit_a",
+        "objective": "仅依据 read_a 返回的 metrics_spec.txt 原文，核对并整理 A 分支的关键字段字面值，逐项列出字段名、编号与数值，不猜测、不补全缺失项。",
+        "tool_names": []
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "artifact_id": "ma_8edcc5763725d5ca10fadaf4",
+      "attempt_id": "ma_9559da77c73c475192a66ad7",
+      "node_id": "ma_ea8035854ba2e9462e12215c",
+      "node_key": "read_b",
+      "spec": {
+        "completion_criteria": "read_file 成功返回 eval_run.txt 的文本内容，且内容中出现的编号、字段名与数值均被原样保留，可供 audit_b 逐字核对。",
+        "dependencies": [],
+        "key": "read_b",
+        "objective": "使用 read_file 读取 eval_run.txt 的完整内容，保留所有编号、字段名与数值的字面形式，不做改写或推断。",
+        "tool_names": [
+          "read_file"
+        ]
+      },
+      "status": "STALE"
+    },
+    {
+      "artifact_id": "ma_88afe2f4411852ea25794843",
+      "attempt_id": "ma_a3ed22d15ae35eb8b28647e5",
+      "node_id": "ma_aa384b8be077a140583845ef",
+      "node_key": "audit_b",
+      "spec": {
+        "completion_criteria": "输出 B 分支关键字段清单，每项均标注其字面字段名、编号与数值，且与 read_b 返回的 eval_run.txt 原文逐字一致；原文未出现的字段明确标注为未出现，而非推测填充。",
+        "dependencies": [
+          "read_b"
+        ],
+        "key": "audit_b",
+        "objective": "仅依据 read_b 返回的 eval_run.txt 原文，核对并整理 B 分支的关键字段字面值，逐项列出字段名、编号与数值，不猜测、不补全缺失项。",
+        "tool_names": []
+      },
+      "status": "STALE"
+    },
+    {
+      "artifact_id": "ma_a1ddd0569400242e9530012a",
+      "attempt_id": "ma_518924d6fb6203c13a175518",
+      "node_id": "ma_2cb4a36b75dcd2891f1f3795",
+      "node_key": "merge",
+      "spec": {
+        "completion_criteria": "输出一份合并汇总，同时包含 A 分支（metrics_spec.txt）与 B 分支（eval_run.txt）的精确字面字段名、编号与数值，所有编号与数值与各自审计结果逐字一致，且对两侧对应字段给出明确的一致/差异结论，无任何猜测性数值。",
+        "dependencies": [
+          "audit_a",
+          "audit_b"
+        ],
+        "key": "merge",
+        "objective": "合并 audit_a 与 audit_b 的核查结果，输出双分支两阶段核查汇总，并列呈现两侧精确字面字段与数值，并指出两侧对应字段的一致或差异之处。",
+        "tool_names": []
+      },
+      "status": "STALE"
+    }
+  ],
+  "run_id": "ma_0f6e22fc3469de9a35a95569",
+  "run_status": "SUCCEEDED",
+  "task_id": "task_1_ebaa9e"
+}

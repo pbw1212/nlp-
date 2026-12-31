@@ -1,0 +1,159 @@
+{
+  "request_id": "turn_7da8382498a9",
+  "schema_version": 2,
+  "selected_memory_ids": [
+    "mem_b52bee165f2f",
+    "mem_5c61ea63a983",
+    "mem_658c5018e208",
+    "mem_a63fc3cd4e0d",
+    "mem_e4e0085eed18"
+  ],
+  "session_id": "session_a6ac32c0e1bd",
+  "sufficiency": {
+    "missing_aspect_count": 0,
+    "reason_codes": [
+      "UNCERTAINTY_OR_OMISSION_PRESENT"
+    ],
+    "status": "PARTIAL",
+    "uncertain_memory_ids": [
+      "mem_b52bee165f2f",
+      "mem_5c61ea63a983",
+      "mem_658c5018e208",
+      "mem_a63fc3cd4e0d",
+      "mem_e4e0085eed18"
+    ],
+    "unresolved_conflict_memory_ids": []
+  },
+  "task_id": "__unbound__",
+  "trace": {
+    "applicability": {
+      "assessment_count": 5,
+      "rejected_count": 0,
+      "warning_count": 2
+    },
+    "evidence_candidate_count": 5,
+    "evidence_candidates": [
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_b52bee165f2f",
+        "rank": 1,
+        "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+        "score": 14.625298827675987,
+        "score_breakdown": {
+          "content_bm25": 14.625298827675987,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_5c61ea63a983",
+        "rank": 2,
+        "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+        "score": 4.263090166560142,
+        "score_breakdown": {
+          "content_bm25": 4.263090166560142,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_658c5018e208",
+        "rank": 3,
+        "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+        "score": 3.190926757811076,
+        "score_breakdown": {
+          "content_bm25": 3.190926757811076,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_a63fc3cd4e0d",
+        "rank": 4,
+        "revision_id": "rev_d9b84eeffacd42ecaf1738d78b435ff8",
+        "score": 3.006992038637508,
+        "score_breakdown": {
+          "content_bm25": 3.006992038637508,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      },
+      {
+        "applicability_decision": "RETAIN_WITH_UNCERTAINTY",
+        "applicability_status": "UNKNOWN",
+        "conflict_key": null,
+        "conflict_loser": false,
+        "conflict_status": "NO_CONFLICT",
+        "current_safe": true,
+        "memory_id": "mem_e4e0085eed18",
+        "rank": 5,
+        "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+        "score": 2.737700506551055,
+        "score_breakdown": {
+          "content_bm25": 2.737700506551055,
+          "dense_similarity": null,
+          "fusion_rrf": null,
+          "metadata_overlap": 0.0
+        },
+        "selected": true
+      }
+    ],
+    "recall": {
+      "candidate_counts": {
+        "19:30": 1,
+        "colleagues": 0,
+        "online": 0,
+        "下周我想选一天晚上 19:30 约你开线上组会讨论结题 PPT，这个时间能排吗？\n（核验批次 #2）": 5,
+        "下周某一天": 2
+      },
+      "query_variants": [
+        "下周我想选一天晚上 19:30 约你开线上组会讨论结题 PPT，这个时间能排吗？\n（核验批次 #2）",
+        "online",
+        "19:30",
+        "下周某一天",
+        "colleagues"
+      ],
+      "stages": [
+        "lexical_bm25",
+        "multi_query_union",
+        "graph_no_edges"
+      ],
+      "warnings": []
+    }
+  },
+  "turn_id": "turn_7da8382498a9",
+  "warnings": [
+    "scope_interpretation_unavailable:deepseek:memory_scope"
+  ]
+}

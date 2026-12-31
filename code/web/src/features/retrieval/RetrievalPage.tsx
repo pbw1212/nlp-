@@ -250,7 +250,7 @@ export function RetrievalPage() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: '300px minmax(0, 1fr)', gap: 16 }}>
+      <div className="responsive-split" style={{ display: 'grid', gridTemplateColumns: '300px minmax(0, 1fr)', gap: 16 }}>
         <Card
           title="检索记录"
           description={`共 ${traces.length} 次`}
@@ -481,7 +481,7 @@ export function RetrievalPage() {
                 )}
               </Card>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 16 }}>
+              <div className="responsive-split" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: 16 }}>
                 <Card title="召回阶段" description="本次检索实际经过的阶段">
                   {current.stages.length === 0 ? (
                     <Placeholder label="stages" />

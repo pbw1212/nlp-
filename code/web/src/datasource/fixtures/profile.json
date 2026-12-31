@@ -1,9 +1,9 @@
 {
   "counts": {
-    "active": 2,
+    "active": 5,
     "inferred": 0,
     "protected": 0,
-    "recycled": 0
+    "recycled": 1
   },
   "memory_update": {
     "mode": "agent_tool",
@@ -17,11 +17,11 @@
     {
       "auto_managed": true,
       "confidence": 0.95,
-      "content": "我画地为牢啊厉娜",
+      "content": "我对芒果严重过敏，任何餐饮绝对不能含芒果",
       "granularity": "SEMANTIC_INSIGHT",
       "importance_score": 0.5,
       "is_pinned": false,
-      "memory_id": "mem_777d590055d1",
+      "memory_id": "mem_658c5018e208",
       "retention": "ACTIVE",
       "semantic_validity": "CURRENT",
       "source": "MANUAL",
@@ -29,16 +29,16 @@
         "EXPLICIT_USER"
       ],
       "type": "CORE_PROFILE",
-      "updated_at": 1793874001.9577014
+      "updated_at": 1798642962.9913983
     },
     {
       "auto_managed": true,
       "confidence": 0.95,
-      "content": "我不吃花椒",
+      "content": "仅在教学周工作日晚上 19:00 后带本科生习题课不便排组会；周末晚上均可排会",
       "granularity": "SEMANTIC_INSIGHT",
       "importance_score": 0.5,
       "is_pinned": false,
-      "memory_id": "mem_2aeff57f5750",
+      "memory_id": "mem_b52bee165f2f",
       "retention": "ACTIVE",
       "semantic_validity": "CURRENT",
       "source": "MANUAL",
@@ -46,8 +46,77 @@
         "EXPLICIT_USER"
       ],
       "type": "CORE_PROFILE",
-      "updated_at": 1793873322.223405
+      "updated_at": 1798642962.4765475
+    },
+    {
+      "auto_managed": true,
+      "confidence": 0.95,
+      "content": "仅在独自去上海出差时预订静安寺商务酒店（预算上限 480 元）",
+      "granularity": "SEMANTIC_INSIGHT",
+      "importance_score": 0.5,
+      "is_pinned": false,
+      "memory_id": "mem_e4e0085eed18",
+      "retention": "ACTIVE",
+      "semantic_validity": "CURRENT",
+      "source": "MANUAL",
+      "source_authorities": [
+        "EXPLICIT_USER"
+      ],
+      "type": "CORE_PROFILE",
+      "updated_at": 1798642961.6233
+    },
+    {
+      "auto_managed": true,
+      "confidence": 0.95,
+      "content": "本地桥接主网关端口统一固定为 8787，前端开发端口为 5173",
+      "granularity": "SEMANTIC_INSIGHT",
+      "importance_score": 0.5,
+      "is_pinned": false,
+      "memory_id": "mem_a63fc3cd4e0d",
+      "retention": "ACTIVE",
+      "semantic_validity": "CURRENT",
+      "source": "MANUAL",
+      "source_authorities": [
+        "EXPLICIT_USER"
+      ],
+      "type": "CORE_PROFILE",
+      "updated_at": 1798642960.8924825
+    },
+    {
+      "auto_managed": true,
+      "confidence": 0.95,
+      "content": "[已移除的样例偏好]",
+      "granularity": "SEMANTIC_INSIGHT",
+      "importance_score": 0.5,
+      "is_pinned": false,
+      "memory_id": "mem_5c61ea63a983",
+      "retention": "ACTIVE",
+      "semantic_validity": "CURRENT",
+      "source": "MANUAL",
+      "source_authorities": [
+        "EXPLICIT_USER"
+      ],
+      "type": "CORE_PROFILE",
+      "updated_at": 1798642959.6632924
     }
   ],
-  "recycled": []
+  "recycled": [
+    {
+      "auto_managed": true,
+      "confidence": 0.95,
+      "content": "旧版临时调试备用码为 TMP-PIN-4419",
+      "granularity": "SEMANTIC_INSIGHT",
+      "importance_score": 0.5,
+      "is_pinned": false,
+      "memory_id": "mem_1c27c5dbc813",
+      "retention": "RECYCLED",
+      "semantic_validity": "CURRENT",
+      "source": "MANUAL",
+      "source_authorities": [
+        "EXPLICIT_USER"
+      ],
+      "type": "CORE_PROFILE",
+      "updated_at": 1798642963.5729809
+    }
+  ]
 }

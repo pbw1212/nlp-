@@ -219,8 +219,8 @@ export class HttpSource implements DataSource {
     )
   }
 
-  getJob(jobId: string): Promise<JobResult> {
-    return this.get<JobResult>(`/api/jobs/${encodeURIComponent(jobId)}`)
+  getJob(jobId: string, signal?: AbortSignal): Promise<JobResult> {
+    return this.request<JobResult>(`/api/jobs/${encodeURIComponent(jobId)}`, { signal })
   }
 
   // ---------- 事件 ----------

@@ -1,1 +1,105 @@
-[]
+[
+  {
+    "events": [
+      {
+        "event_id": "ma_71e77e6af6db22d206075441",
+        "kind": "REVIEW",
+        "review": {
+          "artifact_ids": [
+            "ma_18eb1d8f2ae8e83116513d5f",
+            "ma_554a9fddaa38627e40b2f52f",
+            "ma_709be69ad5e6159c94bddb1e"
+          ],
+          "reason": "原生证据支持该流程：read_a 的 read_file 回执 call_6608882f69c2 为 SUCCEEDED、truncated=false，原文含 benchmark_suite=MAPAS-Bench-v1；read_b 的回执 call_96fdcef747d4 同为 SUCCEEDED、truncated=false，原文含 batch_id=EVAL-208、observed_tests=647、reuse_mode=verified_subgraph；merge 子任务无工具调用，输出逐字列出四字段并标注来源文件，且明确声明未出现字段不补全、不作语义推断，与两份回执一致。三个子任务均验证 PASS，任务判定 COMPLETE。候选仅提炼拆分读取、以回执成功且未截断为完成标准、无工具汇总并标注来源的流程性做法，未固化具体字段值，且 applicability_scope 与 preconditions 明确限定于可访问本地文件、需精确字面提取且禁止语义推断的场景，排除了跨文件语义等价判断，未从单次成功推断因果，范围与前置条件足以防止误导性迁移。",
+          "schema_version": 1,
+          "verdict": "ADMIT"
+        },
+        "state": "ACTIVE"
+      }
+    ],
+    "experience_id": "ma_7e9d7becf07aaffbb8c2d370",
+    "payload": {
+      "action_summary": "将任务拆为两个互不依赖的 read_file 子任务（read_a 读 metrics_spec.txt，read_b 读 eval_run.txt），各自以“回执成功且未截断、字段字面值可见”为完成标准；再设一个依赖前两者的无工具 merge 子任务，逐字列出指定字段及其来源文件，并显式声明未在原文出现的字段不作补全或语义推断。",
+      "applicability_scope": "适用于需要从多个本地文本文件提取精确字面字段并合并汇报的任务，尤其是要求可追溯到具体文件来源、禁止推测补全的场景；不适用于需要语义推断或跨文件字段等价性判断的任务。",
+      "artifact_ids": [
+        "ma_18eb1d8f2ae8e83116513d5f",
+        "ma_554a9fddaa38627e40b2f52f",
+        "ma_709be69ad5e6159c94bddb1e"
+      ],
+      "decision": "PROPOSE",
+      "environment_hash": "9cf29a267ce01067fee96b508abe6aeb77d1c99e73ea4bd23f2b836108a75bf4",
+      "observed_outcome": "read_a 与 read_b 的 read_file 回执均为 SUCCEEDED、truncated=false，原文分别含 benchmark_suite=MAPAS-Bench-v1 与 batch_id=EVAL-208、observed_tests=647、reuse_mode=verified_subgraph；merge 输出逐字列出四字段并标注来源文件，与回执原文一致，三个子任务均验证 PASS，任务判定 COMPLETE。",
+      "preconditions": [
+        "存在可用的 read_file 工具，且目标文件路径可访问（本例为工作区内的 metrics_spec.txt 与 eval_run.txt）。",
+        "每个读取子任务的完成标准要求回执 status=SUCCEEDED 且 truncated=false，以便逐字核对字段。",
+        "汇总子任务不调用工具，仅依据已验证的读取回执原文输出，且需标注每个字段的来源文件。"
+      ],
+      "reason": "三个子任务均有已验证 PASS 的原生 read_file 回执与合并输出，证据足以支持一条可复用的拆分与核对流程；仅提炼流程性做法，不固化具体字段值。",
+      "revision_of": null,
+      "schema_version": 1,
+      "source_frontier_hash": "7101a6c5922a450cd5116833aad5f3f649f29cda85abac507e2aa089c05bb2e6",
+      "source_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+      "task_type": "多文件精确字段读取与合并汇报（read_file 并行读取 + 无工具汇总子任务）"
+    },
+    "revision_id": "d4d6ec2f20ab9d32117259b05f7b1b9d366d4ee1157ab4f733d345fea4a27c68",
+    "state": "ACTIVE"
+  },
+  {
+    "events": [
+      {
+        "event_id": "ma_297b2d26618f689c77c8930e",
+        "kind": "REVIEW",
+        "review": {
+          "artifact_ids": [
+            "ma_0f7bf36e45a14f4a0a5cd0ef",
+            "ma_7bb7ba1ba857e4727d97b93a",
+            "ma_c1a3b2ce0c61e8bed0178dd4",
+            "ma_4ee99f260f17611f56726aa5",
+            "ma_56e8a70d57abd30f2fb0e440"
+          ],
+          "reason": "源计划明确要求 5 子任务双链合并 DAG（read_a/audit_a、read_b/audit_b、merge），且审计与合并阶段无工具、仅依据上游读取回执。顶层回执 call_600a7e5898a2 与 call_ee47e9f364a5 均 SUCCEEDED、truncated=false，原文分别为 metrics_spec.txt（benchmark_suite=MAPAS-Bench-v1、target_tests=647、contamination_cap=0.00）与 eval_run.txt（batch_id=EVAL-208、observed_tests=647、reuse_mode=verified_subgraph）。audit_a、audit_b 与 merge 产物逐字照录字段名与数值，对 647=647 仅报告数值一致并明确不推断语义等价，对 4 个不成对字段标注“未出现”，与回执一致；任务完成评估 4 项条目均 SATISFIED。候选的适用范围已限定为可通过 read_file 访问的本地文本键值核查，并排除语义推断与外部检索，前置条件与本次证据相符，未将单次成功外推为因果结论，故予采纳。",
+          "schema_version": 1,
+          "verdict": "ADMIT"
+        },
+        "state": "ACTIVE"
+      },
+      {
+        "causal_contribution": "UNKNOWN",
+        "consumer_run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+        "event_id": "ma_3872cbf0bc547acd893ce6eb",
+        "kind": "FEEDBACK",
+        "outcome": "SUCCEEDED",
+        "state": "ACTIVE"
+      }
+    ],
+    "experience_id": "ma_c49f30d7256d93117272ab8b",
+    "payload": {
+      "action_summary": "将核查拆为两条独立链（read_a→audit_a、read_b→audit_b）加一个 merge 节点；读取节点用 read_file 原样返回文件全文，审计节点仅依据对应读取回执逐字列出字段名与数值并显式标注原文未出现的字段，merge 节点并列呈现两侧字段、仅报告数值一致而不推断语义等价。",
+      "applicability_scope": "适用于需要从多个本地文本文件逐字提取键值字段、按双链合并 DAG 分工审计并汇总对比的核查类任务；不适用于需要语义推断、外部检索或文件不可通过 read_file 访问的场景。",
+      "artifact_ids": [
+        "ma_0f7bf36e45a14f4a0a5cd0ef",
+        "ma_7bb7ba1ba857e4727d97b93a",
+        "ma_c1a3b2ce0c61e8bed0178dd4",
+        "ma_4ee99f260f17611f56726aa5",
+        "ma_56e8a70d57abd30f2fb0e440"
+      ],
+      "decision": "PROPOSE",
+      "environment_hash": "9cf29a267ce01067fee96b508abe6aeb77d1c99e73ea4bd23f2b836108a75bf4",
+      "observed_outcome": "两次 read_file 回执均 SUCCEEDED 且未截断，返回 metrics_spec.txt 与 eval_run.txt 全文；audit_a、audit_b 与 merge 产物字段名与数值与回执逐字一致，对唯一数值对 647=647 仅报告数值一致并声明不推断语义等价，4 个不成对字段标注未出现；任务完成评估 4 项条目全部 SATISFIED。",
+      "preconditions": [
+        "存在两个需分别读取的本地文本文件，且可通过 read_file 工具访问",
+        "任务要求严格按双链合并 DAG 规划子任务：两个独立读取节点、各自审计节点、一个合并节点",
+        "审计与合并阶段不得使用工具，只能依据上游读取回执的原文",
+        "要求字段名与数值逐字一致，缺失字段须标注为未出现而非推测补全"
+      ],
+      "reason": "提供的 read_file 回执与各子任务验证 PASS 及任务完成评估共同支撑该流程可复用：读取与审计分离、审计仅依赖对应读取回执、合并阶段并列呈现并区分数值一致与语义等价，且缺失字段显式标注。证据仅覆盖本次两文件核查，故限定适用范围。",
+      "revision_of": null,
+      "schema_version": 1,
+      "source_frontier_hash": "b4cfe58bcdd2bbddfcef7b984b6bfac8fcb18b0d789f06e883bf0df317618487",
+      "source_run_id": "ma_860ead335a16252627229515",
+      "task_type": "双分支文件读取与逐字字段核查汇总（双链合并 DAG）"
+    },
+    "revision_id": "58aaeff1c5c2dacc9afc985c3d50f203b375ae0278dfec75022f9ffc9b5af41a",
+    "state": "ACTIVE"
+  }
+]

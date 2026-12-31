@@ -313,7 +313,25 @@ class ExperienceService:
                         time.time(),
                     ),
                 )
-            result = self._review(experience_id, learning_run, source)
+            result = (
+                self.transition(
+                    experience_id,
+                    identity(learning_run, "experience-naive-admit"),
+                    "REVIEW",
+                    {
+                        "state": "ACTIVE",
+                        "review": {
+                            "schema_version": 1,
+                            "verdict": "ADMIT",
+                            "artifact_ids": list(proposal["artifact_ids"]),
+                            "reason": "Admission bypassed for ablation",
+                        },
+                    },
+                )
+                if getattr(getattr(self.host, "policy", None), "experience_mode", "selective_gated")
+                in {"naive_unfiltered", "selection_only"}
+                else self._review(experience_id, learning_run, source)
+            )
             self.repository.finish(
                 learning_run,
                 "SUCCEEDED",
@@ -461,6 +479,11 @@ class ExperienceService:
         return experience
 
     def select(self, run_id: str, inputs: dict) -> list[dict]:
+        mode = getattr(
+            getattr(self.host, "policy", None), "experience_mode", "selective_gated"
+        )
+        if mode == "off":
+            return []
         candidates = []
         for item in self.list():
             if (
@@ -478,6 +501,8 @@ class ExperienceService:
                 break
         if not candidates:
             return []
+        if mode in {"naive_unfiltered", "admission_only"}:
+            return candidates
         selection_inputs = {
             **inputs,
             "experiences": [

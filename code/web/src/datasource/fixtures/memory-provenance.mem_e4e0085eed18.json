@@ -1,0 +1,20 @@
+[
+  {
+    "change_kind": "ADD",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "7ec50fa54d19ffba577b068ede42d273657263106e0167f3c4bb6e933dbc3cdf",
+        "controlled_excerpt": "仅在独自去上海出差时预订静安寺商务酒店（预算上限 480 元）",
+        "message_id": null,
+        "observed_at": 1798642960.8994834,
+        "provenance_id": "prov_69b7883b06d8487d890ea06d4fb91556",
+        "session_id": null,
+        "source_event_id": "evt_86492992874144d89adc4b9e21c9635d",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+    "revision_no": 1
+  }
+]

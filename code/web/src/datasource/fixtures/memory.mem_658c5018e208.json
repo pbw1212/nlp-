@@ -1,0 +1,11 @@
+{
+  "confidence": 0.95,
+  "content": "我对芒果严重过敏，任何餐饮绝对不能含芒果",
+  "granularity": "SEMANTIC_INSIGHT",
+  "memory_id": "mem_658c5018e208",
+  "provenance_count": 1,
+  "retention": "ACTIVE",
+  "revision_id": "rev_b869c0df7cee446caab8c6281ca3a3a7",
+  "semantic_validity": "CURRENT",
+  "type": "CORE_PROFILE"
+}

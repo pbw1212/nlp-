@@ -31,6 +31,7 @@ export function useAsync<T>(loader: () => Promise<T>, deps: readonly unknown[]):
     let cancelled = false
     setLoading(true)
     setError(null)
+    setData(null)
 
     void (async () => {
       try {

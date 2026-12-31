@@ -10,6 +10,7 @@ import type {
 } from '@/types'
 import { useAppState } from '@/state/AppState'
 import { useAsync } from '@/lib/useAsync'
+import { useJobSignal, waitForJob } from '@/lib/jobs'
 import { formatDateTime } from '@/lib/format'
 import { Badge, Card, EmptyState, KeyValue, SectionLabel } from '@/components/ui/primitives'
 import { Banner as SharedBanner, Hint as SharedHint } from '@/components/ui/feedback'
@@ -124,26 +125,23 @@ function ApprovalsSection() {
   const state = useAsync<PendingApproval[]>(() => source.listApprovals(), [source])
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
+  const getJobSignal = useJobSignal()
 
   const decide = async (id: string, decision: 'CONFIRM' | 'REJECT') => {
     setBusy(true)
     setMessage(null)
+    const signal = getJobSignal()
     try {
       const job = await source.decideApproval(id, decision)
-      for (let i = 0; i < 80; i += 1) {
-        await new Promise((resolve) => window.setTimeout(resolve, 700))
-        const status = await source.getJob(job.jobId)
-        if (status.state === 'SUCCEEDED') {
-          setMessage(`已${decision === 'CONFIRM' ? '确认' : '拒绝'}并执行完成`)
-          state.reload()
-          break
-        }
-        if (status.state === 'FAILED') {
-          setMessage(`执行失败：${status.error?.message ?? '未返回原因'}`)
-          break
-        }
+      const status = await waitForJob(source, job.jobId, signal)
+      if (status.state === 'SUCCEEDED') {
+        setMessage(`已${decision === 'CONFIRM' ? '确认' : '拒绝'}并执行完成`)
+        state.reload()
+      } else {
+        setMessage(`执行失败：${status.error?.message ?? '未返回原因'}`)
       }
     } catch (cause) {
+      if (signal.aborted) return
       setMessage('操作失败：' + (cause instanceof Error ? cause.message : String(cause)))
     } finally {
       setBusy(false)
@@ -173,9 +171,8 @@ function ApprovalsSection() {
               description="有副作用的工具（写文件、执行命令、apply_patch）会在这里等待确认。"
               items={[
                 '确认/拒绝会立刻续跑该轮，并把结果写回对话与事件流',
-                '注意：后端 list_pending_approvals() 只按「当前绑定任务」过滤——未绑定任务的轮次这里会为空，审批仍可在对话时间线里看到并处理',
+                '审批按发起操作的会话隔离，未绑定任务的轮次也可以在所属会话处理',
               ]}
-              note="这是后端既有行为，不是界面缺陷；对话页以事件流为准渲染审批卡。"
             />
           )}
           {approvals.map((item) => (
@@ -257,6 +254,7 @@ function RepairsSection() {
   const [planId, setPlanId] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
+  const getJobSignal = useJobSignal()
 
   const plan = useAsync<RepairPlanView | null>(
     () => (planId === null ? Promise.resolve(null) : source.getRepairPlan(planId)),
@@ -266,6 +264,7 @@ function RepairsSection() {
   const runJob = async (label: string, factory: () => Promise<unknown>) => {
     setBusy(true)
     setMessage(null)
+    const signal = getJobSignal()
     try {
       const response = await factory()
       const jobId = (response as { jobId?: string }).jobId
@@ -275,21 +274,15 @@ function RepairsSection() {
         state.reload()
         return
       }
-      for (let i = 0; i < 120; i += 1) {
-        await new Promise((resolve) => window.setTimeout(resolve, 800))
-        const status = await source.getJob(jobId)
-        if (status.state === 'SUCCEEDED') {
-          setMessage(`${label}完成`)
-          state.reload()
-          break
-        }
-        if (status.state === 'FAILED') {
-          setMessage(`${label}失败：${status.error?.message ?? '未返回原因'}`)
-          state.reload()
-          break
-        }
+      const status = await waitForJob(source, jobId, signal)
+      if (status.state === 'SUCCEEDED') {
+        setMessage(`${label}完成`)
+      } else {
+        setMessage(`${label}失败：${status.error?.message ?? '未返回原因'}`)
       }
+      state.reload()
     } catch (cause) {
+      if (signal.aborted) return
       setMessage(`${label}失败：` + (cause instanceof Error ? cause.message : String(cause)))
     } finally {
       setBusy(false)
@@ -367,6 +360,10 @@ function RepairsSection() {
               <span className="mono" style={{ fontSize: 11, color: 'var(--fg-subtle)' }}>
                 event {row.event_id.slice(0, 16)}
               </span>
+              {row.repair_id && (
+                <button type="button" className="chip chip--button"
+                  onClick={() => setPlanId(row.repair_id ?? null)}>查看修复计划</button>
+              )}
               {row.error_type !== null && (
                 <span style={{ fontSize: 11, color: 'var(--sem-failed)' }}>{row.error_type}</span>
               )}
@@ -435,7 +432,7 @@ function RepairsSection() {
         }
       >
         {plan.error !== null && <Banner message={plan.error} />}
-        {planId === null && <Hint>从上方队列里拿 repair_id（或 run_id）填入后查询。</Hint>}
+        {planId === null && <Hint>选择已有计划的队列记录，或输入完整的 repair_id。</Hint>}
         {plan.data === null && planId !== null && !plan.loading && <Hint>没有该修复计划。</Hint>}
         {plan.data !== null && (
           <div style={{ display: 'grid', gap: 10 }}>
@@ -663,7 +660,7 @@ function ExperiencesSection() {
               value={runId}
               onChange={(event) => setRunId(event.target.value.trim())}
               placeholder="run_id（从协作图或修复队列里取）"
-              style={{ ...inputStyle, minWidth: 320 }}
+              style={{ ...inputStyle, minWidth: 0, width: 'min(320px, 100%)' }}
             />
             <button
               type="button"

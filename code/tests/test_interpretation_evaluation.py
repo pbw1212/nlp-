@@ -86,7 +86,7 @@ def test_prediction_checkpoint_is_typed_private_and_resumable(tmp_path):
 
 
 def test_v1_gold_is_preserved_and_v2_migration_is_complete():
-    root = Path(__file__).resolve().parents[2] / "benchmarks/task2"
+    root = Path(__file__).resolve().parents[2] / "03_自建评测基准数据集/task2"
     v1_scope = json.loads((root / "scope_gold_migration_v1_to_v2.json").read_text())
     v1_context = json.loads((root / "context_gold_migration_v1_to_v2.json").read_text())
     v1_pairs = json.loads((root / "pair_gold_migration_v1_to_v2.json").read_text())

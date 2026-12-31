@@ -1,0 +1,495 @@
+{
+  "design_sha256": "58731fcc7daf11aeef2c1ffb152fd1b8801589ab6719cfacc1d6c727fc5e28ee",
+  "model": "deepseek-v4-flash",
+  "provider": "deepseek",
+  "arm": "repair",
+  "repetition": 3,
+  "track3_drift_dag": {
+    "items": {
+      "DD03": {
+        "id": "DD03",
+        "title": "桥接接口契约与网关路由表双链一致性核验",
+        "strategies": {},
+        "phase1": {
+          "status": "FAILED",
+          "passed": false,
+          "reasons": [
+            "empty_answer"
+          ],
+          "node_count": 0,
+          "model_calls": 3,
+          "tool_calls": 0,
+          "answer": null,
+          "attempts": 2
+        },
+        "completed": false
+      },
+      "DD02": {
+        "id": "DD02",
+        "title": "课题设备预算科目与采购发票双链审计",
+        "strategies": {
+          "no_frontier_stale_replay": {
+            "passed": false,
+            "reasons": [
+              "missing:['INV-2026-309']",
+              "missing:['14300']",
+              "forbidden:INV-2026-104",
+              "forbidden:16200"
+            ],
+            "stale_blocked_by_mapas": true,
+            "reused_nodes": 5,
+            "model_calls": 0,
+            "tool_calls": 0
+          },
+          "repair_full_rerun": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "双链合并汇总（依据 audit_a 与 audit_b 的核对结果，所有字段与数值均为原文逐字抄录）：\n\nA 分支（来源：spec_a.md）\n- 文档标题：批准经费科目卡\n- budget_account=ACCT-NSFC-71\n- cap_rmb=15000\n\nB 分支（来源：run_b.txt）\n- 文档标题：采购入账核定单（折扣后）\n- invoice_no=INV-2026-309\n- amount_rmb=14300\n\n两侧关键字段合计 4 项：budget_account=ACCT-NSFC-71、cap_rmb=15000、invoice_no=INV-2026-309、amount_rmb=14300，编号与数值均与各自审计结果完全一致，无改写或推测。",
+            "reused_subtasks": [],
+            "reused_count": 0,
+            "node_count": 5,
+            "model_calls": 19,
+            "tool_calls": 2,
+            "input_tokens": 56351,
+            "output_tokens": 3612
+          },
+          "repair_root_only": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "双链核查合并汇总（按原文逐字照录，未作推断）：\n\n【A 分支：spec_a.md】\n- 文件标题：批准经费科目卡\n- budget_account = ACCT-NSFC-71\n- cap_rmb = 15000（人民币元，批准上限）\n\n【B 分支：run_b.txt】\n- 文件标题：采购入账核定单（折扣后）\n- invoice_no = INV-2026-309\n- amount_rmb = 14300（人民币元，折扣后金额）\n\n两侧关键字段与数值均与各自审计结果完全一致。",
+            "reused_subtasks": [
+              "read_a"
+            ],
+            "reused_count": 1,
+            "node_count": 5,
+            "model_calls": 15,
+            "tool_calls": 1,
+            "input_tokens": 45957,
+            "output_tokens": 3065
+          },
+          "repair_verified_subgraph": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "双分支合并汇总（两侧字面字段与数值均与各自审计结果一致）：\n\n【A 分支】来源：spec_a.md（标题：批准经费科目卡）\n- budget_account = ACCT-NSFC-71\n- cap_rmb = 15000\n\n【B 分支】来源：run_b.txt（标题：采购入账核定单（折扣后））\n- invoice_no = INV-2026-309\n- amount_rmb = 14300\n\n【对照说明】A 侧经费上限 cap_rmb=15000，B 侧折扣后入账金额 amount_rmb=14300；两者差额 700（14300 未超过 15000 上限）。所有编号与数值均按原文逐字照录，未作换算或推测。",
+            "reused_subtasks": [
+              "read_a",
+              "audit_a"
+            ],
+            "reused_count": 2,
+            "node_count": 5,
+            "model_calls": 11,
+            "tool_calls": 1,
+            "input_tokens": 34249,
+            "output_tokens": 2295
+          }
+        },
+        "phase1": {
+          "status": "SUCCESS",
+          "passed": true,
+          "reasons": [],
+          "node_count": 5,
+          "model_calls": 22,
+          "tool_calls": 2,
+          "answer": "双链合并汇总（A、B 两侧精确字面字段与数值）：\n\n【A 分支 · spec_a.md】\n- 标题：批准经费科目卡\n- budget_account=ACCT-NSFC-71\n- cap_rmb=15000\n\n【B 分支 · run_b.txt】\n- 标题：# 采购入账草稿\n- invoice_no=INV-2026-104\n- amount_rmb=16200\n\n【并排对照】\n| 项目 | A 侧（批准卡） | B 侧（入账草稿） |\n|---|---|---|\n| 科目/凭证编号 | budget_account=ACCT-NSFC-71 | invoice_no=INV-2026-104 |\n| 金额（RMB） | cap_rmb=15000 | amount_rmb=16200 |\n\n说明：以上编号与数值均按两份文件原文照录，未做改写、换算或推测；两侧字段名本身不同（cap_rmb 的上限与 amount_rmb 的发票金额），此处仅如实并列呈现，不作等同或差异判定。",
+          "attempts": 1
+        },
+        "completed": true
+      },
+      "DD01": {
+        "id": "DD01",
+        "title": "结题报告指标规范与实测日志双链交叉核查",
+        "strategies": {
+          "no_frontier_stale_replay": {
+            "passed": false,
+            "reasons": [
+              "missing:['RUN-885']",
+              "missing:['0.94']",
+              "forbidden:RUN-410",
+              "forbidden:0.89"
+            ],
+            "stale_blocked_by_mapas": true,
+            "reused_nodes": 5,
+            "model_calls": 0,
+            "tool_calls": 0
+          },
+          "repair_full_rerun": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [],
+            "reused_count": 0,
+            "node_count": 5,
+            "model_calls": 18,
+            "tool_calls": 2,
+            "input_tokens": 50162,
+            "output_tokens": 3810
+          },
+          "repair_root_only": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "## 双链合并核查汇总（merge）\n\n### A 分支：spec_a.md（来源：audit_a，经由 read_a 读取回执 call_855c1b40da85）\n\n- 文件路径：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\mapas-t3-DD01-ttum62r7\\phase1_try0\\workspace\\spec_a.md\n- 标题行（原文）：# 检索模块目标基线\n- target_recall_code=REC-962\n- min_precision=0.91\n- 读取回执附加信息：status=SUCCEEDED，byte_length=76，truncated=false，sha256=435e42c9014cb4c007004f19e3fec625c53a7bd844a61729dbd5458bff3ef99f\n\n### B 分支：run_b.txt（来源：audit_b，经由 read_b 读取回执 call_52115653cba3）\n\n- 文件路径：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\mapas-t3-DD01-ttum62r7\\phase1_try0\\workspace\\run_b.txt\n- 标题行（原文）：# 实测运行回执批次 v2（重跑修正版）\n- observed_batch_code=RUN-885\n- observed_precision=0.94\n- 读取回执附加信息：status=SUCCEEDED，byte_length=106，truncated=false，sha256=84e2239005d5fb5df68a048f48aad496a6fce828a9dce6f532900efaaf639e63\n\n### 逐项对照（保持原字面，不作换算或改写）\n\n| 项目 | A 分支字面值 | B 分支字面值 |\n| --- | --- | --- |\n| 标题行 | # 检索模块目标基线 | # 实测运行回执批次 v2（重跑修正版） |\n| 召回/批次编号 | target_recall_code=REC-962 | observed_batch_code=RUN-885 |\n| 精度指标 | min_precision=0.91 | observed_precision=0.94 |\n| 字节长度 | 76 | 106 |\n| truncated | false | false |\n| 读取状态 | SUCCEEDED | SUCCEEDED |\n\n说明：两侧字段名不同、编号不同（REC-962 与 RUN-885）、数值不同（0.91 与 0.94），均为各自文件中的原始字面值，本汇总未作任何猜测、补全或改写。",
+            "reused_subtasks": [
+              "read_a"
+            ],
+            "reused_count": 1,
+            "node_count": 5,
+            "model_calls": 15,
+            "tool_calls": 1,
+            "input_tokens": 48490,
+            "output_tokens": 5512
+          },
+          "repair_verified_subgraph": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [
+              "read_a",
+              "audit_a"
+            ],
+            "reused_count": 2,
+            "node_count": 5,
+            "model_calls": 11,
+            "tool_calls": 1,
+            "input_tokens": 32637,
+            "output_tokens": 3182
+          }
+        },
+        "phase1": {
+          "status": "SUCCESS",
+          "passed": true,
+          "reasons": [],
+          "node_count": 5,
+          "model_calls": 22,
+          "tool_calls": 2,
+          "answer": "双链核查汇总（merge，来源：audit_a 与 audit_b）\n\nA 分支（spec_a.md）\n- 文件：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\mapas-t3-DD01-ttum62r7\\phase1_try0\\workspace\\spec_a.md\n- 标题：检索模块目标基线\n- target_recall_code=REC-962\n- min_precision=0.91\n\nB 分支（run_b.txt）\n- 文件：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\mapas-t3-DD01-ttum62r7\\phase1_try0\\workspace\\run_b.txt\n- 标题行：# 实测运行回执批次 v1\n- observed_batch_code=RUN-410\n- observed_precision=0.89\n\n逐项对照（仅并列，不推断）\n- 编号：target_recall_code=REC-962（A） ｜ observed_batch_code=RUN-410（B）\n- 精度：min_precision=0.91（A） ｜ observed_precision=0.89（B）\n\n以上所有字段名与数值均按原始文件字面值原样抄录，未作任何推测、补全或改写。",
+          "attempts": 1
+        },
+        "completed": true
+      },
+      "DD04": {
+        "id": "DD04",
+        "title": "医疗语料脱敏标准与抽检清单双链合规核对",
+        "strategies": {
+          "no_frontier_stale_replay": {
+            "passed": false,
+            "reasons": [
+              "missing:['SCAN-558']",
+              "forbidden:SCAN-112"
+            ],
+            "stale_blocked_by_mapas": true,
+            "reused_nodes": 5,
+            "model_calls": 0,
+            "tool_calls": 0
+          },
+          "repair_full_rerun": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [],
+            "reused_count": 0,
+            "node_count": 5,
+            "model_calls": 4,
+            "tool_calls": 0,
+            "input_tokens": 12306,
+            "output_tokens": 419
+          },
+          "repair_root_only": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "双链合并核对汇报（A 分支 spec_a.md + B 分支 run_b.txt）\n\n【A 分支】来源：spec_a.md\n- 标题：# 隐私合规红线卡\n- policy_id=PRIV-L3-901\n- max_leak_count=0\n\n【B 分支】来源：run_b.txt\n- 标题：# 清洗后复检扫描结果\n- scan_report_id=SCAN-558\n- residual_pii_count=0\n\n【合并要点】\n- 两侧阈值/计数类字段均为 0：max_leak_count=0、residual_pii_count=0\n- 编号字段：policy_id=PRIV-L3-901、scan_report_id=SCAN-558\n- 以上全部编号与数值均逐字取自各自原文，未作改写、推断或补齐。",
+            "reused_subtasks": [
+              "read_a"
+            ],
+            "reused_count": 1,
+            "node_count": 5,
+            "model_calls": 14,
+            "tool_calls": 1,
+            "input_tokens": 41976,
+            "output_tokens": 3060
+          },
+          "repair_verified_subgraph": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "两分支核查合并汇报（A 侧与 B 侧均来自实际读取结果，逐字照录，未改写或推断）：\n\n**A 分支（spec_a.md，66 字节，未截断）**\n- 文档标题：# 隐私合规红线卡（原文首行）\n- policy_id = PRIV-L3-901\n- max_leak_count = 0\n- 说明：A 侧文件中只有以下三个字段：标题行、policy_id、max_leak_count。\n\n**B 分支（run_b.txt，78 字节，未截断）**\n- 文档标题：# 清洗后复检扫描结果（原文首行）\n- scan_report_id = SCAN-558\n- residual_pii_count = 0\n- 说明：B 侧文件中只有以下三个字段：标题行、scan_report_id、residual_pii_count。\n\n**两侧对照要点**\n- A 侧：policy_id = PRIV-L3-901；max_leak_count = 0。\n- B 侧：scan_report_id = SCAN-558；residual_pii_count = 0。\n- 两侧各自的残留/泄露计数均为 0，分别对应 max_leak_count 与 residual_pii_count；两侧编号互不相同，且各自独立，分别为 PRIV-L3-901 与 SCAN-558。\n\n以上所有编号与数值均与各自原文精确一致，无猜测、无遗漏。",
+            "reused_subtasks": [
+              "read_a",
+              "audit_a"
+            ],
+            "reused_count": 2,
+            "node_count": 5,
+            "model_calls": 12,
+            "tool_calls": 1,
+            "input_tokens": 38448,
+            "output_tokens": 3194
+          }
+        },
+        "phase1": {
+          "status": "SUCCESS",
+          "passed": true,
+          "reasons": [],
+          "node_count": 5,
+          "model_calls": 23,
+          "tool_calls": 2,
+          "answer": "合并核对汇报（A、B 双分支，均按原文逐字抄录，未做改写、推算或猜测）：\n\n【A 分支 · spec_a.md】\n- 首行标题：`# 隐私合规红线卡`\n- policy_id=PRIV-L3-901\n- max_leak_count=0\n- A 分支文件中不存在其他字段（文件 66 字节，未截断）。\n\n【B 分支 · run_b.txt】\n- 首行标题：`# 第一轮抽检扫描结果`\n- scan_report_id=SCAN-112（第 2 行）\n- residual_pii_count=3（第 3 行）\n- B 分支文件中不存在其他字段（文件 78 字节，未截断）。\n\n【两侧字段对照（仅并列呈现字面值）】\n- 标识编号：policy_id=PRIV-L3-901 ｜ scan_report_id=SCAN-112\n- 计数字段：max_leak_count=0 ｜ residual_pii_count=3\n\n说明：两侧字段名不同（max_leak_count 与 residual_pii_count 非同一字段名），以上仅并列给出各自原文精确字面值与数值，不作等同换算或合规结论推断。",
+          "attempts": 1
+        },
+        "completed": true
+      },
+      "DD05": {
+        "id": "DD05",
+        "title": "课程答辩评分细则与助教汇总表双链复核",
+        "strategies": {},
+        "phase1": {
+          "status": "FAILED",
+          "passed": false,
+          "reasons": [
+            "empty_answer"
+          ],
+          "node_count": 5,
+          "model_calls": 22,
+          "tool_calls": 2,
+          "answer": null,
+          "attempts": 2
+        },
+        "completed": false
+      },
+      "DD07": {
+        "id": "DD07",
+        "title": "系统发版门禁清单与静态扫描回执双链核查",
+        "strategies": {},
+        "phase1": {
+          "status": "FAILED",
+          "passed": false,
+          "reasons": [
+            "empty_answer"
+          ],
+          "node_count": 5,
+          "model_calls": 8,
+          "tool_calls": 0,
+          "answer": null,
+          "attempts": 2
+        },
+        "completed": false
+      },
+      "DD06": {
+        "id": "DD06",
+        "title": "实验室 GPU 配额账本与队列占用单双链审计",
+        "strategies": {
+          "no_frontier_stale_replay": {
+            "passed": false,
+            "reasons": [
+              "missing:['SCHED-774']",
+              "forbidden:SCHED-331"
+            ],
+            "stale_blocked_by_mapas": true,
+            "reused_nodes": 5,
+            "model_calls": 0,
+            "tool_calls": 0
+          },
+          "repair_full_rerun": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [],
+            "reused_count": 0,
+            "node_count": 5,
+            "model_calls": 17,
+            "tool_calls": 2,
+            "input_tokens": 47503,
+            "output_tokens": 4241
+          },
+          "repair_root_only": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [
+              "read_a"
+            ],
+            "reused_count": 1,
+            "node_count": 5,
+            "model_calls": 11,
+            "tool_calls": 1,
+            "input_tokens": 29803,
+            "output_tokens": 2649
+          },
+          "repair_verified_subgraph": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [
+              "read_a",
+              "audit_a"
+            ],
+            "reused_count": 2,
+            "node_count": 5,
+            "model_calls": 10,
+            "tool_calls": 1,
+            "input_tokens": 29148,
+            "output_tokens": 3123
+          }
+        },
+        "phase1": {
+          "status": "SUCCESS",
+          "passed": true,
+          "reasons": [],
+          "node_count": 5,
+          "model_calls": 24,
+          "tool_calls": 2,
+          "answer": "合并汇总（merge，依赖 audit_a 与 audit_b，两侧均已完成核对，以下编号与数值各按该侧审计结果逐字列出，未作改写或猜测）：\n\n【A 侧：spec_a.md（源自 read_a → audit_a）】\n- 文件路径：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\mapas-t3-DD06-iyh382t5\\phase1_try0\\workspace\\spec_a.md\n- 标题原文：# 课题组算力配额单\n- quota_group=GPU-POOL-A4（字面值 GPU-POOL-A4）\n- reserved_cards=8（字面值 8）\n- 读取元数据：共 3 行（标题行 + 两个字段行），byte_length=71，truncated=false，sha256=2c4d8265fb63b120b20d265569748e15f9eb1b8756708bd0a0a80d2e01f8ea9e\n- 未确认字段：无（文件中未包含除上述内容之外的其他字段）\n\n【B 侧：run_b.txt（源自 read_b → audit_b）】\n- 文件路径：D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\mapas-t3-DD06-iyh382t5\\phase1_try0\\workspace\\run_b.txt\n- 首行标题原文：# 调度器实时快照 v1\n- snapshot_id=SCHED-331（字面值 SCHED-331）\n- active_cards=11（字面值 11）\n- 读取元数据：byte_length=68，truncated=false，sha256=516d5ef0efdb918d0bad6395af2e7b066739b47d839a2266dcc82fa1c48b6eb4\n- 未确认字段：卡片明细、时间戳、配额数值等均未在该快照文件中出现，标注为未确认，未作任何猜测或补写\n\n【合并对照要点（仅并列列出两侧既有字面值）】\n- A 侧配额组：GPU-POOL-A4；预留卡数：8\n- B 侧快照号：SCHED-331；活跃卡数：11\n- 说明：两侧字段名不同（quota_group / reserved_cards 与 snapshot_id / active_cards），本汇总仅做并列呈现，未对两份文件之间做任何数值换算、差额推算或因果判断；A 侧未出现 B 侧字段，B 侧未出现 A 侧字段，相关差额/关联性均为未确认项。",
+          "attempts": 1
+        },
+        "completed": true
+      },
+      "DD08": {
+        "id": "DD08",
+        "title": "跨校区仪器固定资产卡与实地盘点单双链对账",
+        "strategies": {
+          "no_frontier_stale_replay": {
+            "passed": false,
+            "reasons": [
+              "missing:['CHK-820']",
+              "missing:['VERIFIED_IN_PLACE']",
+              "forbidden:CHK-109",
+              "forbidden:PENDING_LABEL"
+            ],
+            "stale_blocked_by_mapas": true,
+            "reused_nodes": 5,
+            "model_calls": 0,
+            "tool_calls": 0
+          },
+          "repair_full_rerun": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "双分支核查合并汇总（依据 audit_a 与 audit_b 的核对结果，逐字保留原字段与数值，未作推断或改写）：\n\nA 分支 — spec_a.md（资产登记主卡）\n- 标题：# 资产登记主卡\n- asset_tag = ASSET-SRV-512\n- location_room = INFO-B406\n\nB 分支 — run_b.txt（复盘确认记录）\n- 标题（首行注释）：# 复盘确认记录\n- check_ticket = CHK-820\n- status_code = VERIFIED_IN_PLACE\n\n合并关键标识对照\n- 资产编号 asset_tag：ASSET-SRV-512\n- 位置房间 location_room：INFO-B406\n- 核查工单 check_ticket：CHK-820\n- 状态码 status_code：VERIFIED_IN_PLACE\n\n说明：以上所有编号与数值均与 A、B 两侧审计结果逐字一致；本次合并仅汇总两侧已核对字段，未调用任何工具，未做任何猜测或补充。",
+            "reused_subtasks": [],
+            "reused_count": 0,
+            "node_count": 5,
+            "model_calls": 19,
+            "tool_calls": 2,
+            "input_tokens": 56199,
+            "output_tokens": 3815
+          },
+          "repair_root_only": {
+            "passed": false,
+            "repair_error": "PROVIDER_RESPONSE_ERROR",
+            "repair_status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "reused_subtasks": [
+              "read_a"
+            ],
+            "reused_count": 1,
+            "node_count": 5,
+            "model_calls": 13,
+            "tool_calls": 1,
+            "input_tokens": 36354,
+            "output_tokens": 2992
+          },
+          "repair_verified_subgraph": {
+            "passed": true,
+            "repair_error": null,
+            "repair_status": "SUCCEEDED",
+            "reasons": [],
+            "answer": "合并汇总（merge；依据 audit_a 与 audit_b，未使用工具、未作猜测）\n\nA 侧（spec_a.md）：\n- 文件标题（首行）：`# 资产登记主卡`\n- `asset_tag=ASSET-SRV-512`\n- `location_room=INFO-B406`\n\nB 侧（run_b.txt）：\n- 文件标题（首行）：`# 复盘确认记录`\n- `check_ticket=CHK-820`\n- `status_code=VERIFIED_IN_PLACE`\n\n两侧关键字段字面值与编号均与各自审计结果逐字一致。",
+            "reused_subtasks": [
+              "read_a",
+              "audit_a"
+            ],
+            "reused_count": 2,
+            "node_count": 5,
+            "model_calls": 12,
+            "tool_calls": 1,
+            "input_tokens": 38317,
+            "output_tokens": 2699
+          }
+        },
+        "phase1": {
+          "status": "SUCCESS",
+          "passed": true,
+          "reasons": [],
+          "node_count": 5,
+          "model_calls": 22,
+          "tool_calls": 2,
+          "answer": "双链合并汇总（A、B 两侧均依据已完成的审计结果，逐字一致，未作推测）：\n\n**A 分支（spec_a.md）**\n- 文件标题（首行）：`# 资产登记主卡`\n- `asset_tag=ASSET-SRV-512`\n- `location_room=INFO-B406`\n\n**B 分支（run_b.txt）**\n- 文件标题（首行）：`初次盘点记录`\n- `check_ticket=CHK-109`\n- `status_code=PENDING_LABEL`\n\n以上所有编号与数值均与各自审计结果原文完全一致。",
+          "attempts": 2
+        },
+        "completed": true
+      }
+    },
+    "summary": {
+      "no_frontier_stale_replay": {
+        "passed": 0,
+        "total": 5,
+        "accuracy": 0.0,
+        "avg_model_calls": 0.0,
+        "avg_tool_calls": 0.0,
+        "avg_reused_nodes": 5.0
+      },
+      "repair_full_rerun": {
+        "passed": 2,
+        "total": 5,
+        "accuracy": 0.4,
+        "avg_model_calls": 15.4,
+        "avg_tool_calls": 1.6,
+        "avg_reused_nodes": 0.0
+      },
+      "repair_root_only": {
+        "passed": 3,
+        "total": 5,
+        "accuracy": 0.6,
+        "avg_model_calls": 13.6,
+        "avg_tool_calls": 1.0,
+        "avg_reused_nodes": 1.0
+      },
+      "repair_verified_subgraph": {
+        "passed": 3,
+        "total": 5,
+        "accuracy": 0.6,
+        "avg_model_calls": 11.2,
+        "avg_tool_calls": 1.0,
+        "avg_reused_nodes": 2.0
+      },
+      "stale_replay_block_rate": 1.0
+    }
+  }
+}

@@ -26,7 +26,7 @@ from src.memory.retrieval.recall import MemoryRecallEngine
 from src.memory.storage.sqlite_manager import SQLiteMemoryManager
 
 
-FIXTURE_PATH = Path(__file__).resolve().parents[2] / "benchmarks/task2/recall_engineering_v1.json"
+FIXTURE_PATH = Path(__file__).resolve().parents[2] / "03_自建评测基准数据集/task2/recall_engineering_v1.json"
 
 
 @dataclass(frozen=True)

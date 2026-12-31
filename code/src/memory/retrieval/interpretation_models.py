@@ -13,7 +13,7 @@ from src.memory.retrieval.applicability_models import (
 
 
 CONTEXT_PROMPT_VERSION = "context_interpretation_v2"
-SCOPE_PROMPT_VERSION = "memory_scope_interpretation_v2"
+SCOPE_PROMPT_VERSION = "memory_scope_interpretation_v2.1"
 INTERPRETATION_SCHEMA_VERSION = 1
 
 

@@ -1,0 +1,17 @@
+[
+  {
+    "content": "本地推理与桥接网关端口设为 8780",
+    "created_at": 1798642960.8661957,
+    "revision_id": "rev_b28b9700c82742288a0cf6ad5d22d284"
+  },
+  {
+    "content": "本地推理与桥接网关端口阶段性调整为 8785（前端联调期）",
+    "created_at": 1798642960.881345,
+    "revision_id": "rev_cd54df77b1b54a9b9c362aa62871db04"
+  },
+  {
+    "content": "本地桥接主网关端口统一固定为 8787，前端开发端口为 5173",
+    "created_at": 1798642960.8924825,
+    "revision_id": "rev_d9b84eeffacd42ecaf1738d78b435ff8"
+  }
+]

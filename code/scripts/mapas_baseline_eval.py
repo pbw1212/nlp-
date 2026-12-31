@@ -1,40 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-MAPAS 语义评测 · 对照组实验（不依赖 MAPAS 仓库，纯 DeepSeek API）
-
-用与 mapas_semantic_eval.py 完全相同的题目，跑两个对照方案：
-
-  基线 1（no_memory）: 无记忆裸模型。
-      模拟普通聊天机器人：铺垫对话照常进行，但每道题的最终提问在
-      【全新对话】中发出，模型看不到任何历史。
-      对应"没有记忆系统的 LLM"。
-
-  基线 2（full_context）: 全上下文模型。
-      模拟 LongContext 方案：铺垫对话与最终提问在同一条消息列表里，
-      所有历史原样塞给模型，不做任何筛选/拦截。
-      对应"把所有历史都塞进 prompt"的方案。
-
-判分规则与主评测完全一致（关键词硬规则），保证三方可比。
-
-放置位置： code/scripts/mapas_baseline_eval.py
-运行方式：
-    $env:DEEPSEEK_API_KEY="sk-你的key"
-    python code/scripts/mapas_baseline_eval.py
-
-输出： code/scripts/baseline_eval_report.json
-"""
-
+"""Semantic-19 controls using the same provider and grading rules as MAPAS."""
 from __future__ import annotations
 
 import json
 import os
-import re
 import sys
-import time
-import urllib.request
-import urllib.error
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -50,65 +22,23 @@ except ImportError:
     sys.exit(1)
 
 
-def _load_api_key() -> str:
-    for name in ("DEEPSEEK_API_KEY", "LLM_API_KEY", "AGENT_LLM_API_KEY"):
-        key = os.environ.get(name, "").strip()
-        if key:
-            return key
-    for path in (os.path.expanduser("~/.agent/config/.env.local"),):
-        if not os.path.exists(path):
-            continue
-        with open(path, "r", encoding="utf-8") as fh:
-            for line in fh:
-                line = line.strip()
-                for name in ("DEEPSEEK_API_KEY", "LLM_API_KEY", "AGENT_LLM_API_KEY"):
-                    if line.startswith(name + "="):
-                        return line.split("=", 1)[1].strip().strip('"').strip("'")
-    return ""
+from mapas_semantic_eval import _load_api_key, MemoryConfig
+from run_mapas_bench import _raw_chat
 
 
-# ---------------------------------------------------------------------------
-# DeepSeek 纯聊天封装（非 JSON 模式，模拟普通对话）
-# ---------------------------------------------------------------------------
 class DeepSeekChat:
-    API_URL = "https://api.deepseek.com/chat/completions"
-    MODEL = "deepseek-chat"
-
-    def __init__(self, api_key: str, max_retries: int = 3, timeout: int = 60) -> None:
+    def __init__(self, api_key: str) -> None:
+        self.config = MemoryConfig.from_env()
+        self.config.llm_api_key = api_key
         if not api_key:
-            raise RuntimeError('未找到 API key，请先执行：$env:DEEPSEEK_API_KEY="sk-你的key"')
-        self.api_key = api_key
-        self.max_retries = max_retries
-        self.timeout = timeout
+            raise RuntimeError("Missing API key")
         self.call_count = 0
 
     def chat(self, messages: List[Dict[str, str]]) -> str:
-        body = json.dumps({
-            "model": self.MODEL,
-            "messages": messages,
-            "temperature": 0.0,
-            "stream": False,
-        }).encode("utf-8")
-        last_err: Optional[Exception] = None
-        for attempt in range(self.max_retries):
-            try:
-                req = urllib.request.Request(
-                    self.API_URL, data=body,
-                    headers={"Content-Type": "application/json",
-                             "Authorization": f"Bearer {self.api_key}"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                self.call_count += 1
-                return payload["choices"][0]["message"]["content"]
-            except (urllib.error.URLError, KeyError, json.JSONDecodeError) as err:
-                last_err = err
-                time.sleep(2 * (attempt + 1))
-        raise RuntimeError(f"DeepSeek API 调用失败: {last_err}")
+        self.call_count += 1
+        return _raw_chat(self.config, messages)[0]
 
 
-# ---------------------------------------------------------------------------
 # 把主评测的 setup 动作翻译成"普通对话消息"
 #   /remember xxx   -> 用户说"请记住：xxx"，助手回应"好的，我记住了。"
 #   CHAT 文本       -> 用户消息（助手回复由模型生成）
@@ -116,13 +46,6 @@ class DeepSeekChat:
 #   NEW_SESSION     -> 无记忆基线：无影响；全上下文基线：历史仍在（这正是它的问题）
 #   NEW_TASK        -> 用户说"我们开个新任务：xxx"
 # ---------------------------------------------------------------------------
-KIND_NAMES = {
-    "COMMAND": "COMMAND", "CHAT": "CHAT", "RESTART_APP": "RESTART_APP",
-    "RESUME_SESSION": "RESUME_SESSION", "CREATE_SESSION": "CREATE_SESSION",
-    "CREATE_TASK": "CREATE_TASK",
-}
-
-
 def run_baseline_no_memory(llm: DeepSeekChat, item: Dict[str, Any]) -> str:
     """无记忆基线：铺垫在独立对话里进行，最终提问在全新对话中发出。"""
     # 铺垫照常进行（模拟用户之前用过这个助手），但结果不保留
@@ -206,18 +129,17 @@ def main() -> None:
         for cat, flags in by_cat.items():
             print(f"  {cat:<14} {sum(flags)}/{len(flags)}")
         all_results[key] = {
-            "label": label, "passed": n_pass, "total": len(records),
+            "model": llm.config.llm_model_name, "label": label, "passed": n_pass, "total": len(records),
             "by_category": {c: {"passed": sum(f), "total": len(f)}
                             for c, f in by_cat.items()},
             "records": records,
         }
         print()
 
-    out_path = os.path.join(SCRIPT_DIR, "baseline_eval_report.json")
+    out_path = os.path.join(os.path.dirname(os.path.dirname(SCRIPT_DIR)), "02_实验评测报告与结果数据", "semantic_baselines_run.json")
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(all_results, fh, ensure_ascii=False, indent=2)
     print(f"对照组报告已写入: {out_path}（API 调用 {llm.call_count} 次）")
-    print("把本报告与 semantic_eval_report.json 一起发回，即可生成三方对比图。")
 
 
 if __name__ == "__main__":

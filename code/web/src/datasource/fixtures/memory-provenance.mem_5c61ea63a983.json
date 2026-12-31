@@ -1,0 +1,20 @@
+[
+  {
+    "change_kind": "ADD",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "a4bd82db0cd0e8b901c7b02a68a871d631d558ec5c85f5bbf8aaad07b10038e6",
+        "controlled_excerpt": "[已移除的样例偏好]",
+        "message_id": null,
+        "observed_at": 1798642958.6893766,
+        "provenance_id": "prov_9d66cde56bc444beac39edaf4e758c43",
+        "session_id": null,
+        "source_event_id": "evt_a180c57f5c7c495f809cabf276d5c2ba",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_d53f15ea66e046c8ab4e93da1921c451",
+    "revision_no": 1
+  }
+]

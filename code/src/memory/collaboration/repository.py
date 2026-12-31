@@ -560,7 +560,7 @@ class CoordinationRepository:
             return [
                 dict(row)
                 for row in db.execute(
-                    "SELECT q.* FROM repair_queue q JOIN runs r ON r.run_id=q.run_id WHERE r.session_id=? AND (?=0 OR (q.status='PENDING' AND r.status IN ('SUCCEEDED','FAILED') AND r.result_json IS NOT NULL)) ORDER BY q.updated,q.event_id LIMIT ?",
+                    "SELECT q.*, p.repair_id FROM repair_queue q JOIN runs r ON r.run_id=q.run_id LEFT JOIN repair_plans p ON p.source_run_id=q.run_id AND p.event_id=q.event_id WHERE r.session_id=? AND (?=0 OR (q.status='PENDING' AND r.status IN ('SUCCEEDED','FAILED') AND r.result_json IS NOT NULL)) ORDER BY q.updated,q.event_id LIMIT ?",
                     (session_id, int(pending_only), limit),
                 )
             ]

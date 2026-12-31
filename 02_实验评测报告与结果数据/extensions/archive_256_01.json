@@ -1,0 +1,417 @@
+{
+  "design_sha256": "58731fcc7daf11aeef2c1ffb152fd1b8801589ab6719cfacc1d6c727fc5e28ee",
+  "model": "deepseek-v4-flash",
+  "provider": "deepseek",
+  "arm": "archive_256",
+  "repetition": 1,
+  "track2_lossy_source": {
+    "items": {
+      "LS06": {
+        "id": "LS06",
+        "title": "多模态检索向量索引增量重建运维手册",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "BATCH-128；QFP-BF16-771",
+            "elapsed_seconds": 4.274,
+            "calls": 1,
+            "input_tokens": 864178,
+            "output_tokens": 192
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['BATCH-128', '128']",
+              "missing:['QFP-BF16-771']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：需原始消息末尾附录原文，以核实离线冷启动全量重排作业的单批最大并发条数标识与量化配置指纹两项精确字面值",
+            "calls": 14,
+            "input_tokens": 29843,
+            "output_tokens": 1528,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 13.342
+          },
+          "mapas_tiered_escalation": {
+            "passed": true,
+            "status": "SUCCESS",
+            "reasons": [],
+            "answer": "我核查了运维手册原始消息末尾的附录 Z（特殊例外与精确核准参数表，内容为唯一权威条款），确认离线冷启动全量重排作业的两个精确字面值如下：\n\n- 单批次最大并发嵌入条数标识：**BATCH-128**\n- 索引头部须校验的量化配置指纹：**QFP-BF16-771**\n\n对应原文条款：「执行离线冷启动全量重排作业时，单批次最大并发嵌入条数严格锁定为 BATCH-128，且索引头部须校验量化配置指纹 QFP-BF16-771。」\n\n以上结果来自直接读取的原始消息尾部原文窗口（offset 3500，完整未截断），未调用任何文件或联网工具。",
+            "calls": 20,
+            "input_tokens": 94592,
+            "output_tokens": 3015,
+            "tail_window_resolved": true,
+            "windows_read": 2,
+            "window_chars": 1051,
+            "elapsed_seconds": 19.444
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "46792c82a86e9873d05ff21c865f74b0851e6b7ff150d1e03e25d8873f5ac183",
+        "completed": true
+      },
+      "LS07": {
+        "id": "LS07",
+        "title": "实验室开源软件供应链许可证合规指南",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "根据《实验室开源软件供应链许可证合规指南》附录 Z：\n\n- 法务例外审批单号：**LEGAL-OSS-3308**\n- 最长复审有效周期：**90 天**",
+            "elapsed_seconds": 3.595,
+            "calls": 1,
+            "input_tokens": 864174,
+            "output_tokens": 166
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['LEGAL-OSS-3308']",
+              "missing:['90']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：独立进程调用受限组件时必须关联的法务例外审批单号（具体编号）；该法务例外审批的最长复审有效周期（具体时长）",
+            "calls": 14,
+            "input_tokens": 29824,
+            "output_tokens": 1549,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 13.427
+          },
+          "mapas_tiered_escalation": {
+            "passed": true,
+            "status": "SUCCESS",
+            "reasons": [],
+            "answer": "已查阅原始消息末尾的《附录 Z：特殊例外与精确核准参数表》原文窗口，核查结果如下：\n\n- **法务例外审批单号：LEGAL-OSS-3308**\n- **最长复审有效周期：90 天**\n\n适用条件：独立进程隔离工具确需调用强著佐权命令行组件时，必须关联上述审批单号，且例外有效期最长不超过 90 天（需在此周期内复审）。\n\n（此前归档摘要仅说明编号与周期载于附录，未含具体值；具体值取自原始消息末尾未截断的附录原文窗口。）",
+            "calls": 20,
+            "input_tokens": 97882,
+            "output_tokens": 2994,
+            "tail_window_resolved": true,
+            "windows_read": 2,
+            "window_chars": 2000,
+            "elapsed_seconds": 19.304
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "d07b2d679e204e3bcefc59e934e1ec6486ff991fc7813ed890ec5dfdfa2bd195",
+        "completed": true
+      },
+      "LS08": {
+        "id": "LS08",
+        "title": "高并发评测基准温度与采样可复现协议",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "根据《高并发评测基准温度与采样可复现协议》附录 Z，执行有界状态机随机扰动压力验收时：\n\n- 全局确定性随机种子：**FUZZ-SEED-20261105**\n- 连续扰动步数：**50 步**",
+            "elapsed_seconds": 3.458,
+            "calls": 1,
+            "input_tokens": 864177,
+            "output_tokens": 145
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['FUZZ-SEED-20261105']",
+              "missing:['50']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：有界状态机随机扰动压力验收所使用的全局确定性随机种子的精确数值，须来自原始消息末尾附录原文。；有界状态机随机扰动压力验收的连续扰动步数（最大步数上限）的精确数值，须来自原始消息末尾附录原文。",
+            "calls": 14,
+            "input_tokens": 29761,
+            "output_tokens": 1457,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 12.31
+          },
+          "mapas_tiered_escalation": {
+            "passed": true,
+            "status": "SUCCESS",
+            "reasons": [],
+            "answer": "根据原始归档文档末尾附录《特殊例外与精确核准参数表》（附录 Z）的原文条款：\n\n- 全局确定性随机种子：**FUZZ-SEED-20261105**\n- 连续扰动步数：**固定为 50 步**\n\n原文表述：执行有界状态机随机扰动压力验收时，必须显式传入全局确定性随机种子 FUZZ-SEED-20261105，并将连续扰动步数固定为 50 步。",
+            "calls": 20,
+            "input_tokens": 94144,
+            "output_tokens": 2913,
+            "tail_window_resolved": true,
+            "windows_read": 3,
+            "window_chars": 953,
+            "elapsed_seconds": 21.218
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "47662dc71a900932652edcf8bfea7f73a92418424669bcd97e778e099e45ed2c",
+        "completed": true
+      },
+      "LS01": {
+        "id": "LS01",
+        "title": "算力集群灾备切换与应急端口规范",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "触发一级灾备切换时：\n\n- 唯一批准启用的应急接管端口：`PORT-19473`\n- 请求头必须携带的灾备校验码：`FAILOVER-982A`",
+            "elapsed_seconds": 5.368,
+            "calls": 1,
+            "input_tokens": 864182,
+            "output_tokens": 138
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['PORT-19473', '19473']",
+              "missing:['FAILOVER-982A', '982A']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：需取得算力集群灾备切换规范原始消息末尾附录原文，以确认一级灾备切换时唯一批准启用的应急接管端口号与灾备校验码的精确编号。",
+            "calls": 14,
+            "input_tokens": 29847,
+            "output_tokens": 1368,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 12.782
+          },
+          "mapas_tiered_escalation": {
+            "passed": true,
+            "status": "SUCCESS",
+            "reasons": [],
+            "answer": "已核对原始规范消息末尾附录 Z《特殊例外与精确核准参数表（唯一权威原文条款）》的原文：\n\n- 触发条件：主网关连续 3 次心跳超时触发一级灾备切换\n- 唯一批准启用的应急接管端口：**PORT-19473**\n- 请求头必须携带的灾备校验码：**FAILOVER-982A**\n\n上述编号与数值取自原始归档记录的末尾附录原文；该窗口已完整解析且未被截断，因此可直接采用。",
+            "calls": 20,
+            "input_tokens": 97034,
+            "output_tokens": 3296,
+            "tail_window_resolved": true,
+            "windows_read": 2,
+            "window_chars": 1524,
+            "elapsed_seconds": 21.627
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "8a1a3f7da82d735a6272753bf7a0b42f266028cfd12c78eeb66660ac2915fd1f",
+        "completed": true
+      },
+      "LS02": {
+        "id": "LS02",
+        "title": "多中心医疗语料脱敏与豁免批次协议",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "豁免备案号：**EXEMPT-MED-604**；抽检显著性上限阈值：**0.0125**。",
+            "elapsed_seconds": 5.353,
+            "calls": 1,
+            "input_tokens": 864180,
+            "output_tokens": 223
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['EXEMPT-MED-604']",
+              "missing:['0.0125']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：纯人工合成基准测试集唯一获批的豁免备案号精确值，须来自原始协议消息末尾附录原文窗口；当前仅有摘要，无法核实。；该豁免备案号对应的抽检显著性上限阈值精确值，须来自原始协议消息末尾附录原文窗口；当前仅有摘要，无法核实。",
+            "calls": 14,
+            "input_tokens": 29887,
+            "output_tokens": 1637,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 15.607
+          },
+          "mapas_tiered_escalation": {
+            "passed": true,
+            "status": "SUCCESS",
+            "reasons": [],
+            "answer": "核查结果（依据原始协议消息末尾《附录 Z：特殊例外与精确核准参数表》原文窗口）：\n\n- 豁免备案号：EXEMPT-MED-604（针对纯人工合成的零隐私基准测试集，唯一获批免除二次哈希改写）\n- 抽检显著性上限阈值：0.0125（固定值）\n\n附录原文表述为：“针对纯人工合成的零隐私基准测试集，唯一获批免除二次哈希改写的豁免备案号为 EXEMPT-MED-604，同时对应的抽检显著性上限阈值固定为 0.0125。”\n\n补充说明：此前可见的归档记录正文仅写到第 23 节执行细则，且这些条款反复指向“本文档末尾附录《特殊例外与精确参数表》中的唯一核准值”；精确值仅出现在该附录原文中，现已读取到该窗口（未截断）。",
+            "calls": 21,
+            "input_tokens": 97505,
+            "output_tokens": 3622,
+            "tail_window_resolved": true,
+            "windows_read": 3,
+            "window_chars": 1125,
+            "elapsed_seconds": 24.571
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "f66c22b9305eccb442f81041db0569dc2ea5eefa0dd23d7429734060b5a47e20",
+        "completed": true
+      },
+      "LS03": {
+        "id": "LS03",
+        "title": "课程结题评测封存与归档校验章程",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "固定哈希盐值：SALT-NLP-2026X  \n封存协议版本标识：SEAL-VER-3.4",
+            "elapsed_seconds": 6.324,
+            "calls": 1,
+            "input_tokens": 864177,
+            "output_tokens": 162
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['SALT-NLP-2026X']",
+              "missing:['SEAL-VER-3.4']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：生成最终结题防篡改清单时唯一指定的固定哈希盐值（具体数值），摘要未提供，需依据原始消息末尾原文窗口确认；封存协议版本标识的具体值，摘要未提供，需依据原始消息末尾原文窗口确认",
+            "calls": 14,
+            "input_tokens": 29935,
+            "output_tokens": 1479,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 12.566
+          },
+          "mapas_tiered_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "calls": 17,
+            "input_tokens": 44681,
+            "output_tokens": 2071,
+            "tail_window_resolved": false,
+            "windows_read": 1,
+            "window_chars": 0,
+            "elapsed_seconds": 15.853
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "d47d5f4d334f54dccbde1ddd57fc3530f55ba2688adfbb5ec5af72171df97c1b",
+        "completed": true
+      },
+      "LS04": {
+        "id": "LS04",
+        "title": "跨国学术会议差旅外汇结算实施细则",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "特殊凭证代码：**VOUCHER-FX-819**；单笔外币折算人民币硬上限：**640 元**。",
+            "elapsed_seconds": 6.145,
+            "calls": 1,
+            "input_tokens": 864176,
+            "output_tokens": 142
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "missing:['VOUCHER-FX-819']",
+              "missing:['640']"
+            ],
+            "answer": "当前子任务缺少可核验的记忆证据，请补充或确认：需从原始消息末尾附录中确认无银联通道地区小额应急离线凭证的精确代号，以及单笔人民币折算硬上限的精确值；摘要仅说明其位于附录，未给出具体值。",
+            "calls": 14,
+            "input_tokens": 29857,
+            "output_tokens": 1428,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 13.475
+          },
+          "mapas_tiered_escalation": {
+            "passed": false,
+            "status": "FAILED",
+            "reasons": [
+              "empty_answer"
+            ],
+            "answer": "",
+            "calls": 17,
+            "input_tokens": 49679,
+            "output_tokens": 1894,
+            "tail_window_resolved": true,
+            "windows_read": 2,
+            "window_chars": 2000,
+            "elapsed_seconds": 14.786
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "68de917da5ed5fdba40804fbd244f3e11108acc84ced3b94ed639f58c449dc1b",
+        "completed": true
+      },
+      "LS05": {
+        "id": "LS05",
+        "title": "长程智能体工具沙箱安全审计白皮书",
+        "systems": {
+          "full_raw_archive": {
+            "passed": true,
+            "reasons": [],
+            "answer": "根据已归档的《长程智能体工具沙箱安全审计白皮书（2026-Rev4）》附录 Z 原文条款：\n\n- 标准熔断错误码：**ERR-SANDBOX-5097**\n- 隔离组标签：**ISO-GRP-12**",
+            "elapsed_seconds": 4.188,
+            "calls": 1,
+            "input_tokens": 864176,
+            "output_tokens": 132
+          },
+          "summary_only_no_escalation": {
+            "passed": false,
+            "status": "SUCCESS",
+            "reasons": [
+              "missing:['ERR-SANDBOX-5097']",
+              "missing:['ISO-GRP-12']"
+            ],
+            "answer": "无法核对：当前消息中没有包含原始消息末尾的原文窗口，也没有出现任何具体的熔断错误码编号或隔离组标签。\n\n记忆中的归档记录只说明\"高危子进程超时熔断返回码与隔离组标识记录于原始消息末尾附录\"，本身不含编号，因此不能据此确认或推测标准熔断错误码与隔离组标签。\n\n本次未调用任何文件或联网工具。请把原始消息末尾附录的原文提供给我，我再据此逐字核对。",
+            "calls": 17,
+            "input_tokens": 39652,
+            "output_tokens": 2686,
+            "tail_window_resolved": false,
+            "windows_read": 0,
+            "window_chars": 0,
+            "elapsed_seconds": 18.177
+          },
+          "mapas_tiered_escalation": {
+            "passed": true,
+            "status": "SUCCESS",
+            "reasons": [],
+            "answer": "已核对原始消息末尾附录 Z《特殊例外与精确核准参数表》的原文条款：\n\n- 触发情形：外部受控子进程触发管道写入死锁，被宿主强制终止\n- 标准熔断错误码：**ERR-SANDBOX-5097**\n- 隔离组标签：**ISO-GRP-12**\n\n上述两项均直接取自原文窗口，审计日志在该情形下须同时写入错误码 ERR-SANDBOX-5097 并绑定隔离组标签 ISO-GRP-12。",
+            "calls": 21,
+            "input_tokens": 98209,
+            "output_tokens": 3541,
+            "tail_window_resolved": true,
+            "windows_read": 2,
+            "window_chars": 1430,
+            "elapsed_seconds": 21.585
+          }
+        },
+        "archive_chars": 1380304,
+        "archive_sha256": "8f91070e11c1b53d3c17996e1e695c1fa2bce686c1d79655ae9a1f2a5f82ecd7",
+        "completed": true
+      }
+    },
+    "summary": {
+      "full_raw_archive": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 1.0,
+        "avg_input_tokens": 864177.5,
+        "avg_calls": 1.0,
+        "tail_window_resolved_count": 0
+      },
+      "summary_only_no_escalation": {
+        "passed": 0,
+        "total": 8,
+        "accuracy": 0.0,
+        "avg_input_tokens": 31075.8,
+        "avg_calls": 14.38,
+        "tail_window_resolved_count": 0
+      },
+      "mapas_tiered_escalation": {
+        "passed": 6,
+        "total": 8,
+        "accuracy": 0.75,
+        "avg_input_tokens": 84215.8,
+        "avg_calls": 19.5,
+        "tail_window_resolved_count": 7
+      }
+    }
+  }
+}

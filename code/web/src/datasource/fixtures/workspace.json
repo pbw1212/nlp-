@@ -1,10 +1,10 @@
 {
-  "current_root": "D:\\projects",
+  "current_root": "D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace",
   "roots": [
     {
       "current": true,
       "exists": true,
-      "path": "D:\\projects"
+      "path": "D:\\MAPAS\\MAPAS\\.tmp_bench_eval\\flagship_demo\\mapas_audit_workspace"
     }
   ]
 }

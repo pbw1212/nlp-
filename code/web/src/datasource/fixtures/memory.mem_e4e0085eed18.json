@@ -1,0 +1,11 @@
+{
+  "confidence": 0.95,
+  "content": "仅在独自去上海出差时预订静安寺商务酒店（预算上限 480 元）",
+  "granularity": "SEMANTIC_INSIGHT",
+  "memory_id": "mem_e4e0085eed18",
+  "provenance_count": 1,
+  "retention": "ACTIVE",
+  "revision_id": "rev_b20089c3c3ee45f390bc72c2aa6737ab",
+  "semantic_validity": "CURRENT",
+  "type": "CORE_PROFILE"
+}

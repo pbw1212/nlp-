@@ -23,6 +23,7 @@ class AgentRuntimeConfig:
     enable_auto_retrieval: bool = True
     default_top_k: int = 8
     max_history_turns: int = 10
+    applicability_policy: str = "calibrated"
 
     def __post_init__(self) -> None:
         if not self.task3_db_path:
@@ -31,3 +32,10 @@ class AgentRuntimeConfig:
             raise ValueError("default_top_k 必须大于 0")
         if self.max_history_turns < 0:
             raise ValueError("max_history_turns 不能为负数")
+        if self.applicability_policy not in {
+            "calibrated",
+            "off",
+            "binary_strict",
+            "binary_permissive",
+        }:
+            raise ValueError("applicability_policy 非法")

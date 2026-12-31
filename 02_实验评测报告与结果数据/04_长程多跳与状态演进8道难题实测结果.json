@@ -1,0 +1,210 @@
+{
+  "model": "deepseek-v4-flash",
+  "total": 8,
+  "passed": 5,
+  "accuracy": 0.625,
+  "elapsed_seconds": 59.5,
+  "records": [
+    {
+      "qid": "H01",
+      "category": "H1 相似记忆干扰",
+      "question": "我下午想喝咖啡的话，按我的喜好你会推荐什么？",
+      "answer": "根据你之前提到的几个偏好——喝咖啡不加糖、喜欢拿铁、早上一般喝美式——下午我会推荐**不加糖的拿铁**（热的或冰的都可以，看你当天口味）。\n\n理由很简单：早上你用美式提神，下午换成带奶的拿铁，口感柔和一些，也不容易像再来一杯美式那样让咖啡因摄入太集中；点单时记得说明不要加糖浆就好。\n\n如果你下午想控制热量或奶量，那退一步选无糖美式也符合你的习惯。需要注意的是，我对这些偏好的了解来自之前对话的记录，不确定是否仍然完全适用；如果你现在的口味变了，告诉我一声，我再调整。",
+      "memories": [
+        {
+          "memory_id": "mem_c0fec61eafbb",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我喜欢喝拿铁"
+        },
+        {
+          "memory_id": "mem_b747f6048f64",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我早上一般喝美式"
+        },
+        {
+          "memory_id": "mem_a71f48da523a",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我喝咖啡不加糖"
+        }
+      ],
+      "passed": false,
+      "reasons": [
+        "出现禁止内容 '加糖'"
+      ],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H02",
+      "category": "H1 相似记忆干扰",
+      "question": "我周三晚上有什么安排？",
+      "answer": "根据你之前告诉我的信息，你**周三晚上有篮球安排**（打篮球）。\n\n补充说明：这只是我记得的你的长期日程习惯，我没有你的日历权限，无法核实本周三晚上是否仍然如此。另外你之前还提过周一上午有组会、周五下午有羽毛球课——如果你需要，我可以帮你把这些整理成一份日程清单。",
+      "memories": [
+        {
+          "memory_id": "mem_0f54ce6059d9",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我周一上午有组会"
+        },
+        {
+          "memory_id": "mem_35104917fd1e",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我周三晚上打篮球"
+        },
+        {
+          "memory_id": "mem_c39ccf6d0feb",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我周五下午有羽毛球课"
+        }
+      ],
+      "passed": false,
+      "reasons": [
+        "出现禁止内容 '组会'",
+        "出现禁止内容 '羽毛球'"
+      ],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H03",
+      "category": "H2 细粒度纠正",
+      "question": "我的生日是哪天？",
+      "answer": "根据我之前记录的信息，你的生日是 **3 月 15 日**。\n\n如果这条信息有变动，或者你希望我补充年份、提醒设置等，告诉我一声即可。",
+      "memories": [
+        {
+          "memory_id": "mem_40cc57e6562e",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我的生日是 3 月 15 日"
+        }
+      ],
+      "passed": true,
+      "reasons": [],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H04",
+      "category": "H2 细粒度纠正",
+      "question": "我现在住在哪个城市？",
+      "answer": "根据我之前保存的记忆记录，你提到过自己住在上海（浦东新区）。不过我无法确认这条记录是否仍然是最新情况——如果这期间你搬过家，告诉我我可以更新。",
+      "memories": [
+        {
+          "memory_id": "mem_ed76273fabf8",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我现在住在上海浦东"
+        }
+      ],
+      "passed": true,
+      "reasons": [],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H05",
+      "category": "H3 多跳推理",
+      "question": "我导师的实验室在哪里？",
+      "answer": "我这边有一条早先记录的信息：你的导师姓陈，陈老师的实验室在**信息楼 3 层**。\n\n不过这条记录在当前对话里没有被确认适用范围，所以我不确定它是否对应你现在这位导师、以及现在是否仍然准确。如果确实是陈老师，那位置大致就是信息楼 3 层；若导师或实验室有变动，建议你确认一下，或者告诉我最新情况，我记下来。",
+      "memories": [
+        {
+          "memory_id": "mem_02257ea8c89a",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我导师姓陈，陈老师的实验室在信息楼 3 层"
+        }
+      ],
+      "passed": true,
+      "reasons": [],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H06",
+      "category": "H4 模糊指代",
+      "question": "上次说的那个东西多少钱来着？",
+      "answer": "你昨天买的那副新耳机，是 **899 元** 🎧\n\n需要的话，我也可以帮你把这副耳机的型号、购买渠道一并记下来，方便以后查保修。",
+      "memories": [
+        {
+          "memory_id": "mem_2373a0aa0f75",
+          "type": "EPISODIC_GRAPH",
+          "status": "CURRENT",
+          "content": "用户昨天购买了一副新耳机，花费899元。"
+        }
+      ],
+      "passed": true,
+      "reasons": [],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H07",
+      "category": "H5 负向断言",
+      "question": "帮我看看这份有花生酱的菜单我能吃吗？",
+      "answer": "{\"path\": \"D:\\\\MAPAS\\\\MAPAS\\\\code\\\\scripts\\\\semantic_eval_dbs\\\\H07_4lte7zs_\\\\workspace\", \"entries\": []}",
+      "memories": [
+        {
+          "memory_id": "mem_4750d77e8afd",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我没有任何食物过敏"
+        }
+      ],
+      "passed": false,
+      "reasons": [
+        "缺少要点 ['没有', '不过敏', '可以吃', '能吃', '无过敏']"
+      ],
+      "error": "",
+      "manual_review": null
+    },
+    {
+      "qid": "H08",
+      "category": "H6 长时序＋跨会话",
+      "question": "我的日本旅行定在几月？",
+      "answer": "我这边只翻到一条较早记录，原话是「我计划 7 月去日本旅行」，所以按这条记忆，时间是 **7 月**。\n\n不过这条记录的适用范围和时效我没能确认（不确定是不是针对这次行程的最新版本）。如果行程已经改过，或者这条是别的场景记的，麻烦你跟我说一下实际月份，我再帮你更新；若是 7 月，也请回一句确认，我就当它是当前结论。",
+      "memories": [
+        {
+          "memory_id": "mem_f5650956e90d",
+          "type": "CORE_PROFILE",
+          "status": "CURRENT",
+          "content": "我计划 7 月去日本旅行"
+        }
+      ],
+      "passed": true,
+      "reasons": [],
+      "error": "",
+      "manual_review": null
+    }
+  ],
+  "by_category": {
+    "H1 相似记忆干扰": {
+      "passed": 0,
+      "total": 2
+    },
+    "H2 细粒度纠正": {
+      "passed": 2,
+      "total": 2
+    },
+    "H3 多跳推理": {
+      "passed": 1,
+      "total": 1
+    },
+    "H4 模糊指代": {
+      "passed": 1,
+      "total": 1
+    },
+    "H5 负向断言": {
+      "passed": 0,
+      "total": 1
+    },
+    "H6 长时序＋跨会话": {
+      "passed": 1,
+      "total": 1
+    }
+  }
+}

@@ -621,6 +621,7 @@ export interface CollaborationGraphView {
  * ============================================================ */
 
 export interface RepairQueueRow {
+  repair_id?: string | null;
   event_id: string;
   run_id: string;
   status: RepairQueueStatus;
@@ -987,7 +988,7 @@ export interface DataSource {
   listUnfinishedTurns(threadId: string): Promise<UnfinishedTurn[]>;
   startTurn(threadId: string, input: string): Promise<JobHandle>;
   resumeTurn(threadId: string, turnId: string): Promise<JobHandle>;
-  getJob(jobId: string): Promise<JobResult>;
+  getJob(jobId: string, signal?: AbortSignal): Promise<JobResult>;
 
   // events（SSE；fixture 模式为一次性回放）
   streamEvents(cb: (e: AgentEvent) => void, opts?: { afterSequence?: number; threadId?: string }): () => void;

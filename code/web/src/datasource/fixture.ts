@@ -61,11 +61,18 @@ export class FixtureSource implements DataSource {
   }
 
   listCollaborationRuns(): Promise<CollaborationRunSummary[]> {
-    return this.offline('协作运行列表')
+    return Promise.resolve(
+      this.read<CollaborationRunSummary[]>('graphs', '协作运行列表'),
+    )
   }
 
-  getCollaborationRun(): Promise<CollaborationRunDetail> {
-    return this.offline('协作运行详情')
+  getCollaborationRun(runId: string): Promise<CollaborationRunDetail> {
+    return Promise.resolve(
+      this.read<CollaborationRunDetail>(
+        `collaboration-run.${runId}`,
+        `协作运行 ${runId}`,
+      ),
+    )
   }
 
   getApiKeyStatus(): Promise<ApiKeyStatus> {

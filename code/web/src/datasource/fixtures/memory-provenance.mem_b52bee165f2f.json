@@ -1,0 +1,20 @@
+[
+  {
+    "change_kind": "ADD",
+    "refs": [
+      {
+        "authority": "EXPLICIT_USER",
+        "content_hash": "fb067e7541531c49a5f2643cc82658b666e0fc38e318131151df0efa1e8f001e",
+        "controlled_excerpt": "仅在教学周工作日晚上 19:00 后带本科生习题课不便排组会；周末晚上均可排会",
+        "message_id": null,
+        "observed_at": 1798642961.6312804,
+        "provenance_id": "prov_aa72a3a8462a4f62b9e4b4808fd1437a",
+        "session_id": null,
+        "source_event_id": "evt_de3d8d6a5c914f2b87bcfd82b409ee7f",
+        "source_type": "INGESTION_EVENT"
+      }
+    ],
+    "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+    "revision_no": 1
+  }
+]

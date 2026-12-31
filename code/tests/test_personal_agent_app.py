@@ -855,6 +855,7 @@ def test_product_tool_registry():
     time_spec = registry.get_spec("get_current_time")
     assert time_spec is not None
     assert time_spec.effect == ToolEffect.READ_ONLY
+    assert not time_spec.returns_user_facing_result
 
     calc_spec = registry.get_spec("calculator")
     assert calc_spec is not None

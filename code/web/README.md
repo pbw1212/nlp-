@@ -20,8 +20,8 @@
 数据源 | 真实桥接（http）与录制回放（fixture，只读）两种，可运行时切换 |
 桥接 | 29 组路由，覆盖会话、轮次、事件流、审批、上下文、记忆、任务、协作、治理、模式、口令、API Key |
 静态检查 | `pnpm typecheck`（tsc）与 `pnpm build`（vite）均通过 |
-自动化测试 | 前端暂无单测/E2E；有手工验收流程 `docs/test-plan.md` |
-已知阻塞 | 无。历史问题与修复确认见 `docs/bug-report-verifier-receipts.md` |
+自动化测试 | `pnpm test` 状态/作业回归、Python HTTP 桥接回归、Playwright 浏览器回归 |
+接口契约 | 前后端字段映射见 [`docs/frontend-contract.md`](docs/frontend-contract.md) |
 
 代码规模（不含录制数据）：
 
@@ -29,7 +29,7 @@
 src/            48 个文件 / 约 11,900 行（ts + tsx + css）
 bridge/         web_bridge.py 2,637 行 · session_transfer.py 177 行 · record_fixtures.py 176 行
 fixtures/       31 个录制 JSON
-docs/           9 个文档
+docs/           前端接口契约
 ```
 
 ---
@@ -136,7 +136,6 @@ code/web/
 ├─ dev.sh                  # macOS / Linux 一键启动
 ├─ index.html             # Vite 入口 HTML
 ├─ README.md               # 本文件
-└─ CHANGELOG-web.md        # 逐版本开发记录（v0.1 → 当前）
 ```
 
 ---
@@ -250,9 +249,7 @@ python code/web/bridge/web_bridge.py --execution-mode {single|multi_fixed} --por
 
 - `pnpm typecheck` / `pnpm build` 通过（构建产物约 CSS 34 kB / JS 470 kB，gzip ≈ 135 kB）；
 - 桥接 29 组路由在真实后端上逐个验证（含错误路径 400/404/503）；
-- 31 个录制 fixture 与真实响应形状一致；
-- 手工验收流程：`docs/test-plan.md`（五阶段，含预期现象与调用成本）；
-- 后端缺陷的复现与修复确认：`docs/bug-report-verifier-receipts.md`。
+- 录制 fixture 与真实响应形状一致，前端自动化回归 `pnpm test` 全部通过。
 
 **已知限制**
 
@@ -273,10 +270,6 @@ python code/web/bridge/web_bridge.py --execution-mode {single|multi_fixed} --por
 [本文第 14 部分](#14-前端测试与使用指南) | **使用指南**：安装、启动、界面说明、首次配置、七页功能、排障 |
 [`docs/frontend-contract.md`](docs/frontend-contract.md) | 与后端的字段契约与覆盖映射（改接口先看） |
 [`bridge/web_bridge.py`](bridge/web_bridge.py) | 当前 HTTP / SSE 桥接实现；接口与行为见本文第 7 节 |
-[`docs/test-plan.md`](docs/test-plan.md) | 手工验收流程（含预期现象与成本） |
-[`docs/bug-report-verifier-receipts.md`](docs/bug-report-verifier-receipts.md) | 联调缺陷记录：现象/证据/根因/修复状态/遗留 |
-[`docs/brand-preview.svg`](docs/brand-preview.svg) / [`docs/theme-preview.png`](docs/theme-preview.png) | 品牌标识与主题氛围预览 |
-[`CHANGELOG-web.md`](CHANGELOG-web.md) | 逐版本开发记录（功能、原因、验收、撤回方式） |
 
 ---
 
@@ -292,7 +285,7 @@ P4 | 治理中心（审批 / 修复 / 经验 / 工具 / 环境） |
 P5 | 口令鉴权、录制回放（fixture）、验收流程 |
 P6 | 协作拓扑页（DAG）、模式热切换、API Key 管理、四主题、会话导出/导入、错误中文化、UI 打磨 |
 
-逐版本的改动、原因、验收数据与撤回流见 [`CHANGELOG-web.md`](CHANGELOG-web.md)。
+各阶段接口变更与契约定义统一维护于 [`docs/frontend-contract.md`](docs/frontend-contract.md)。
 
 ---
 
@@ -301,7 +294,7 @@ P6 | 协作拓扑页（DAG）、模式热切换、API Key 管理、四主题、�
 1. **只做增量，不影响后端**：所有改动限于 `code/web/**`；不修改后端源码、根 README、根 `.gitignore`、`setup.cfg`；
 2. **不造假**：缺字段显示"后端未持久化"，错误原样展示 + 中文解释；
 3. **不做语义规则**：意图识别、记忆抽取、上下文选择一律由后端 Provider 决定，前端不写关键词表；
-4. **可撤回**：每个变更记录在 `CHANGELOG-web.md`，并写明撤销方式；
+4. **契约同步**：新增或修改接口同步更新 `docs/frontend-contract.md`；
 5. **提交前自检**：`pnpm typecheck && pnpm build`。
 
 ---
@@ -572,7 +565,7 @@ Node 版本报错 | 低于 Vite 8 要求 | 升级到 Node 20.19+ / 22.12+ |
 `pnpm : 无法加载文件 …pnpm.ps1，因为在此系统上禁止运行脚本` | PowerShell 执行策略为 Restricted（系统默认） | 用 `.\dev.cmd`（自动绕过）；或 `pnpm.cmd install`；或 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 后重开窗口 |
 `pip install -e .` 后仍报 `jsonschema` 缺失 | 装到了别的 Python | 用同一个 Python 解释器启动桥接（`where python` 确认） |
 
-### 六、无需 Key 的离线演示（答辩/没额度时）
+### 六、只读离线回放
 
 直接打开：
 
@@ -594,7 +587,7 @@ code/web/
 │  ├─ web_bridge.py
 │  ├─ session_transfer.py  # 会话导出/导入（后端暂无对应 API）
 │  └─ record_fixtures.py   # 录制 fixture 用
-├─ docs/                   # 前端契约、缺陷报告、测试流程、本指南
+├─ docs/                   # 前端接口契约
 ├─ src/
 │  ├─ app/                 # 路由与页面注册
 │  ├─ components/          # 通用组件（含顶栏、弹窗、图标）
@@ -605,7 +598,6 @@ code/web/
 │  ├─ styles/              # tokens（四主题）/ components（组件样式）
 │  └─ types/               # 与后端契约对应的类型
 ├─ README.md               # 项目说明 + 本使用指南
-└─ CHANGELOG-web.md        # 版本记录
 ```
 
 #### B. 数据存在哪
@@ -691,5 +683,4 @@ pnpm preview      # 本地预览：http://localhost:4173（CORS 允许）
 | 文档 | 内容 |
 |---|---|
 [`docs/frontend-contract.md`](docs/frontend-contract.md) | 与后端的字段契约（改接口先看这个） |
-[`docs/test-plan.md`](docs/test-plan.md) | 手把手验收流程（含预期现象与成本） |
-[`docs/bug-report-verifier-receipts.md`](docs/bug-report-verifier-receipts.md) | 已知后端问题与修复确认 |
+[`../../04_系统架构与核心算法文档/03_运行时集成与JSONL通信协议规范.md`](../../04_系统架构与核心算法文档/03_运行时集成与JSONL通信协议规范.md) | 后端运行时与协议契约 |

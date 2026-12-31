@@ -1,0 +1,11 @@
+{
+  "confidence": 0.95,
+  "content": "仅在教学周工作日晚上 19:00 后带本科生习题课不便排组会；周末晚上均可排会",
+  "granularity": "SEMANTIC_INSIGHT",
+  "memory_id": "mem_b52bee165f2f",
+  "provenance_count": 1,
+  "retention": "ACTIVE",
+  "revision_id": "rev_35ec664902bf4d988c182f474d576bf6",
+  "semantic_validity": "CURRENT",
+  "type": "CORE_PROFILE"
+}

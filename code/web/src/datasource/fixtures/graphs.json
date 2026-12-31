@@ -1,1 +1,100 @@
-[]
+[
+  {
+    "graph_id": "ma_202e2d7c948e23edf9d426dc",
+    "nodes": [
+      {
+        "artifact_id": "ma_18eb1d8f2ae8e83116513d5f",
+        "node_key": "read_a",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_554a9fddaa38627e40b2f52f",
+        "node_key": "read_b",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_709be69ad5e6159c94bddb1e",
+        "node_key": "merge",
+        "status": "VERIFIED"
+      }
+    ],
+    "run_id": "ma_1be53fdd2c23d45d2c2eab8b",
+    "run_status": "SUCCEEDED",
+    "session_id": "session_0d44099f4871",
+    "started": 1798642927.7682855,
+    "task_id": "task_2_88b31f",
+    "turn_id": "turn_ec3fa2aa3ab6"
+  },
+  {
+    "graph_id": "ma_47825059e12d32e65cb58dbf",
+    "nodes": [
+      {
+        "artifact_id": "ma_0f7bf36e45a14f4a0a5cd0ef",
+        "node_key": "read_a",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_7bb7ba1ba857e4727d97b93a",
+        "node_key": "audit_a",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_c1a3b2ce0c61e8bed0178dd4",
+        "node_key": "read_b",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_4ee99f260f17611f56726aa5",
+        "node_key": "audit_b",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_56e8a70d57abd30f2fb0e440",
+        "node_key": "merge",
+        "status": "VERIFIED"
+      }
+    ],
+    "run_id": "ma_860ead335a16252627229515",
+    "run_status": "SUCCEEDED",
+    "session_id": "session_0d44099f4871",
+    "started": 1798642844.2828233,
+    "task_id": "task_1_ebaa9e",
+    "turn_id": "ma_e058fe818fb95a358c5c5edd"
+  },
+  {
+    "graph_id": "ma_c4ea4d3049e1fbff0ae7b6f6",
+    "nodes": [
+      {
+        "artifact_id": "ma_45a5d851ca3def44c3d91851",
+        "node_key": "read_a",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_43fa4a193c433e6d7ed6ad33",
+        "node_key": "audit_a",
+        "status": "VERIFIED"
+      },
+      {
+        "artifact_id": "ma_8edcc5763725d5ca10fadaf4",
+        "node_key": "read_b",
+        "status": "STALE"
+      },
+      {
+        "artifact_id": "ma_88afe2f4411852ea25794843",
+        "node_key": "audit_b",
+        "status": "STALE"
+      },
+      {
+        "artifact_id": "ma_a1ddd0569400242e9530012a",
+        "node_key": "merge",
+        "status": "STALE"
+      }
+    ],
+    "run_id": "ma_0f6e22fc3469de9a35a95569",
+    "run_status": "SUCCEEDED",
+    "session_id": "session_0d44099f4871",
+    "started": 1798642786.462653,
+    "task_id": "task_1_ebaa9e",
+    "turn_id": "turn_dca5629da961"
+  }
+]

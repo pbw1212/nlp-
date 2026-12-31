@@ -8,7 +8,10 @@ from src.memory.api.memory_manager import LongTermMemoryManager
 from src.memory.core.config import MemoryConfig
 from src.memory.conversation.context_manager import resolve_context_window_tokens
 from src.memory.retrieval.applicability import ApplicabilityEngine
-from src.memory.retrieval.evidence import DeterministicEvidencePipeline
+from src.memory.retrieval.evidence import (
+    DeterministicEvidencePipeline,
+    EvidencePipelineConfig,
+)
 from src.memory.retrieval.facade import DefaultMemoryRetrievalFacade, MemoryRetrievalFacade
 from src.memory.retrieval.interpretation_provider import (
     OpenAICompatibleSemanticInterpretationProvider,
@@ -78,7 +81,9 @@ def build_agent_runtime(config: Optional[AgentRuntimeConfig] = None) -> AgentRun
         applicability_engine=applicability_engine,
         reranker=reranker,
     )
-    evidence_pipeline = DeterministicEvidencePipeline()
+    evidence_pipeline = DeterministicEvidencePipeline(
+        EvidencePipelineConfig(applicability_policy=cfg.applicability_policy)
+    )
     retrieval_facade: MemoryRetrievalFacade = DefaultMemoryRetrievalFacade(
         semantic_pipeline=semantic_pipeline,
         evidence_pipeline=evidence_pipeline,

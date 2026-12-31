@@ -16,7 +16,7 @@ if __package__ in {None, ""}:
 
 from scripts.task2_interpretation_eval_support import evaluate
 
-ROOT = Path(__file__).resolve().parents[2] / "benchmarks/task2"
+ROOT = Path(__file__).resolve().parents[2] / "03_自建评测基准数据集/task2"
 
 
 def main() -> int:

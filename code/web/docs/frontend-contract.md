@@ -67,7 +67,7 @@ process_pending_collaboration_repairs(1932)
 ├───────────────────────────────────────────────┤
 │ datasource/ DataSource（唯一 interface）        │
 │   ├─ HttpSource   ← 连 web_bridge.py（默认，真）│
-│   └─ FixtureSource← 录制好的真实响应回放（离线/答辩）│
+│   └─ FixtureSource← 录制好的真实响应回放（离线测试）│
 └───────────────────────────────────────────────┘
         ↑ HTTP/JSON + SSE
 ┌───────────────────────────────────────────────┐
@@ -84,7 +84,7 @@ process_pending_collaboration_repairs(1932)
 要点：
 - **FixtureSource 不是"假数据"**：它回放的是**真实运行录制下来的响应**（P1 阶段用
   `--record` 模式跑一次 `multi_fixed` 真实任务，把 HTTP 响应原样存成 JSON）。
-  这样离线截图和真实接入走同一份代码路径，答辩时不会被问倒。
+  这样离线截图和真实接入走同一份代码路径。
 - `DataSource` 是 TS interface，两个实现可运行时切换（URL `?src=fixture`）。
 - 所有写操作（发消息、确认审批、忘记记忆、修复、经验复核）只有 `HttpSource` 支持，
   `FixtureSource` 里显式 `throw new Error('offline fixture: read-only')` ——**不静默假装成功**。

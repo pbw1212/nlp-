@@ -18,6 +18,8 @@ def complete_evidence(
     refs: list,
 ) -> tuple[dict, dict, dict]:
     preparation = host._prepare_evidence(run_id, key, inputs, selection, reads)
+    if not getattr(getattr(host, "policy", None), "enable_source_escalation", True):
+        return inputs, selection, preparation
     needs = {row["need_id"]: row for row in selection["evidence_needs"]}
     history = []
     extra_reads = 0

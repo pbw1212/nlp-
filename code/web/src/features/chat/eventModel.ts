@@ -66,7 +66,7 @@ export interface TurnBlock {
   turnId: string
   /** 该轮第一个事件的时间；用于排序 */
   startedAt: number
-  status: 'RUNNING' | 'SUCCESS' | 'FAILED' | 'UNKNOWN'
+  status: 'RUNNING' | 'SUCCESS' | 'FAILED' | 'WAITING' | 'CANCELLED' | 'UNKNOWN'
   statusDetail?: string
   errorType?: string
   durationSeconds?: number
@@ -158,8 +158,16 @@ export function buildTimeline(messages: Message[], events: AgentEvent[]): TurnBl
         break
       }
       case 'turn.completed': {
-        const status = str(payload['status']) ?? 'SUCCESS'
-        block.status = status === 'SUCCESS' ? 'SUCCESS' : 'FAILED'
+        const status = str(payload['status']) ?? 'UNKNOWN'
+        switch (status) {
+          case 'SUCCESS': block.status = 'SUCCESS'; break
+          case 'FAILED':
+          case 'STEP_LIMIT_REACHED': block.status = 'FAILED'; break
+          case 'AWAITING_CONFIRMATION':
+          case 'TASK_SELECTION_REQUIRED': block.status = 'WAITING'; break
+          case 'CANCELLED': block.status = 'CANCELLED'; break
+          default: block.status = 'UNKNOWN'
+        }
         block.statusDetail = status
         block.durationSeconds = num(payload['duration_seconds'])
         block.stepCount = num(payload['step_count'])
